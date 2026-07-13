@@ -1,0 +1,21 @@
+{
+  "name": "safe55_guard",
+  "batch_window_min": 2.5,
+  "max_batch_size": 20,
+  "top_k_transport": 12,
+  "top_k_swap": 6,
+  "load_wait_weight": 1.35,
+  "dump_wait_weight": 1.15,
+  "shovel_balance_weight": 0.18,
+  "dump_balance_weight": 0.0,
+  "duplicate_penalty_weight": 1.15,
+  "soc_reward_weight": 0.055,
+  "swap_wait_weight": 1.7,
+  "station_balance_weight": 1.4,
+  "preventive_swap_soc": 55.0,
+  "force_swap_soc": 30.0,
+  "safety_soc": 22.0,
+  "swap_arrival_safety_soc": 21.0,
+  "swap_safety_penalty_weight": 550.0,
+  "selection_reason": "Best zero-low-SOC 100-truck Layer 9 configuration under parallel unloading constraints."
+}

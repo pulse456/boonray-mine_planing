@@ -1,0 +1,851 @@
+{
+  "metadata": {
+    "generated_at_epoch": 1783064641.3333464,
+    "elapsed_sec": 88.461,
+    "gps_files_processed": 10,
+    "max_tasks_per_file": null,
+    "resource_buffer_m": 80.0,
+    "slow_point_stride": 10,
+    "note": "Inference is data-driven and should be confirmed with dispatch/business dictionary when available."
+  },
+  "file_reports": [
+    {
+      "file": "TLE00860CR1450020_data.json",
+      "task_type_counts": {
+        "101": 115,
+        "102": 141,
+        "104": 29,
+        "103": 14
+      }
+    },
+    {
+      "file": "TLE00860ER1450011_data.json",
+      "task_type_counts": {
+        "102": 144,
+        "104": 36,
+        "101": 146,
+        "103": 17
+      }
+    },
+    {
+      "file": "TLE00860HR1450010_data.json",
+      "task_type_counts": {
+        "101": 156,
+        "102": 151,
+        "104": 32,
+        "103": 18
+      }
+    },
+    {
+      "file": "TLE00860VR1450004_data.json",
+      "task_type_counts": {
+        "101": 133,
+        "102": 131,
+        "104": 32,
+        "103": 16
+      }
+    },
+    {
+      "file": "TLE00860VR1450018_data.json",
+      "task_type_counts": {
+        "102": 154,
+        "103": 18,
+        "104": 36,
+        "101": 159
+      }
+    },
+    {
+      "file": "TLE00900AR1450049_data.json",
+      "task_type_counts": {
+        "101": 122,
+        "102": 147,
+        "104": 34,
+        "103": 16
+      }
+    },
+    {
+      "file": "TLE00900AR1450052_data.json",
+      "task_type_counts": {
+        "102": 134,
+        "101": 132,
+        "104": 32,
+        "103": 14
+      }
+    },
+    {
+      "file": "TLE00900CR1450050_data.json",
+      "task_type_counts": {
+        "101": 126,
+        "102": 145,
+        "104": 33,
+        "103": 16
+      }
+    },
+    {
+      "file": "TLE00900JR1450046_data.json",
+      "task_type_counts": {
+        "101": 113,
+        "102": 138,
+        "104": 28,
+        "103": 19
+      }
+    },
+    {
+      "file": "TLE00900VR1450048_data.json",
+      "task_type_counts": {
+        "102": 151,
+        "101": 149,
+        "104": 33,
+        "103": 16
+      }
+    }
+  ],
+  "task_type_summary": {
+    "101": {
+      "task_count": 1351,
+      "duration_min_mean": 30.365,
+      "duration_min_p50": 24.8822,
+      "duration_min_p85": 39.0015,
+      "odometer_delta_mean": 3.6901,
+      "odometer_delta_p50": 3.5,
+      "soc_drop_pct_mean": 1.925,
+      "soc_drop_pct_per_km_mean": 0.5409,
+      "soc_drop_pct_per_km_p50": 0.4364,
+      "altitude_delta_m_mean": -126.8777,
+      "altitude_delta_m_p50": -147.1205,
+      "moving_speed_kmh_mean": 17.8754,
+      "start_category_counts": {
+        "dump_site": 761,
+        "battery_swap_position": 276,
+        "dump_work_area": 225,
+        "parking_lot": 59,
+        "loading_area": 21,
+        "speed_limit_region": 7,
+        "mine_boundary": 1,
+        "loading_work_area": 1
+      },
+      "end_category_counts": {
+        "loading_area": 1264,
+        "loading_work_area": 84,
+        "mine_boundary": 1,
+        "loading_spot": 1,
+        "parking_lot": 1
+      },
+      "route_counts": {
+        "dump_site->loading_area": 699,
+        "battery_swap_position->loading_area": 255,
+        "dump_work_area->loading_area": 224,
+        "dump_site->loading_work_area": 60,
+        "parking_lot->loading_area": 57,
+        "loading_area->loading_area": 20,
+        "battery_swap_position->loading_work_area": 20,
+        "speed_limit_region->loading_area": 7,
+        "parking_lot->loading_work_area": 2,
+        "mine_boundary->loading_area": 1,
+        "dump_work_area->loading_work_area": 1,
+        "dump_site->mine_boundary": 1
+      },
+      "dominant_slow_category_counts": {
+        "loading_area": 1202,
+        "loading_work_area": 93,
+        "mine_boundary": 41,
+        "battery_swap_position": 12,
+        "dump_site": 3
+      },
+      "examples": [
+        {
+          "task_id": 8061916042133760,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "101",
+          "start_time": "2026-06-08 13:07:59.963310",
+          "end_time": "2026-06-08 13:48:33.726372",
+          "duration_min": 40.562717700004576,
+          "point_count": 2433,
+          "start_category": "parking_lot",
+          "end_category": "loading_area",
+          "route_category": "parking_lot->loading_area",
+          "dominant_slow_category": "loading_area",
+          "slow_category_counts": {
+            "parking_lot": 93,
+            "loading_area": 108
+          },
+          "soc_delta_pct": -0.7999999999999972,
+          "odometer_delta": 1.25,
+          "altitude_delta_m": -40.28769999999997,
+          "soc_drop_pct_per_km": 0.6399999999999977,
+          "speed_mps_mean_moving": 3.6262703349282295,
+          "speed_mps_p85_moving": 6.098
+        },
+        {
+          "task_id": 8061973593276673,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "101",
+          "start_time": "2026-06-08 14:06:32.606917",
+          "end_time": "2026-06-08 14:27:46.286157",
+          "duration_min": 21.227987333138785,
+          "point_count": 1274,
+          "start_category": "dump_site",
+          "end_category": "loading_area",
+          "route_category": "dump_site->loading_area",
+          "dominant_slow_category": "loading_area",
+          "slow_category_counts": {
+            "dump_site": 2,
+            "loading_area": 55
+          },
+          "soc_delta_pct": 0.8000000000000043,
+          "odometer_delta": 3.375,
+          "altitude_delta_m": -143.80910000000006,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 5.160370689655172,
+          "speed_mps_p85_moving": 8.1
+        },
+        {
+          "task_id": 8062274235384065,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "101",
+          "start_time": "2026-06-08 19:12:22.344952",
+          "end_time": "2026-06-08 19:35:21.644147",
+          "duration_min": 22.988319913546245,
+          "point_count": 1378,
+          "start_category": "battery_swap_position",
+          "end_category": "loading_area",
+          "route_category": "battery_swap_position->loading_area",
+          "dominant_slow_category": "loading_area",
+          "slow_category_counts": {
+            "battery_swap_position": 3,
+            "loading_area": 70
+          },
+          "soc_delta_pct": -1.6000000000000085,
+          "odometer_delta": 2.875,
+          "altitude_delta_m": -55.420600000000036,
+          "soc_drop_pct_per_km": 0.5565217391304378,
+          "speed_mps_mean_moving": 4.7394059097978225,
+          "speed_mps_p85_moving": 8.218
+        },
+        {
+          "task_id": 8062314503094529,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "101",
+          "start_time": "2026-06-08 19:53:20.090780",
+          "end_time": "2026-06-08 21:03:40.912932",
+          "duration_min": 70.34703586498897,
+          "point_count": 4074,
+          "start_category": "dump_work_area",
+          "end_category": "loading_area",
+          "route_category": "dump_work_area->loading_area",
+          "dominant_slow_category": "loading_area",
+          "slow_category_counts": {
+            "dump_work_area": 4,
+            "loading_area": 311
+          },
+          "soc_delta_pct": -0.8000000000000043,
+          "odometer_delta": 4.625,
+          "altitude_delta_m": -160.22119999999995,
+          "soc_drop_pct_per_km": 0.1729729729729739,
+          "speed_mps_mean_moving": 5.386273420479303,
+          "speed_mps_p85_moving": 7.783
+        },
+        {
+          "task_id": 8062403622371585,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "101",
+          "start_time": "2026-06-08 21:23:59.499254",
+          "end_time": "2026-06-08 21:54:08.152061",
+          "duration_min": 30.144213449954986,
+          "point_count": 1808,
+          "start_category": "dump_site",
+          "end_category": "loading_area",
+          "route_category": "dump_site->loading_area",
+          "dominant_slow_category": "loading_area",
+          "slow_category_counts": {
+            "dump_site": 2,
+            "loading_area": 110
+          },
+          "soc_delta_pct": 0.0,
+          "odometer_delta": 3.375,
+          "altitude_delta_m": -144.5186,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 5.191013081395349,
+          "speed_mps_p85_moving": 8.065
+        }
+      ]
+    },
+    "102": {
+      "task_count": 1436,
+      "duration_min_mean": 22.9986,
+      "duration_min_p50": 20.4512,
+      "duration_min_p85": 24.1274,
+      "odometer_delta_mean": 4.3837,
+      "odometer_delta_p50": 4.25,
+      "soc_drop_pct_mean": 14.9947,
+      "soc_drop_pct_per_km_mean": 3.6753,
+      "soc_drop_pct_per_km_p50": 3.8762,
+      "altitude_delta_m_mean": 140.673,
+      "altitude_delta_m_p50": 150.5129,
+      "moving_speed_kmh_mean": 14.0752,
+      "start_category_counts": {
+        "loading_area": 1240,
+        "dump_site": 85,
+        "loading_work_area": 81,
+        "battery_swap_position": 24,
+        "parking_lot": 4,
+        "dump_work_area": 1,
+        "loading_spot": 1
+      },
+      "end_category_counts": {
+        "dump_site": 1119,
+        "dump_work_area": 302,
+        "speed_limit_region": 10,
+        "parking_lot": 4,
+        "mine_boundary": 1
+      },
+      "route_counts": {
+        "loading_area->dump_site": 924,
+        "loading_area->dump_work_area": 301,
+        "dump_site->dump_site": 85,
+        "loading_work_area->dump_site": 81,
+        "battery_swap_position->dump_site": 24,
+        "loading_area->speed_limit_region": 10,
+        "loading_area->parking_lot": 4,
+        "parking_lot->dump_site": 4,
+        "dump_work_area->dump_work_area": 1,
+        "loading_area->mine_boundary": 1,
+        "loading_spot->dump_site": 1
+      },
+      "dominant_slow_category_counts": {
+        "dump_site": 946,
+        "dump_work_area": 258,
+        "loading_area": 151,
+        "loading_work_area": 32,
+        "unloading_spot": 25,
+        "mine_boundary": 12,
+        "speed_limit_region": 12
+      },
+      "examples": [
+        {
+          "task_id": 8061955916906753,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "102",
+          "start_time": "2026-06-08 13:48:33.726433",
+          "end_time": "2026-06-08 14:06:32.606823",
+          "duration_min": 17.98133983214696,
+          "point_count": 1075,
+          "start_category": "loading_area",
+          "end_category": "dump_site",
+          "route_category": "loading_area->dump_site",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "loading_area": 1,
+            "dump_site": 11
+          },
+          "soc_delta_pct": -14.800000000000004,
+          "odometer_delta": 3.5,
+          "altitude_delta_m": 144.58310000000006,
+          "soc_drop_pct_per_km": 4.2285714285714295,
+          "speed_mps_mean_moving": 3.7427547568710358,
+          "speed_mps_p85_moving": 4.484
+        },
+        {
+          "task_id": 8061994461249793,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "102",
+          "start_time": "2026-06-08 14:27:46.286196",
+          "end_time": "2026-06-08 15:31:43.715512",
+          "duration_min": 63.95715526739756,
+          "point_count": 2934,
+          "start_category": "loading_area",
+          "end_category": "parking_lot",
+          "route_category": "loading_area->parking_lot",
+          "dominant_slow_category": "dump_work_area",
+          "slow_category_counts": {
+            "loading_area": 29,
+            "dump_work_area": 74,
+            "unloading_spot": 2,
+            "parking_lot": 2
+          },
+          "soc_delta_pct": -17.200000000000003,
+          "odometer_delta": 8.875,
+          "altitude_delta_m": 39.65639999999996,
+          "soc_drop_pct_per_km": 1.9380281690140848,
+          "speed_mps_mean_moving": 5.083655525606469,
+          "speed_mps_p85_moving": 8.253
+        },
+        {
+          "task_id": 8062296833835265,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "102",
+          "start_time": "2026-06-08 19:35:21.644183",
+          "end_time": "2026-06-08 19:53:20.090686",
+          "duration_min": 17.974108386039735,
+          "point_count": 1077,
+          "start_category": "loading_area",
+          "end_category": "dump_work_area",
+          "route_category": "loading_area->dump_work_area",
+          "dominant_slow_category": "dump_work_area",
+          "slow_category_counts": {
+            "dump_work_area": 6
+          },
+          "soc_delta_pct": -13.599999999999994,
+          "odometer_delta": 4.5,
+          "altitude_delta_m": 132.51240000000007,
+          "soc_drop_pct_per_km": 3.022222222222221,
+          "speed_mps_mean_moving": 4.535779527559055,
+          "speed_mps_p85_moving": 7.509
+        },
+        {
+          "task_id": 8062383657042177,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "102",
+          "start_time": "2026-06-08 21:03:40.912966",
+          "end_time": "2026-06-08 21:23:59.499153",
+          "duration_min": 20.309769781430564,
+          "point_count": 1212,
+          "start_category": "loading_area",
+          "end_category": "dump_site",
+          "route_category": "loading_area->dump_site",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "dump_site": 6
+          },
+          "soc_delta_pct": -16.0,
+          "odometer_delta": 4.125,
+          "altitude_delta_m": 172.05419999999992,
+          "soc_drop_pct_per_km": 3.878787878787879,
+          "speed_mps_mean_moving": 3.7101905594405595,
+          "speed_mps_p85_moving": 4.492
+        },
+        {
+          "task_id": 8062433255342337,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "102",
+          "start_time": "2026-06-08 21:54:08.152107",
+          "end_time": "2026-06-08 22:14:01.938250",
+          "duration_min": 19.89643571774165,
+          "point_count": 1190,
+          "start_category": "loading_area",
+          "end_category": "dump_site",
+          "route_category": "loading_area->dump_site",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "loading_area": 1,
+            "dump_site": 17
+          },
+          "soc_delta_pct": -12.799999999999997,
+          "odometer_delta": 3.5,
+          "altitude_delta_m": 144.33449999999993,
+          "soc_drop_pct_per_km": 3.657142857142856,
+          "speed_mps_mean_moving": 3.651017982017982,
+          "speed_mps_p85_moving": 4.468
+        }
+      ]
+    },
+    "103": {
+      "task_count": 164,
+      "duration_min_mean": 20.5902,
+      "duration_min_p50": 12.6913,
+      "duration_min_p85": 26.2713,
+      "odometer_delta_mean": 3.2256,
+      "odometer_delta_p50": 3.0,
+      "soc_drop_pct_mean": 2.4711,
+      "soc_drop_pct_per_km_mean": 0.7621,
+      "soc_drop_pct_per_km_p50": 0.6788,
+      "altitude_delta_m_mean": -84.431,
+      "altitude_delta_m_p50": -103.538,
+      "moving_speed_kmh_mean": 16.8655,
+      "start_category_counts": {
+        "dump_site": 110,
+        "dump_work_area": 25,
+        "battery_swap_position": 20,
+        "parking_lot": 6,
+        "loading_area": 2,
+        "loading_work_area": 1
+      },
+      "end_category_counts": {
+        "parking_lot": 162,
+        "mine_boundary": 2
+      },
+      "route_counts": {
+        "dump_site->parking_lot": 110,
+        "dump_work_area->parking_lot": 25,
+        "battery_swap_position->parking_lot": 19,
+        "parking_lot->parking_lot": 5,
+        "loading_area->parking_lot": 2,
+        "battery_swap_position->mine_boundary": 1,
+        "parking_lot->mine_boundary": 1,
+        "loading_work_area->parking_lot": 1
+      },
+      "dominant_slow_category_counts": {
+        "dump_site": 82,
+        "mine_boundary": 35,
+        "dump_work_area": 18,
+        "parking_lot": 12,
+        "loading_area": 11,
+        "battery_swap_position": 6
+      },
+      "examples": [
+        {
+          "task_id": 8062452814332161,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "103",
+          "start_time": "2026-06-08 22:14:01.938358",
+          "end_time": "2026-06-08 22:26:06.112202",
+          "duration_min": 12.069564064343771,
+          "point_count": 724,
+          "start_category": "dump_site",
+          "end_category": "parking_lot",
+          "route_category": "dump_site->parking_lot",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "dump_site": 3,
+            "parking_lot": 1
+          },
+          "soc_delta_pct": 0.3999999999999986,
+          "odometer_delta": 3.0,
+          "altitude_delta_m": -104.02139999999997,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 4.841794682422452,
+          "speed_mps_p85_moving": 7.97
+        },
+        {
+          "task_id": 8063392554139905,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "103",
+          "start_time": "2026-06-09 14:09:59.104928",
+          "end_time": "2026-06-09 14:21:46.515504",
+          "duration_min": 11.790176264444987,
+          "point_count": 706,
+          "start_category": "dump_site",
+          "end_category": "parking_lot",
+          "route_category": "dump_site->parking_lot",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "dump_site": 2,
+            "mine_boundary": 1,
+            "parking_lot": 2
+          },
+          "soc_delta_pct": 0.3999999999999986,
+          "odometer_delta": 3.0,
+          "altitude_delta_m": -103.64370000000008,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 4.932013719512195,
+          "speed_mps_p85_moving": 8.033
+        },
+        {
+          "task_id": 8063800442716417,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "103",
+          "start_time": "2026-06-09 21:04:54.647219",
+          "end_time": "2026-06-09 21:16:31.384798",
+          "duration_min": 11.612292985121409,
+          "point_count": 697,
+          "start_category": "dump_site",
+          "end_category": "parking_lot",
+          "route_category": "dump_site->parking_lot",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "dump_site": 2,
+            "parking_lot": 1
+          },
+          "soc_delta_pct": 0.7999999999999972,
+          "odometer_delta": 3.0,
+          "altitude_delta_m": -104.0213,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 4.920960665658094,
+          "speed_mps_p85_moving": 8.022
+        },
+        {
+          "task_id": 8064528520593665,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "103",
+          "start_time": "2026-06-10 09:25:32.994323",
+          "end_time": "2026-06-10 09:40:34.796671",
+          "duration_min": 15.030039131641388,
+          "point_count": 901,
+          "start_category": "dump_work_area",
+          "end_category": "parking_lot",
+          "route_category": "dump_work_area->parking_lot",
+          "dominant_slow_category": "dump_work_area",
+          "slow_category_counts": {
+            "dump_work_area": 5,
+            "mine_boundary": 1,
+            "loading_area": 3,
+            "parking_lot": 1
+          },
+          "soc_delta_pct": -0.40000000000000213,
+          "odometer_delta": 3.75,
+          "altitude_delta_m": -91.41599999999994,
+          "soc_drop_pct_per_km": 0.10666666666666723,
+          "speed_mps_mean_moving": 5.128119196988708,
+          "speed_mps_p85_moving": 7.934
+        },
+        {
+          "task_id": 8065384859074817,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "103",
+          "start_time": "2026-06-10 23:56:39.747275",
+          "end_time": "2026-06-11 00:09:55.716795",
+          "duration_min": 13.266158664226532,
+          "point_count": 796,
+          "start_category": "dump_work_area",
+          "end_category": "parking_lot",
+          "route_category": "dump_work_area->parking_lot",
+          "dominant_slow_category": "dump_work_area",
+          "slow_category_counts": {
+            "dump_work_area": 2,
+            "parking_lot": 1
+          },
+          "soc_delta_pct": -0.8000000000000007,
+          "odometer_delta": 3.875,
+          "altitude_delta_m": -91.8949,
+          "soc_drop_pct_per_km": 0.206451612903226,
+          "speed_mps_mean_moving": 5.386896052631579,
+          "speed_mps_p85_moving": 7.971
+        }
+      ]
+    },
+    "104": {
+      "task_count": 325,
+      "duration_min_mean": 47.0358,
+      "duration_min_p50": 45.8932,
+      "duration_min_p85": 64.9275,
+      "odometer_delta_mean": 3.6488,
+      "odometer_delta_p50": 4.375,
+      "soc_drop_pct_mean": 1.4891,
+      "soc_drop_pct_per_km_mean": 0.5345,
+      "soc_drop_pct_per_km_p50": 0.3368,
+      "altitude_delta_m_mean": -51.4549,
+      "altitude_delta_m_p50": -77.9524,
+      "moving_speed_kmh_mean": 15.1609,
+      "start_category_counts": {
+        "dump_site": 162,
+        "parking_lot": 103,
+        "dump_work_area": 51,
+        "loading_area": 4,
+        "speed_limit_region": 3,
+        "mine_boundary": 1,
+        "battery_swap_position": 1
+      },
+      "end_category_counts": {
+        "battery_swap_position": 323,
+        "parking_lot": 2
+      },
+      "route_counts": {
+        "dump_site->battery_swap_position": 161,
+        "parking_lot->battery_swap_position": 102,
+        "dump_work_area->battery_swap_position": 51,
+        "loading_area->battery_swap_position": 4,
+        "speed_limit_region->battery_swap_position": 3,
+        "parking_lot->parking_lot": 1,
+        "mine_boundary->battery_swap_position": 1,
+        "battery_swap_position->battery_swap_position": 1,
+        "dump_site->parking_lot": 1
+      },
+      "dominant_slow_category_counts": {
+        "mine_boundary": 207,
+        "battery_swap_position": 107,
+        "battery_station": 9,
+        "dump_site": 1,
+        "loading_area": 1
+      },
+      "examples": [
+        {
+          "task_id": 8062094386331904,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "104",
+          "start_time": "2026-06-08 16:09:25.229827",
+          "end_time": "2026-06-08 16:37:34.713615",
+          "duration_min": 28.158063133557636,
+          "point_count": 605,
+          "start_category": "parking_lot",
+          "end_category": "parking_lot",
+          "route_category": "parking_lot->parking_lot",
+          "dominant_slow_category": "mine_boundary",
+          "slow_category_counts": {
+            "mine_boundary": 36,
+            "parking_lot": 4
+          },
+          "soc_delta_pct": -0.3999999999999986,
+          "odometer_delta": 0.25,
+          "altitude_delta_m": -0.12459999999998672,
+          "soc_drop_pct_per_km": 1.5999999999999943,
+          "speed_mps_mean_moving": 2.1229605911330047,
+          "speed_mps_p85_moving": 3.885
+        },
+        {
+          "task_id": 8062209496072448,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "104",
+          "start_time": "2026-06-08 18:06:30.970431",
+          "end_time": "2026-06-08 19:12:07.343898",
+          "duration_min": 65.6062244494756,
+          "point_count": 3648,
+          "start_category": "parking_lot",
+          "end_category": "battery_swap_position",
+          "route_category": "parking_lot->battery_swap_position",
+          "dominant_slow_category": "mine_boundary",
+          "slow_category_counts": {
+            "parking_lot": 6,
+            "mine_boundary": 254,
+            "battery_station": 2,
+            "battery_swap_position": 43
+          },
+          "soc_delta_pct": -2.4000000000000004,
+          "odometer_delta": 1.375,
+          "altitude_delta_m": 15.23989999999992,
+          "soc_drop_pct_per_km": 1.7454545454545458,
+          "speed_mps_mean_moving": 2.989942470389171,
+          "speed_mps_p85_moving": 7.099
+        },
+        {
+          "task_id": 8062720494387457,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "104",
+          "start_time": "2026-06-09 02:46:19.832732",
+          "end_time": "2026-06-09 04:01:02.188597",
+          "duration_min": 74.7059310833613,
+          "point_count": 4482,
+          "start_category": "dump_work_area",
+          "end_category": "battery_swap_position",
+          "route_category": "dump_work_area->battery_swap_position",
+          "dominant_slow_category": "mine_boundary",
+          "slow_category_counts": {
+            "dump_work_area": 2,
+            "mine_boundary": 284,
+            "battery_swap_position": 49
+          },
+          "soc_delta_pct": -1.5999999999999979,
+          "odometer_delta": 5.125,
+          "altitude_delta_m": -76.90769999999998,
+          "soc_drop_pct_per_km": 0.3121951219512191,
+          "speed_mps_mean_moving": 4.909416149068323,
+          "speed_mps_p85_moving": 7.374
+        },
+        {
+          "task_id": 8063101534667009,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "104",
+          "start_time": "2026-06-09 09:13:56.685661",
+          "end_time": "2026-06-09 10:18:52.336990",
+          "duration_min": 64.92752215067546,
+          "point_count": 3888,
+          "start_category": "dump_site",
+          "end_category": "battery_swap_position",
+          "route_category": "dump_site->battery_swap_position",
+          "dominant_slow_category": "dump_site",
+          "slow_category_counts": {
+            "dump_site": 174,
+            "mine_boundary": 26,
+            "loading_area": 1,
+            "battery_station": 4,
+            "battery_swap_position": 44
+          },
+          "soc_delta_pct": -1.5999999999999979,
+          "odometer_delta": 4.125,
+          "altitude_delta_m": -88.93460000000005,
+          "soc_drop_pct_per_km": 0.3878787878787874,
+          "speed_mps_mean_moving": 3.3804935344827585,
+          "speed_mps_p85_moving": 5.155
+        },
+        {
+          "task_id": 8063413081243904,
+          "sn": "TLE00860CR1450020",
+          "task_type_id": "104",
+          "start_time": "2026-06-09 14:30:51.979563",
+          "end_time": "2026-06-09 15:09:12.893282",
+          "duration_min": 38.34856198231379,
+          "point_count": 2301,
+          "start_category": "parking_lot",
+          "end_category": "battery_swap_position",
+          "route_category": "parking_lot->battery_swap_position",
+          "dominant_slow_category": "battery_swap_position",
+          "slow_category_counts": {
+            "mine_boundary": 32,
+            "battery_swap_position": 144
+          },
+          "soc_delta_pct": 56.0,
+          "odometer_delta": 1.625,
+          "altitude_delta_m": 14.597999999999956,
+          "soc_drop_pct_per_km": null,
+          "speed_mps_mean_moving": 3.2267925925925924,
+          "speed_mps_p85_moving": 7.138
+        }
+      ]
+    }
+  },
+  "transition_counts": {
+    "101->102": 1317,
+    "102->101": 992,
+    "104->101": 278,
+    "102->104": 218,
+    "102->103": 135,
+    "103->104": 101,
+    "102->102": 87,
+    "103->101": 51,
+    "101->101": 24,
+    "104->102": 24,
+    "104->103": 20,
+    "103->103": 6,
+    "101->104": 4,
+    "103->102": 4,
+    "101->103": 3,
+    "104->104": 2
+  },
+  "inferred_task_type_mapping": [
+    {
+      "task_type_id": "101",
+      "inferred_label": "empty_return_to_loader",
+      "confidence": "medium",
+      "top_route": "dump_site->loading_area",
+      "top_start_category": "dump_site",
+      "top_end_category": "loading_area",
+      "top_slow_category": "loading_area",
+      "evidence": [
+        "most common route starts near dump/unloading resource and ends near loading resource",
+        "SOC drop per km is relatively low"
+      ],
+      "needs_business_confirmation": true
+    },
+    {
+      "task_type_id": "102",
+      "inferred_label": "loaded_haul",
+      "confidence": "medium",
+      "top_route": "loading_area->dump_site",
+      "top_start_category": "loading_area",
+      "top_end_category": "dump_site",
+      "top_slow_category": "dump_site",
+      "evidence": [
+        "most common route starts near loading resource and ends near dump/unloading resource",
+        "SOC drop per km is much higher than other types, consistent with loaded/uphill/auxiliary-heavy movement"
+      ],
+      "needs_business_confirmation": true
+    },
+    {
+      "task_type_id": "103",
+      "inferred_label": "parking_departure_or_return",
+      "confidence": "medium",
+      "top_route": "dump_site->parking_lot",
+      "top_start_category": "dump_site",
+      "top_end_category": "parking_lot",
+      "top_slow_category": "dump_site",
+      "evidence": [
+        "task frequently touches parking lot",
+        "SOC drop per km is relatively low"
+      ],
+      "needs_business_confirmation": true
+    },
+    {
+      "task_type_id": "104",
+      "inferred_label": "battery_service_or_access",
+      "confidence": "medium",
+      "top_route": "dump_site->battery_swap_position",
+      "top_start_category": "dump_site",
+      "top_end_category": "battery_swap_position",
+      "top_slow_category": "mine_boundary",
+      "evidence": [
+        "task frequently touches battery station/swap position",
+        "SOC drop per km is relatively low"
+      ],
+      "needs_business_confirmation": true
+    }
+  ]
+}

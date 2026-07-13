@@ -1,0 +1,35 @@
+{
+  "source": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\资源文件.json",
+  "counts": {
+    "lanes": 1284,
+    "facilities": 395,
+    "regions": 124,
+    "unknown_or_unused": 169
+  },
+  "lane_type_ids": [
+    101,
+    116
+  ],
+  "facility_type_ids": [
+    102,
+    103,
+    105,
+    113,
+    151,
+    152,
+    155,
+    181,
+    182
+  ],
+  "region_type_ids": [
+    13,
+    50,
+    107,
+    110,
+    114,
+    115,
+    117,
+    118,
+    119
+  ]
+}

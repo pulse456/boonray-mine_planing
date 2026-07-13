@@ -1,0 +1,19 @@
+{
+  "name": "production_safe",
+  "batch_window_min": 2.0,
+  "max_batch_size": 14,
+  "top_k_transport": 8,
+  "top_k_swap": 4,
+  "load_wait_weight": 0.95,
+  "dump_wait_weight": 1.05,
+  "shovel_balance_weight": 0.18,
+  "dump_balance_weight": 0.0,
+  "duplicate_penalty_weight": 0.9,
+  "soc_reward_weight": 0.03,
+  "swap_wait_weight": 1.7,
+  "station_balance_weight": 1.4,
+  "preventive_swap_soc": 48.0,
+  "force_swap_soc": 30.0,
+  "safety_soc": 18.0,
+  "selection_reason": "Best zero-low-SOC 50-truck Layer 7 validation after changing dump points to parallel unloading. It improves 50-truck production versus Rolling by 1760 t and keeps low SOC events at 0."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "middle_batch_safe46",
+  "batch_window_min": 2.5,
+  "max_batch_size": 20,
+  "top_k_transport": 12,
+  "top_k_swap": 6,
+  "load_wait_weight": 1.35,
+  "dump_wait_weight": 1.15,
+  "shovel_balance_weight": 0.18,
+  "dump_balance_weight": 0.0,
+  "duplicate_penalty_weight": 1.15,
+  "soc_reward_weight": 0.026,
+  "swap_wait_weight": 1.7,
+  "station_balance_weight": 1.4,
+  "preventive_swap_soc": 46.0,
+  "force_swap_soc": 30.0,
+  "safety_soc": 18.0,
+  "selection_reason": "Best zero-low-SOC 50-truck Layer 8 validation under parallel unloading constraints."
+}

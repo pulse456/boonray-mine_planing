@@ -1,0 +1,19 @@
+{
+  "name": "larger_batch",
+  "batch_window_min": 3.0,
+  "max_batch_size": 24,
+  "top_k_transport": 12,
+  "top_k_swap": 6,
+  "load_wait_weight": 1.35,
+  "dump_wait_weight": 1.15,
+  "shovel_balance_weight": 0.18,
+  "dump_balance_weight": 0.0,
+  "duplicate_penalty_weight": 1.15,
+  "soc_reward_weight": 0.02,
+  "swap_wait_weight": 1.7,
+  "station_balance_weight": 1.4,
+  "preventive_swap_soc": 45.0,
+  "force_swap_soc": 30.0,
+  "safety_soc": 17.0,
+  "selection_reason": "Highest Layer 7 validation score after changing dump points to parallel unloading. It reaches 173620 t on the 50-truck case but has 1 low-SOC event, so use layer7_best_objective.json when zero low-SOC risk is required."
+}

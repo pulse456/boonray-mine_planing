@@ -1,0 +1,848 @@
+{
+  "gps_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+  "resource_file": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\资源文件.json",
+  "gps_files": [
+    {
+      "file": "TLE00860CR1450020_data.json",
+      "size_mb": 177.31,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 2,
+        "102": 2,
+        "104": 1
+      },
+      "lon_range_sample": [
+        89.24726747,
+        89.2825789
+      ],
+      "lat_range_sample": [
+        44.83372569,
+        44.84137601
+      ],
+      "alt_range_sample": [
+        580.9759,
+        731.2673
+      ],
+      "speed_sample": {
+        "min": 0.0,
+        "median": 1.222,
+        "max": 9.759
+      },
+      "examples": [
+        {
+          "task_id": 8061916042133760,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 13:07:59.963310",
+          "actual_end_time": "2026-06-08 13:48:33.726372",
+          "sn": "TLE00860CR1450020",
+          "points": 2433
+        },
+        {
+          "task_id": 8061955916906753,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 13:48:33.726433",
+          "actual_end_time": "2026-06-08 14:06:32.606823",
+          "sn": "TLE00860CR1450020",
+          "points": 1075
+        }
+      ]
+    },
+    {
+      "file": "TLE00860ER1450011_data.json",
+      "size_mb": 188.84,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 2,
+        "104": 1,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.23979383,
+        89.29599103
+      ],
+      "lat_range_sample": [
+        44.83059267,
+        44.84820986
+      ],
+      "alt_range_sample": [
+        568.4732,
+        731.3461
+      ],
+      "speed_sample": {
+        "min": 0.002,
+        "median": 4.407,
+        "max": 9.516
+      },
+      "examples": [
+        {
+          "task_id": 8061150606557441,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:09:21.483245",
+          "actual_end_time": "2026-06-08 00:29:09.763344",
+          "sn": "TLE00860ER1450011",
+          "points": 1185
+        },
+        {
+          "task_id": 8061170075336961,
+          "task_type_id": 104,
+          "actual_start_time": "2026-06-08 00:29:09.763437",
+          "actual_end_time": "2026-06-08 01:23:26.712128",
+          "sn": "TLE00860ER1450011",
+          "points": 3193
+        }
+      ]
+    },
+    {
+      "file": "TLE00860HR1450010_data.json",
+      "size_mb": 191.8,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 2,
+        "102": 2,
+        "104": 1
+      },
+      "lon_range_sample": [
+        89.24735807,
+        89.29533427
+      ],
+      "lat_range_sample": [
+        44.8327562,
+        44.84809265
+      ],
+      "alt_range_sample": [
+        557.1842,
+        731.2077
+      ],
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.7744999999999997,
+        "max": 8.187
+      },
+      "examples": [
+        {
+          "task_id": 8061143851647232,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:02:29.196504",
+          "actual_end_time": "2026-06-08 00:21:19.312942",
+          "sn": "TLE00860HR1450010",
+          "points": 1123
+        },
+        {
+          "task_id": 8061162367467777,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:21:19.312989",
+          "actual_end_time": "2026-06-08 00:40:16.645769",
+          "sn": "TLE00860HR1450010",
+          "points": 1137
+        }
+      ]
+    },
+    {
+      "file": "TLE00860VR1450004_data.json",
+      "size_mb": 174.17,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 2,
+        "102": 2,
+        "104": 1
+      },
+      "lon_range_sample": [
+        89.24020687,
+        89.29599181
+      ],
+      "lat_range_sample": [
+        44.83071991,
+        44.84820944
+      ],
+      "alt_range_sample": [
+        557.2126,
+        731.1914
+      ],
+      "speed_sample": {
+        "min": 0.002,
+        "median": 4.2045,
+        "max": 9.36
+      },
+      "examples": [
+        {
+          "task_id": 8061153454653697,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:12:15.317691",
+          "actual_end_time": "2026-06-08 00:43:56.049331",
+          "sn": "TLE00860VR1450004",
+          "points": 1898
+        },
+        {
+          "task_id": 8061184596246785,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:43:56.049381",
+          "actual_end_time": "2026-06-08 01:06:06.017064",
+          "sn": "TLE00860VR1450004",
+          "points": 1330
+        }
+      ]
+    },
+    {
+      "file": "TLE00860VR1450018_data.json",
+      "size_mb": 192.98,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 2,
+        "103": 1,
+        "104": 1,
+        "101": 1
+      },
+      "lon_range_sample": [
+        89.2473621,
+        89.29533471
+      ],
+      "lat_range_sample": [
+        44.83275885,
+        44.84809335
+      ],
+      "alt_range_sample": [
+        557.4062,
+        731.5161
+      ],
+      "speed_sample": {
+        "min": 0.001,
+        "median": 4.011,
+        "max": 9.214
+      },
+      "examples": [
+        {
+          "task_id": 8061142448472321,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:01:03.553213",
+          "actual_end_time": "2026-06-08 00:21:25.410521",
+          "sn": "TLE00860VR1450018",
+          "points": 1223
+        },
+        {
+          "task_id": 8061162467377409,
+          "task_type_id": 103,
+          "actual_start_time": "2026-06-08 00:21:25.410616",
+          "actual_end_time": "2026-06-08 00:33:47.183337",
+          "sn": "TLE00860VR1450018",
+          "points": 742
+        }
+      ]
+    },
+    {
+      "file": "TLE00900AR1450049_data.json",
+      "size_mb": 188.3,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 3,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.24012492,
+        89.29533504
+      ],
+      "lat_range_sample": [
+        44.83069683,
+        44.84809325
+      ],
+      "alt_range_sample": [
+        557.2362,
+        722.4248
+      ],
+      "speed_sample": {
+        "min": 0.002,
+        "median": 4.747,
+        "max": 9.096
+      },
+      "examples": [
+        {
+          "task_id": 8061150826545409,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:09:34.910840",
+          "actual_end_time": "2026-06-08 00:30:07.295773",
+          "sn": "TLE00900AR1450049",
+          "points": 1233
+        },
+        {
+          "task_id": 8061171017941249,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:30:07.295813",
+          "actual_end_time": "2026-06-08 00:49:43.637302",
+          "sn": "TLE00900AR1450049",
+          "points": 1171
+        }
+      ]
+    },
+    {
+      "file": "TLE00900AR1450052_data.json",
+      "size_mb": 175.13,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.23957999,
+        89.27892864
+      ],
+      "lat_range_sample": [
+        44.83063784,
+        44.83945684
+      ],
+      "alt_range_sample": [
+        557.3541,
+        731.245
+      ],
+      "speed_sample": {
+        "min": 0.002,
+        "median": 4.246,
+        "max": 9.09
+      },
+      "examples": [
+        {
+          "task_id": 8061162448994561,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:21:24.288701",
+          "actual_end_time": "2026-06-08 00:38:28.624506",
+          "sn": "TLE00900AR1450052",
+          "points": 1025
+        },
+        {
+          "task_id": 8061179231715585,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:38:28.624581",
+          "actual_end_time": "2026-06-08 01:02:04.562226",
+          "sn": "TLE00900AR1450052",
+          "points": 1411
+        }
+      ]
+    },
+    {
+      "file": "TLE00900CR1450050_data.json",
+      "size_mb": 185.64,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 3,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.23987184,
+        89.29599055
+      ],
+      "lat_range_sample": [
+        44.83057675,
+        44.84820987
+      ],
+      "alt_range_sample": [
+        568.3312,
+        722.3645
+      ],
+      "speed_sample": {
+        "min": 0.0,
+        "median": 4.526,
+        "max": 8.841
+      },
+      "examples": [
+        {
+          "task_id": 8061162531193089,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:21:29.305279",
+          "actual_end_time": "2026-06-08 00:47:38.521871",
+          "sn": "TLE00900CR1450050",
+          "points": 1570
+        },
+        {
+          "task_id": 8061188241228033,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:47:38.521914",
+          "actual_end_time": "2026-06-08 01:11:30.245049",
+          "sn": "TLE00900CR1450050",
+          "points": 1428
+        }
+      ]
+    },
+    {
+      "file": "TLE00900JR1450046_data.json",
+      "size_mb": 180.07,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 3,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.2397186,
+        89.27892944
+      ],
+      "lat_range_sample": [
+        44.83058926,
+        44.83947028
+      ],
+      "alt_range_sample": [
+        568.4073,
+        731.4414
+      ],
+      "speed_sample": {
+        "min": 0.001,
+        "median": 4.7059999999999995,
+        "max": 9.115
+      },
+      "examples": [
+        {
+          "task_id": 8061157335531777,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:16:12.187194",
+          "actual_end_time": "2026-06-08 00:39:24.825603",
+          "sn": "TLE00900JR1450046",
+          "points": 1385
+        },
+        {
+          "task_id": 8061180152512769,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:39:24.825646",
+          "actual_end_time": "2026-06-08 00:59:51.828916",
+          "sn": "TLE00900JR1450046",
+          "points": 1227
+        }
+      ]
+    },
+    {
+      "file": "TLE00900VR1450048_data.json",
+      "size_mb": 197.04,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.2405491,
+        89.27892825
+      ],
+      "lat_range_sample": [
+        44.83086093,
+        44.83951751
+      ],
+      "alt_range_sample": [
+        557.2701,
+        731.4658
+      ],
+      "speed_sample": {
+        "min": 0.002,
+        "median": 4.395,
+        "max": 9.064
+      },
+      "examples": [
+        {
+          "task_id": 8061154458370305,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-08 00:13:16.579607",
+          "actual_end_time": "2026-06-08 00:32:44.942352",
+          "sn": "TLE00900VR1450048",
+          "points": 1167
+        },
+        {
+          "task_id": 8061173600829697,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-08 00:32:44.942443",
+          "actual_end_time": "2026-06-08 00:55:59.969275",
+          "sn": "TLE00900VR1450048",
+          "points": 1392
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "resource_count": 1972,
+    "type_counts": [
+      {
+        "resource_type_id": "116",
+        "resource_type": "HD临时车道",
+        "count": 1112,
+        "example_name": "1769832423_0"
+      },
+      {
+        "resource_type_id": "152",
+        "resource_type": "HD卸料位",
+        "count": 335,
+        "example_name": "2"
+      },
+      {
+        "resource_type_id": "101",
+        "resource_type": "HD车道",
+        "count": 172,
+        "example_name": "20251016_100422"
+      },
+      {
+        "resource_type_id": "107",
+        "resource_type": "HD限速区",
+        "count": 61,
+        "example_name": "锁挡前限速10km/h"
+      },
+      {
+        "resource_type_id": "111",
+        "resource_type": "HD障碍物",
+        "count": 45,
+        "example_name": "20260504_141027"
+      },
+      {
+        "resource_type_id": "4",
+        "resource_type": "路径",
+        "count": 36,
+        "example_name": "v2v_260428_095153_Y15_053"
+      },
+      {
+        "resource_type_id": "9",
+        "resource_type": "单点标记",
+        "count": 35,
+        "example_name": "LGWDB61A7RJ088369_0613_150339"
+      },
+      {
+        "resource_type_id": "153",
+        "resource_type": "HD停车位",
+        "count": 29,
+        "example_name": "二标停车位1"
+      },
+      {
+        "resource_type_id": "118",
+        "resource_type": "HD均衡碾压区",
+        "count": 16,
+        "example_name": "580炮区"
+      },
+      {
+        "resource_type_id": "110",
+        "resource_type": "HD上下坡区",
+        "count": 16,
+        "example_name": "39#挖机锁挡区"
+      },
+      {
+        "resource_type_id": "181",
+        "resource_type": "HD排土工作区",
+        "count": 16,
+        "example_name": "720-2"
+      },
+      {
+        "resource_type_id": "119",
+        "resource_type": "HD忽略区",
+        "count": 14,
+        "example_name": "610"
+      },
+      {
+        "resource_type_id": "151",
+        "resource_type": "HD装料位",
+        "count": 13,
+        "example_name": "20260621_110910"
+      },
+      {
+        "resource_type_id": "182",
+        "resource_type": "HD装料工作区",
+        "count": 10,
+        "example_name": "580挖机"
+      },
+      {
+        "resource_type_id": "21",
+        "resource_type": "高精地图",
+        "count": 9,
+        "example_name": "0411-1335"
+      },
+      {
+        "resource_type_id": "102",
+        "resource_type": "HD排土场",
+        "count": 8,
+        "example_name": "20260131_120829"
+      },
+      {
+        "resource_type_id": "115",
+        "resource_type": "HD路口",
+        "count": 7,
+        "example_name": "北邦路口"
+      },
+      {
+        "resource_type_id": "10",
+        "resource_type": "路径测量",
+        "count": 6,
+        "example_name": "20250514_152359"
+      },
+      {
+        "resource_type_id": "13",
+        "resource_type": "会车区",
+        "count": 5,
+        "example_name": "39会"
+      },
+      {
+        "resource_type_id": "103",
+        "resource_type": "HD装料区",
+        "count": 5,
+        "example_name": "采剥区"
+      },
+      {
+        "resource_type_id": "105",
+        "resource_type": "HD换电站",
+        "count": 3,
+        "example_name": "换电站"
+      },
+      {
+        "resource_type_id": "113",
+        "resource_type": "HD停车场",
+        "count": 3,
+        "example_name": "610_parking_lot"
+      },
+      {
+        "resource_type_id": "27",
+        "resource_type": "terra瓦片地图",
+        "count": 3,
+        "example_name": "tianchi_20250109"
+      },
+      {
+        "resource_type_id": "3",
+        "resource_type": "三维模型",
+        "count": 2,
+        "example_name": "3dtianchi_20250109"
+      },
+      {
+        "resource_type_id": "114",
+        "resource_type": "HD禁停区",
+        "count": 2,
+        "example_name": "换电站坡道禁停区"
+      },
+      {
+        "resource_type_id": "155",
+        "resource_type": "HD换电位",
+        "count": 2,
+        "example_name": "换电站点位2"
+      },
+      {
+        "resource_type_id": "117",
+        "resource_type": "HD边界",
+        "count": 2,
+        "example_name": "gq_test_lane1_edge1"
+      },
+      {
+        "resource_type_id": "50",
+        "resource_type": "矿边界",
+        "count": 1,
+        "example_name": "20260123_172804"
+      },
+      {
+        "resource_type_id": "2",
+        "resource_type": "正射底图",
+        "count": 1,
+        "example_name": "2dd"
+      },
+      {
+        "resource_type_id": "31",
+        "resource_type": "道边界线",
+        "count": 1,
+        "example_name": "20250521_153538"
+      },
+      {
+        "resource_type_id": "109",
+        "resource_type": "HD横差区",
+        "count": 1,
+        "example_name": "object_0"
+      },
+      {
+        "resource_type_id": "191",
+        "resource_type": "HD复合边界",
+        "count": 1,
+        "example_name": "复合边界"
+      }
+    ],
+    "filtered_lon_range": [
+      89.2199385363983,
+      89.3033996371998
+    ],
+    "filtered_lat_range": [
+      44.80098572732361,
+      44.85112928596241
+    ],
+    "filtered_geo_points": 157692
+  }
+}

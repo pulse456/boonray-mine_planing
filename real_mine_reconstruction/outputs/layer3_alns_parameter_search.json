@@ -1,0 +1,1184 @@
+{
+  "metadata": {
+    "generated_at_epoch": 1783483531.5267804,
+    "seed": 20260708,
+    "iterations_per_case": 24,
+    "note": "ALNS-style parameter neighborhood search over auction policy."
+  },
+  "cases": [
+    {
+      "truck_count": 20,
+      "iterations": 24,
+      "initial": {
+        "iteration": 0,
+        "accepted": true,
+        "score": 74506.920505,
+        "total_tons": 74520.0,
+        "truck_queue_min": 509.792,
+        "low_soc_events": 0,
+        "params": {
+          "safety_soc": 18.0,
+          "load_wait_price": 1.8,
+          "dump_wait_price": 0.6,
+          "shovel_price": 0.0,
+          "dump_price": 0.28,
+          "station_wait_price": 1.9,
+          "station_balance_price": 0.8,
+          "swap_buffer": 22.0,
+          "opportunistic_wait": 4.0
+        }
+      },
+      "best": {
+        "params": {
+          "safety_soc": 18.0,
+          "load_wait_price": 0.8,
+          "dump_wait_price": 0.4,
+          "shovel_price": 0.0,
+          "dump_price": 0.28,
+          "station_wait_price": 2.4,
+          "station_balance_price": 0.6,
+          "swap_buffer": 20.0,
+          "opportunistic_wait": 2.0
+        },
+        "kpi": {
+          "policy": "auction",
+          "truck_count": 20,
+          "shift_minutes": 1260,
+          "coal_tons": 32240.0,
+          "spoil_tons": 42880.0,
+          "total_tons": 75120.0,
+          "completed_trips": 894,
+          "completed_coal_trips": 382,
+          "completed_spoil_trips": 512,
+          "truck_queue_min": 634.021,
+          "load_queue_min": 184.652,
+          "dump_queue_min": 445.943,
+          "swap_queue_min": 3.426,
+          "low_soc_events": 0,
+          "preventive_swap_count": 178,
+          "forced_swap_count": 1,
+          "swap_count": 179,
+          "dispatch_count": 1087,
+          "truck_productive_utilization_pct": 97.48,
+          "truck_queue_pct": 2.52,
+          "avg_queue_min_per_completed_trip": 0.709,
+          "avg_swap_wait_min": 0.019,
+          "p95_swap_wait_min": 0.0,
+          "shovel_idle_min": 8193.95,
+          "avg_shovel_utilization_pct": 34.97,
+          "station_load_std": 1.939,
+          "station_service_counts": {
+            "BS1": 37,
+            "BS2": 37,
+            "BS3": 32,
+            "BS4": 36,
+            "BS5": 37
+          },
+          "shovel_jobs": {
+            "EX01": 2,
+            "EX02": 195,
+            "EX03": 6,
+            "EX04": 186,
+            "EX05": 9,
+            "EX06": 124,
+            "EX07": 212,
+            "EX08": 2,
+            "EX09": 169,
+            "EX10": 3
+          },
+          "tons_per_truck": 3756.0
+        },
+        "score": 75104.098085,
+        "iteration": 17
+      },
+      "history": [
+        {
+          "iteration": 0,
+          "accepted": true,
+          "score": 74506.920505,
+          "total_tons": 74520.0,
+          "truck_queue_min": 509.792,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.8,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 1,
+          "accepted": false,
+          "score": 73605.52142,
+          "total_tons": 73620.0,
+          "truck_queue_min": 548.686,
+          "swap_queue_min": 50.762,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.8,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 2,
+          "accepted": true,
+          "score": 74344.6256,
+          "total_tons": 74360.0,
+          "truck_queue_min": 587.1,
+          "swap_queue_min": 46.46,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 3,
+          "accepted": true,
+          "score": 74625.36138,
+          "total_tons": 74640.0,
+          "truck_queue_min": 575.607,
+          "swap_queue_min": 16.563,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 4,
+          "accepted": true,
+          "score": 74625.36138,
+          "total_tons": 74640.0,
+          "truck_queue_min": 575.607,
+          "swap_queue_min": 16.563,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 5,
+          "accepted": true,
+          "score": 74463.75647,
+          "total_tons": 74480.0,
+          "truck_queue_min": 629.415,
+          "swap_queue_min": 33.877,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 6,
+          "accepted": false,
+          "score": 70527.1881,
+          "total_tons": 70540.0,
+          "truck_queue_min": 502.351,
+          "swap_queue_min": 16.875,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.0,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 7,
+          "accepted": true,
+          "score": 74421.859425,
+          "total_tons": 74440.0,
+          "truck_queue_min": 709.513,
+          "swap_queue_min": 26.85,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 1.9,
+            "station_balance_price": 0.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 8,
+          "accepted": true,
+          "score": 74604.92787999999,
+          "total_tons": 74620.0,
+          "truck_queue_min": 592.947,
+          "swap_queue_min": 16.563,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 9,
+          "accepted": true,
+          "score": 74584.17214000001,
+          "total_tons": 74600.0,
+          "truck_queue_min": 622.792,
+          "swap_queue_min": 17.204,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 10,
+          "accepted": false,
+          "score": 70349.17331,
+          "total_tons": 70360.0,
+          "truck_queue_min": 412.814,
+          "swap_queue_min": 33.756,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 11,
+          "accepted": true,
+          "score": 74222.32173,
+          "total_tons": 74240.0,
+          "truck_queue_min": 672.05,
+          "swap_queue_min": 58.468,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 12,
+          "accepted": true,
+          "score": 74604.953455,
+          "total_tons": 74620.0,
+          "truck_queue_min": 590.898,
+          "swap_queue_min": 18.273,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.0,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 13,
+          "accepted": false,
+          "score": 74364.06945000001,
+          "total_tons": 74380.0,
+          "truck_queue_min": 607.189,
+          "swap_queue_min": 50.055,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 14,
+          "accepted": true,
+          "score": 74682.359935,
+          "total_tons": 74700.0,
+          "truck_queue_min": 689.375,
+          "swap_queue_min": 27.046,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.0,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 15,
+          "accepted": true,
+          "score": 74683.86587,
+          "total_tons": 74700.0,
+          "truck_queue_min": 640.249,
+          "swap_queue_min": 8.527,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 16,
+          "accepted": true,
+          "score": 74723.36085,
+          "total_tons": 74740.0,
+          "truck_queue_min": 640.609,
+          "swap_queue_min": 41.595,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 17,
+          "accepted": true,
+          "score": 75104.098085,
+          "total_tons": 75120.0,
+          "truck_queue_min": 634.021,
+          "swap_queue_min": 3.426,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 18,
+          "accepted": false,
+          "score": 74444.276945,
+          "total_tons": 74460.0,
+          "truck_queue_min": 621.484,
+          "swap_queue_min": 12.397,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 16.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.15,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 19,
+          "accepted": false,
+          "score": 70650.77592,
+          "total_tons": 70660.0,
+          "truck_queue_min": 363.061,
+          "swap_queue_min": 9.837,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 20,
+          "accepted": false,
+          "score": 69869.46396000001,
+          "total_tons": 69880.0,
+          "truck_queue_min": 416.257,
+          "swap_queue_min": 8.641,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 21,
+          "accepted": false,
+          "score": 70632.34017499999,
+          "total_tons": 70640.0,
+          "truck_queue_min": 299.268,
+          "swap_queue_min": 11.875,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.1,
+            "dump_price": 0.15,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.0,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 22,
+          "accepted": true,
+          "score": 75104.098085,
+          "total_tons": 75120.0,
+          "truck_queue_min": 634.021,
+          "swap_queue_min": 3.426,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 16.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 18.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 23,
+          "accepted": false,
+          "score": 74564.403655,
+          "total_tons": 74700.0,
+          "truck_queue_min": 618.17,
+          "swap_queue_min": 9.473,
+          "low_soc_events": 1,
+          "params": {
+            "safety_soc": 16.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 18.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 24,
+          "accepted": false,
+          "score": 71011.50451,
+          "total_tons": 71020.0,
+          "truck_queue_min": 337.962,
+          "swap_queue_min": 3.096,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 16.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.15,
+            "station_wait_price": 2.4,
+            "station_balance_price": 0.6,
+            "swap_buffer": 18.0,
+            "opportunistic_wait": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "truck_count": 50,
+      "iterations": 24,
+      "initial": {
+        "iteration": 0,
+        "accepted": true,
+        "score": 125100.88412500001,
+        "total_tons": 125480.0,
+        "truck_queue_min": 14835.241,
+        "low_soc_events": 0,
+        "params": {
+          "safety_soc": 18.0,
+          "load_wait_price": 1.8,
+          "dump_wait_price": 0.6,
+          "shovel_price": 0.2,
+          "dump_price": 0.28,
+          "station_wait_price": 1.9,
+          "station_balance_price": 1.4,
+          "swap_buffer": 22.0,
+          "opportunistic_wait": 4.0
+        }
+      },
+      "best": {
+        "params": {
+          "safety_soc": 18.0,
+          "load_wait_price": 1.2,
+          "dump_wait_price": 0.6,
+          "shovel_price": 0.2,
+          "dump_price": 0.28,
+          "station_wait_price": 1.9,
+          "station_balance_price": 1.4,
+          "swap_buffer": 22.0,
+          "opportunistic_wait": 4.0
+        },
+        "kpi": {
+          "policy": "auction",
+          "truck_count": 50,
+          "shift_minutes": 1260,
+          "coal_tons": 35280.0,
+          "spoil_tons": 90440.0,
+          "total_tons": 125720.0,
+          "completed_trips": 1492,
+          "completed_coal_trips": 414,
+          "completed_spoil_trips": 1078,
+          "truck_queue_min": 14767.214,
+          "load_queue_min": 831.006,
+          "dump_queue_min": 13445.708,
+          "swap_queue_min": 490.499,
+          "low_soc_events": 0,
+          "preventive_swap_count": 321,
+          "forced_swap_count": 30,
+          "swap_count": 351,
+          "dispatch_count": 1886,
+          "truck_productive_utilization_pct": 76.56,
+          "truck_queue_pct": 23.44,
+          "avg_queue_min_per_completed_trip": 9.898,
+          "avg_swap_wait_min": 1.4,
+          "p95_swap_wait_min": 14.092,
+          "shovel_idle_min": 5271.2,
+          "avg_shovel_utilization_pct": 58.17,
+          "station_load_std": 0.748,
+          "station_service_counts": {
+            "BS1": 70,
+            "BS2": 71,
+            "BS3": 69,
+            "BS4": 70,
+            "BS5": 71
+          },
+          "shovel_jobs": {
+            "EX01": 169,
+            "EX02": 87,
+            "EX03": 168,
+            "EX04": 3,
+            "EX05": 189,
+            "EX06": 180,
+            "EX07": 173,
+            "EX08": 192,
+            "EX09": 180,
+            "EX10": 194
+          },
+          "tons_per_truck": 2514.4
+        },
+        "score": 125343.462165,
+        "iteration": 1
+      },
+      "history": [
+        {
+          "iteration": 0,
+          "accepted": true,
+          "score": 125100.88412500001,
+          "total_tons": 125480.0,
+          "truck_queue_min": 14835.241,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.8,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.2,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.4,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 1,
+          "accepted": true,
+          "score": 125343.462165,
+          "total_tons": 125720.0,
+          "truck_queue_min": 14767.214,
+          "swap_queue_min": 490.499,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.2,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.4,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 2,
+          "accepted": true,
+          "score": 124843.56582999999,
+          "total_tons": 125220.0,
+          "truck_queue_min": 14637.503,
+          "swap_queue_min": 699.773,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 1.5,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 3,
+          "accepted": false,
+          "score": 124339.91058,
+          "total_tons": 124720.0,
+          "truck_queue_min": 14721.334,
+          "swap_queue_min": 803.738,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 16.0,
+            "load_wait_price": 0.8,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 1.5,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 4,
+          "accepted": true,
+          "score": 124673.473975,
+          "total_tons": 125060.0,
+          "truck_queue_min": 14962.816,
+          "swap_queue_min": 830.375,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 1.5,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 5,
+          "accepted": true,
+          "score": 124877.25206,
+          "total_tons": 125260.0,
+          "truck_queue_min": 14889.782,
+          "swap_queue_min": 700.226,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 6,
+          "accepted": true,
+          "score": 124877.25206,
+          "total_tons": 125260.0,
+          "truck_queue_min": 14889.782,
+          "swap_queue_min": 700.226,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 7,
+          "accepted": true,
+          "score": 124877.25206,
+          "total_tons": 125260.0,
+          "truck_queue_min": 14889.782,
+          "swap_queue_min": 700.226,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 8,
+          "accepted": false,
+          "score": 124474.865315,
+          "total_tons": 124820.0,
+          "truck_queue_min": 13382.031,
+          "swap_queue_min": 705.594,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.6,
+            "shovel_price": 0.0,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 9,
+          "accepted": true,
+          "score": 124877.25206,
+          "total_tons": 125260.0,
+          "truck_queue_min": 14889.782,
+          "swap_queue_min": 700.226,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 10,
+          "accepted": false,
+          "score": 124817.756775,
+          "total_tons": 125200.0,
+          "truck_queue_min": 14879.521,
+          "swap_queue_min": 683.68,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 22.0,
+            "load_wait_price": 1.2,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.0,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 11,
+          "accepted": true,
+          "score": 124813.517025,
+          "total_tons": 125200.0,
+          "truck_queue_min": 15051.349,
+          "swap_queue_min": 679.95,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 8.0
+          }
+        },
+        {
+          "iteration": 12,
+          "accepted": true,
+          "score": 124673.473975,
+          "total_tons": 125060.0,
+          "truck_queue_min": 14962.816,
+          "swap_queue_min": 830.375,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.28,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 25.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 13,
+          "accepted": true,
+          "score": 124975.332435,
+          "total_tons": 125360.0,
+          "truck_queue_min": 15014.297,
+          "swap_queue_min": 620.676,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.2,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 14,
+          "accepted": false,
+          "score": 124792.67823,
+          "total_tons": 125180.0,
+          "truck_queue_min": 15100.283,
+          "swap_queue_min": 654.313,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.2,
+            "dump_price": 0.45,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 15,
+          "accepted": true,
+          "score": 125204.950575,
+          "total_tons": 125580.0,
+          "truck_queue_min": 14746.611,
+          "swap_queue_min": 425.61,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 16,
+          "accepted": true,
+          "score": 125247.55936500001,
+          "total_tons": 125620.0,
+          "truck_queue_min": 14717.851,
+          "swap_queue_min": 299.624,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 17,
+          "accepted": false,
+          "score": 125083.40274,
+          "total_tons": 125460.0,
+          "truck_queue_min": 14818.944,
+          "swap_queue_min": 408.244,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.1,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.4,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 2.0
+          }
+        },
+        {
+          "iteration": 18,
+          "accepted": true,
+          "score": 125234.06022,
+          "total_tons": 125580.0,
+          "truck_queue_min": 13660.716,
+          "swap_queue_min": 294.792,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 20.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 19,
+          "accepted": true,
+          "score": 125111.89317,
+          "total_tons": 125460.0,
+          "truck_queue_min": 13649.106,
+          "swap_queue_min": 458.612,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 1.9,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 20,
+          "accepted": true,
+          "score": 125111.89317,
+          "total_tons": 125460.0,
+          "truck_queue_min": 13649.106,
+          "swap_queue_min": 458.612,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.4,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 4.0
+          }
+        },
+        {
+          "iteration": 21,
+          "accepted": true,
+          "score": 125081.97216,
+          "total_tons": 125440.0,
+          "truck_queue_min": 14062.636,
+          "swap_queue_min": 430.796,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 22,
+          "accepted": true,
+          "score": 125121.939285,
+          "total_tons": 125480.0,
+          "truck_queue_min": 14062.295,
+          "swap_queue_min": 433.556,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 2.2,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 23,
+          "accepted": false,
+          "score": 125081.97216,
+          "total_tons": 125440.0,
+          "truck_queue_min": 14062.636,
+          "swap_queue_min": 430.796,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 20.0,
+            "opportunistic_wait": 6.0
+          }
+        },
+        {
+          "iteration": 24,
+          "accepted": true,
+          "score": 124992.359595,
+          "total_tons": 125360.0,
+          "truck_queue_min": 14285.699,
+          "swap_queue_min": 699.862,
+          "low_soc_events": 0,
+          "params": {
+            "safety_soc": 18.0,
+            "load_wait_price": 1.6,
+            "dump_wait_price": 0.2,
+            "shovel_price": 0.0,
+            "dump_price": 0.45,
+            "station_wait_price": 2.4,
+            "station_balance_price": 1.8,
+            "swap_buffer": 22.0,
+            "opportunistic_wait": 6.0
+          }
+        }
+      ]
+    }
+  ]
+}

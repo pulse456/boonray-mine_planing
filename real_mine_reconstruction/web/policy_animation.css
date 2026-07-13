@@ -1,0 +1,302 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  background: #eef2ec;
+  color: #18231d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.hero,
+.controls,
+.summary,
+.policyCard,
+.legend {
+  background: #fbfcf8;
+  border: 1px solid #d8dfd3;
+  border-radius: 8px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 18px 20px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.hero p {
+  margin-top: 8px;
+  color: #5b665e;
+}
+
+.hero a {
+  color: #1d5f39;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 12px;
+}
+
+button,
+select {
+  border: 1px solid #b8c4b3;
+  border-radius: 7px;
+  background: #fff;
+  color: #17211a;
+  padding: 9px 12px;
+  font: inherit;
+}
+
+button {
+  background: #1f3b28;
+  color: #fff;
+  min-width: 78px;
+  cursor: pointer;
+}
+
+.timeControl {
+  display: grid;
+  grid-template-columns: 56px minmax(220px, 1fr) 48px;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.summary {
+  margin-top: 14px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.summary .metric,
+.kpis .metric {
+  display: grid;
+  gap: 2px;
+}
+
+.summary b,
+.kpis b {
+  font-size: 18px;
+}
+
+.summary span,
+.kpis span {
+  color: #667064;
+  font-size: 12px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.policyCard {
+  min-width: 0;
+  padding: 12px;
+}
+
+.policyCard header {
+  display: grid;
+  gap: 10px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(80px, 1fr));
+  gap: 8px;
+}
+
+.mineMap {
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  margin-top: 12px;
+  display: block;
+  background: #edf2e8;
+  border: 1px solid #d5ddcf;
+  border-radius: 8px;
+}
+
+.road {
+  fill: none;
+  stroke: #87927f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+}
+
+.road.connector {
+  stroke-width: 4;
+  opacity: 0.55;
+}
+
+.node {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.node.parking {
+  fill: #3f8b44;
+}
+
+.node.shovel {
+  fill: #d99a14;
+}
+
+.node.station {
+  fill: #2b7ea8;
+}
+
+.node.dump {
+  fill: #84502d;
+}
+
+.nodeLabel {
+  font-size: 13px;
+  fill: #223027;
+  paint-order: stroke;
+  stroke: #f8faf6;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.vehicle {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.vehicle.to_loader {
+  fill: #2f80ed;
+}
+
+.vehicle.loaded_haul {
+  fill: #f2994a;
+}
+
+.vehicle.queue_load,
+.vehicle.queue_dump,
+.vehicle.queue_swap {
+  fill: #6d7370;
+}
+
+.vehicle.loading,
+.vehicle.dumping,
+.vehicle.swapping {
+  fill: #8e44ad;
+}
+
+.vehicle.to_swap {
+  fill: #00a0a6;
+}
+
+.vehicle.idle {
+  fill: #a8b1a4;
+}
+
+.truckLabel {
+  font-size: 9px;
+  fill: #122017;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px;
+  color: #4d5a51;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot.toLoader {
+  background: #2f80ed;
+}
+
+.dot.loaded {
+  background: #f2994a;
+}
+
+.dot.queue {
+  background: #6d7370;
+}
+
+.dot.service {
+  background: #8e44ad;
+}
+
+.dot.swap {
+  background: #00a0a6;
+}
+
+.dot.idle {
+  background: #a8b1a4;
+}
+
+@media (max-width: 980px) {
+  .compare,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
