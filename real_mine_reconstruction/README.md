@@ -1,5 +1,7 @@
 ﻿# 真实矿山重建与速度/能耗校准任务
 
+> 论文结果更新（2026-07-14）：已修正集中式批处理提前调度和 KPI 跨班次累计问题，并完成20场景稳健性实验、12场景组件消融及装载分配权重的独立留出验证。论文引用请以 `docs/kpi_accounting_and_thesis_validation.md`、`docs/robustness_analysis.md`、`docs/layer11_policy_ablation.md`、`docs/loading_assignment_weight_refinement.md` 为准；下文旧单场景数值仅作为开发历史。
+
 这个目录是新的真实数据建模任务。根目录现有简化仿真原型没有删除，已复制归档到：
 
 ```text

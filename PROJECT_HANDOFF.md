@@ -1,5 +1,7 @@
 # 无人电动矿卡调度优化项目交接说明
 
+> 2026-07-14 论文验证更新：已修正集中式批处理提前调度造成的 KPI 时间重叠。原 Layer 9/10/11 单场景绝对数值仅作开发记录；当前论文结果以 `real_mine_reconstruction/docs/kpi_accounting_and_thesis_validation.md`、`docs/loading_assignment_weight_refinement.md` 及对应实验 JSON 为准。当前推荐配置为 `configs/layer11_refined_loading_objective.json`。
+
 ## 当前完成情况
 
 本项目已经完成两条线：

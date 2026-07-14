@@ -1,5 +1,7 @@
 # Layer 11 顶刊方法启发的混合优化结论
 
+> 重要更新（2026-07-14）：本文件记录的是 KPI 时间口径修正前的单场景开发结果。集中式批处理曾提前调度未来才空闲的车辆，因此本文件中的绝对 KPI 不再作为论文最终结论。修正后的结果见 `kpi_accounting_and_thesis_validation.md`、`robustness_analysis.md` 和 `layer11_policy_ablation.md`。
+
 ## 方法来源与本层实现
 
 本层参考三类高水平文献路线：

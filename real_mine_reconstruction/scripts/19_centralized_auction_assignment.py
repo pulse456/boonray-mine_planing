@@ -199,10 +199,30 @@ def load_policy_module():
     return module
 
 
+def batch_decision_time(batch: list[tuple[float, str]]) -> float:
+    """A batch cannot be cleared before every included truck is available."""
+    if not batch:
+        raise ValueError("batch must not be empty")
+    return max(available_at for available_at, _truck_id in batch)
+
+
 class CentralizedAuctionSimulator:
-    def __init__(self, policy_mod, task_summary: dict[str, Any], route_network: RealRouteNetwork):
+    def __init__(
+        self,
+        policy_mod,
+        task_summary: dict[str, Any],
+        route_network: RealRouteNetwork,
+        seed: int | None = None,
+        scenario: dict[str, Any] | None = None,
+    ):
         self.policy_mod = policy_mod
-        self.base = policy_mod.SmallScaleSimulator("auction", task_summary, route_network)
+        self.base = policy_mod.SmallScaleSimulator(
+            "auction",
+            task_summary,
+            route_network,
+            seed=policy_mod.RNG_SEED if seed is None else seed,
+            scenario=scenario,
+        )
         self.base.policy = "centralized_auction"
         self.batch_count = 0
         self.assignment_count = 0
@@ -605,20 +625,21 @@ class CentralizedAuctionSimulator:
                 t2, _seq2, truck2 = heapq.heappop(self.base.events)
                 if t2 <= self.policy_mod.SHIFT_MIN:
                     batch.append((t2, truck2))
+            decision_time = batch_decision_time(batch)
             trucks_all = [self.base.trucks[item[1]] for item in batch]
             trucks_all.sort(key=lambda truck: (truck.soc, truck.active_until, truck.truck_id))
             for offset in range(0, len(trucks_all), MAX_BATCH_SIZE):
                 trucks = trucks_all[offset : offset + MAX_BATCH_SIZE]
                 self.batch_count += 1
                 self.base.kpi["dispatch_count"] += len(trucks)
-                assignments = self.clear_batch(trucks, now)
+                assignments = self.clear_batch(trucks, decision_time)
                 assigned_ids = {truck.truck_id for truck, _assignment in assignments}
                 for truck, assignment in assignments:
-                    self.execute_assignment(truck, assignment, now)
+                    self.execute_assignment(truck, assignment, decision_time)
                 for truck in trucks:
                     if truck.truck_id not in assigned_ids:
-                        station = self.base.choose_station_rolling(truck, now)
-                        self.base.schedule_swap(truck, now, station, "forced")
+                        station = self.base.choose_station_rolling(truck, decision_time)
+                        self.base.schedule_swap(truck, decision_time, station, "forced")
         kpi = self.base.finish()
         kpi["batch_count"] = self.batch_count
         kpi["assignment_count"] = self.assignment_count
@@ -627,12 +648,18 @@ class CentralizedAuctionSimulator:
         return kpi
 
 
-def run_case(policy_mod, truck_count: int) -> dict[str, Any]:
+def run_case(
+    policy_mod,
+    truck_count: int,
+    seed: int | None = None,
+    scenario: dict[str, Any] | None = None,
+    route_network: RealRouteNetwork | None = None,
+) -> dict[str, Any]:
     policy_mod.TRUCK_COUNT = truck_count
     inference = load_json(TASK_ROOT / "outputs" / "task_type_inference.json")
     task_summary = inference["task_type_summary"]
-    route_network = RealRouteNetwork(TASK_ROOT)
-    sim = CentralizedAuctionSimulator(policy_mod, task_summary, route_network)
+    route_network = route_network or RealRouteNetwork(TASK_ROOT)
+    sim = CentralizedAuctionSimulator(policy_mod, task_summary, route_network, seed=seed, scenario=scenario)
     return {
         "truck_count": truck_count,
         "kpi": sim.run(),

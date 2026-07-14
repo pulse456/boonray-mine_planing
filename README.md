@@ -1,5 +1,7 @@
 ﻿# 无人电动矿卡 GIS 仿真原型
 
+> 论文结果更新（2026-07-14）：Layer 9/10/11 原单场景结果存在集中式批处理提前调度导致的 KPI 时间重叠，已完成修正。论文最终定量结论应使用 `real_mine_reconstruction/docs/kpi_accounting_and_thesis_validation.md`、`real_mine_reconstruction/docs/loading_assignment_weight_refinement.md` 和对应实验 JSON；下文旧分层数值仅保留为开发过程记录。
+
 ## 运行方式
 
 本机 Python 命令使用 Windows 启动器 `py`：

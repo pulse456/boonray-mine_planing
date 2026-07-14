@@ -188,6 +188,69 @@ def pct(values: list[float], q: float) -> float:
     return ordered[idx]
 
 
+def clipped_duration(start: float, end: float, horizon: float = SHIFT_MIN) -> float:
+    """Return the portion of an interval that lies inside the reporting horizon."""
+    return max(0.0, min(float(end), horizon) - max(0.0, float(start)))
+
+
+def merged_interval_duration(intervals: list[tuple[float, float]], horizon: float = SHIFT_MIN) -> float:
+    clipped = sorted(
+        (max(0.0, start), min(end, horizon))
+        for start, end in intervals
+        if clipped_duration(start, end, horizon) > 0.0
+    )
+    if not clipped:
+        return 0.0
+    total = 0.0
+    current_start, current_end = clipped[0]
+    for start, end in clipped[1:]:
+        if start <= current_end:
+            current_end = max(current_end, end)
+        else:
+            total += current_end - current_start
+            current_start, current_end = start, end
+    return total + current_end - current_start
+
+
+def summarize_trace_accounting(
+    trace_segments: list[dict[str, Any]],
+    truck_ids: list[str],
+    horizon: float = SHIFT_MIN,
+) -> dict[str, Any]:
+    """Build auditable fleet-time KPIs from clipped trace intervals."""
+    state_minutes: dict[str, float] = {}
+    intervals_by_truck: dict[str, list[tuple[float, float]]] = {truck_id: [] for truck_id in truck_ids}
+    raw_by_truck: dict[str, float] = {truck_id: 0.0 for truck_id in truck_ids}
+    for segment in trace_segments:
+        duration = clipped_duration(segment["start"], segment["end"], horizon)
+        if duration <= 0.0:
+            continue
+        state = str(segment["state"])
+        truck_id = str(segment["truck_id"])
+        state_minutes[state] = state_minutes.get(state, 0.0) + duration
+        intervals_by_truck.setdefault(truck_id, []).append((float(segment["start"]), float(segment["end"])))
+        raw_by_truck[truck_id] = raw_by_truck.get(truck_id, 0.0) + duration
+
+    covered_by_truck = {
+        truck_id: merged_interval_duration(intervals_by_truck.get(truck_id, []), horizon)
+        for truck_id in truck_ids
+    }
+    overlap_by_truck = {
+        truck_id: max(0.0, raw_by_truck.get(truck_id, 0.0) - covered_by_truck[truck_id])
+        for truck_id in truck_ids
+    }
+    fleet_capacity = len(truck_ids) * horizon
+    covered = sum(covered_by_truck.values())
+    return {
+        "state_minutes": state_minutes,
+        "fleet_capacity_min": fleet_capacity,
+        "covered_min": covered,
+        "idle_unaccounted_min": max(0.0, fleet_capacity - covered),
+        "overlap_min": sum(overlap_by_truck.values()),
+        "overlap_by_truck": overlap_by_truck,
+    }
+
+
 def build_simplified_real_map(max_lanes: int = 180) -> dict[str, Any]:
     road_data = load_json(TASK_ROOT / "outputs" / "real_road_segments.json")
     viewer_data = load_json(TASK_ROOT / "web" / "viewer_data.json")
@@ -238,9 +301,28 @@ def build_simplified_real_map(max_lanes: int = 180) -> dict[str, Any]:
 
 
 class SmallScaleSimulator:
-    def __init__(self, policy: str, task_summary: dict[str, Any], route_network: RealRouteNetwork, seed: int = RNG_SEED):
+    def __init__(
+        self,
+        policy: str,
+        task_summary: dict[str, Any],
+        route_network: RealRouteNetwork,
+        seed: int = RNG_SEED,
+        scenario: dict[str, Any] | None = None,
+    ):
         self.policy = policy
         self.rng = random.Random(seed)
+        self.seed = seed
+        self.scenario = {
+            "name": "nominal",
+            "travel_time_factor": 1.0,
+            "energy_factor": 1.0,
+            "loading_time_factor": 1.0,
+            "dump_time_factor": 1.0,
+            "swap_service_factor": 1.0,
+            "initial_soc_offset": 0.0,
+            "initial_soc_jitter": 0.0,
+            **(scenario or {}),
+        }
         self.task_summary = task_summary
         self.route_network = route_network
         self.resource_nodes = self.route_network.bind_resources(RESOURCE_LAYOUT)
@@ -281,6 +363,7 @@ class SmallScaleSimulator:
         self.production_events: list[dict[str, Any]] = []
         self.swap_events: list[dict[str, Any]] = []
         self.low_soc_events: list[dict[str, Any]] = []
+        self.soc_observations: list[float] = [truck.soc for truck in self.trucks.values()]
 
     def make_trucks(self) -> dict[str, Truck]:
         trucks = {}
@@ -291,7 +374,17 @@ class SmallScaleSimulator:
                 truck_id=f"T{idx+1:02d}",
                 truck_type=truck_type,
                 home_station=idx % 5,
-                soc=94.0 + (idx % 4) * 1.5,
+                soc=clamp(
+                    94.0
+                    + (idx % 4) * 1.5
+                    + float(self.scenario["initial_soc_offset"])
+                    + self.rng.uniform(
+                        -float(self.scenario["initial_soc_jitter"]),
+                        float(self.scenario["initial_soc_jitter"]),
+                    ),
+                    0.0,
+                    100.0,
+                ),
             )
         return trucks
 
@@ -307,7 +400,7 @@ class SmallScaleSimulator:
                 Shovel(
                     shovel_id=f"EX{idx+1:02d}",
                     material=material,
-                    loading_min=loading,
+                    loading_min=loading * float(self.scenario["loading_time_factor"]),
                     empty_factor=factor,
                     loaded_factor=0.92 + factor * 0.12,
                 )
@@ -350,7 +443,18 @@ class SmallScaleSimulator:
         return {"x": float(resource["x"]), "y": float(resource["y"])}
 
     def route(self, from_id: str, to_id: str, truck_type: str, payload_state: str) -> Route:
-        return self.route_network.shortest_route(from_id, to_id, truck_type, payload_state)
+        route = self.route_network.shortest_route(from_id, to_id, truck_type, payload_state)
+        return Route(
+            from_id=route.from_id,
+            to_id=route.to_id,
+            truck_type=route.truck_type,
+            payload_state=route.payload_state,
+            travel_time_min=route.travel_time_min * float(self.scenario["travel_time_factor"]),
+            soc_delta_pct=route.soc_delta_pct * float(self.scenario["energy_factor"]),
+            distance_m=route.distance_m,
+            points=route.points,
+            segment_ids=route.segment_ids,
+        )
 
     def add_trace(
         self,
@@ -530,7 +634,7 @@ class SmallScaleSimulator:
                 else:
                     station = self.choose_station_rolling(truck, first["finish"])
                     travel, _soc = self.route(str(first["dump_id"]), station.station_id, truck.truck_type, "empty").travel_time_min, 0.0
-                    next_best = travel + self.predicted_station_wait(station, first["finish"] + travel) + 9.0
+                    next_best = travel + self.predicted_station_wait(station, first["finish"] + travel) + self.swap_service_time
             balance = max(0.0, shovel.jobs - avg_jobs) * balance_weight
             soc_buffer_reward = min(first["remaining_soc"], 45.0) * soc_reward_weight
             score = first["cycle_time"] + first["load_wait"] * load_wait_weight + first["dump_wait"] * dump_wait_weight + next_best * next_weight + balance - soc_buffer_reward
@@ -575,7 +679,12 @@ class SmallScaleSimulator:
         return self.choose_shovel_rolling(truck, now)
 
     def unload_time(self, material: str) -> float:
-        return 3.0 if material == "coal" else 2.3
+        base = 3.0 if material == "coal" else 2.3
+        return base * float(self.scenario["dump_time_factor"])
+
+    @property
+    def swap_service_time(self) -> float:
+        return 9.0 * float(self.scenario["swap_service_factor"])
 
     def in_shift_factor(self, now: float, finish: float) -> float:
         duration = max(1e-9, finish - now)
@@ -670,6 +779,7 @@ class SmallScaleSimulator:
         dump.jobs += 1
 
         truck.soc -= empty_soc + loaded_soc
+        self.soc_observations.append(truck.soc)
         truck.loc = "dump"
         truck.loc_id = dump_id
         truck.completed += 1
@@ -716,7 +826,7 @@ class SmallScaleSimulator:
         battery_idx = station.full_battery_ready.index(ready_time)
         start = max(arrival, station.service_available_at, ready_time)
         wait = start - arrival
-        finish = start + 9.0
+        finish = start + self.swap_service_time
 
         self.add_trace(truck, now, arrival, origin_id, station_id, "to_swap", None, station_id, swap_route)
         self.add_trace(truck, arrival, start, station_id, station_id, "queue_swap", None, station_id)
@@ -724,11 +834,12 @@ class SmallScaleSimulator:
 
         station.service_available_at = finish
         station.full_battery_ready[battery_idx] = start + 60.0
-        station.busy_min += 9.0
+        station.busy_min += self.swap_service_time
         station.service_count += 1
         station.wait_times.append(wait)
 
         truck.soc = max(0.0, truck.soc - soc)
+        self.soc_observations.append(truck.soc)
         if truck.soc < 15.0 and not truck.low_soc_flag:
             self.kpi["low_soc_events"] += 1
             truck.low_soc_flag = True
@@ -736,7 +847,7 @@ class SmallScaleSimulator:
         truck.soc = 100.0
         truck.loc = "station"
         factor = self.in_shift_factor(now, finish)
-        truck.productive_min += (travel + 9.0) * factor
+        truck.productive_min += (travel + self.swap_service_time) * factor
         truck.queue_min += wait * factor
         truck.swap_queue_min += wait * factor
         self.kpi["truck_queue_min"] += wait * factor
@@ -820,9 +931,7 @@ class SmallScaleSimulator:
         }
 
     def clipped_segment_min(self, segment: dict[str, Any], minute: float) -> float:
-        start = max(0.0, float(segment["start"]))
-        end = min(float(segment["end"]), minute, SHIFT_MIN)
-        return max(0.0, end - start)
+        return clipped_duration(segment["start"], segment["end"], min(minute, SHIFT_MIN))
 
     def cumulative_animation_kpi(self, minute: float) -> dict[str, Any]:
         completed_events = [event for event in self.production_events if event["time"] <= minute]
@@ -874,21 +983,67 @@ class SmallScaleSimulator:
         }
 
     def finish(self) -> dict[str, Any]:
-        truck_productive = sum(t.productive_min for t in self.trucks.values())
-        truck_queue = sum(t.queue_min for t in self.trucks.values())
-        shovel_idle = sum(max(0.0, SHIFT_MIN - s.busy_min) for s in self.shovels)
-        swap_waits = [w for s in self.stations for w in s.wait_times]
+        accounting = summarize_trace_accounting(self.trace_segments, list(self.trucks), SHIFT_MIN)
+        state = accounting["state_minutes"]
+        productive_states = {"to_loader", "loading", "loaded_haul", "dumping", "to_swap", "swapping"}
+        queue_states = {"queue_load", "queue_dump", "queue_swap"}
+        truck_productive = sum(state.get(name, 0.0) for name in productive_states)
+        truck_queue = sum(state.get(name, 0.0) for name in queue_states)
+        fleet_capacity = float(accounting["fleet_capacity_min"])
+        shovel_busy = {
+            shovel.shovel_id: sum(
+                self.clipped_segment_min(segment, SHIFT_MIN)
+                for segment in self.trace_segments
+                if segment["state"] == "loading" and segment.get("target_id") == shovel.shovel_id
+            )
+            for shovel in self.shovels
+        }
+        shovel_idle = sum(max(0.0, SHIFT_MIN - busy) for busy in shovel_busy.values())
+        swap_waits = [
+            self.clipped_segment_min(segment, SHIFT_MIN)
+            for segment in self.trace_segments
+            if segment["state"] == "queue_swap" and self.clipped_segment_min(segment, SHIFT_MIN) > 0.0
+        ]
+        completed_swaps = [event for event in self.swap_events if event["time"] <= SHIFT_MIN]
+        station_counts = {
+            station.station_id: sum(1 for event in completed_swaps if event["station_id"] == station.station_id)
+            for station in self.stations
+        }
+        shovel_jobs = {
+            shovel.shovel_id: sum(1 for event in self.production_events if event["shovel_id"] == shovel.shovel_id)
+            for shovel in self.shovels
+        }
         self.kpi.update({
-            "truck_productive_utilization_pct": round(truck_productive / (TRUCK_COUNT * SHIFT_MIN) * 100.0, 2),
-            "truck_queue_pct": round(truck_queue / (TRUCK_COUNT * SHIFT_MIN) * 100.0, 2),
+            "truck_queue_min": truck_queue,
+            "load_queue_min": state.get("queue_load", 0.0),
+            "dump_queue_min": state.get("queue_dump", 0.0),
+            "swap_queue_min": state.get("queue_swap", 0.0),
+            "swap_count": len(completed_swaps),
+            "preventive_swap_count": sum(1 for event in completed_swaps if event["reason"] == "preventive"),
+            "forced_swap_count": sum(1 for event in completed_swaps if event["reason"] == "forced"),
+        })
+        self.kpi.update({
+            "truck_productive_min": round(truck_productive, 3),
+            "truck_productive_utilization_pct": round(truck_productive / fleet_capacity * 100.0, 2),
+            "truck_queue_pct": round(truck_queue / fleet_capacity * 100.0, 2),
+            "truck_idle_unaccounted_min": round(accounting["idle_unaccounted_min"], 3),
+            "truck_idle_unaccounted_pct": round(accounting["idle_unaccounted_min"] / fleet_capacity * 100.0, 2),
+            "timeline_overlap_min": round(accounting["overlap_min"], 6),
+            "time_accounting_error_min": round(
+                fleet_capacity - truck_productive - truck_queue - accounting["idle_unaccounted_min"], 6
+            ),
             "avg_queue_min_per_completed_trip": round(self.kpi["truck_queue_min"] / max(1, self.kpi["completed_trips"]), 3),
             "avg_swap_wait_min": round(statistics.mean(swap_waits), 3) if swap_waits else 0.0,
             "p95_swap_wait_min": round(pct(swap_waits, 0.95), 3) if swap_waits else 0.0,
             "shovel_idle_min": round(shovel_idle, 3),
-            "avg_shovel_utilization_pct": round(statistics.mean([s.busy_min / SHIFT_MIN * 100 for s in self.shovels]), 2),
-            "station_load_std": round(statistics.pstdev([s.service_count for s in self.stations]), 3),
-            "station_service_counts": {s.station_id: s.service_count for s in self.stations},
-            "shovel_jobs": {s.shovel_id: s.jobs for s in self.shovels},
+            "avg_shovel_utilization_pct": round(statistics.mean([busy / SHIFT_MIN * 100 for busy in shovel_busy.values()]), 2),
+            "station_load_std": round(statistics.pstdev(station_counts.values()), 3),
+            "station_service_counts": station_counts,
+            "shovel_jobs": shovel_jobs,
+            "minimum_soc_pct": round(min(self.soc_observations), 3),
+            "p05_soc_pct": round(pct(self.soc_observations, 0.05), 3),
+            "scenario": self.scenario,
+            "seed": self.seed,
             "tons_per_truck": round(self.kpi["total_tons"] / TRUCK_COUNT, 3),
         })
         for key in ["coal_tons", "spoil_tons", "total_tons", "truck_queue_min", "load_queue_min", "dump_queue_min", "swap_queue_min"]:

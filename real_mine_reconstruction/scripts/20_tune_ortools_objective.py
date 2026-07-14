@@ -110,12 +110,25 @@ def apply_config(module, config: dict[str, Any]) -> None:
     module.PARALLEL_CASES = False
 
 
-def run_config(config: dict[str, Any], truck_count: int, tag: str) -> dict[str, Any]:
+def run_config(
+    config: dict[str, Any],
+    truck_count: int,
+    tag: str,
+    seed: int | None = None,
+    scenario: dict[str, Any] | None = None,
+    route_network: Any | None = None,
+) -> dict[str, Any]:
     module = load_assignment_module(tag)
     apply_config(module, config)
     policy_mod = module.load_policy_module()
     started = time.perf_counter()
-    case = module.run_case(policy_mod, truck_count)
+    case = module.run_case(
+        policy_mod,
+        truck_count,
+        seed=seed,
+        scenario=scenario,
+        route_network=route_network,
+    )
     elapsed = time.perf_counter() - started
     return {
         "config_name": config["name"],
