@@ -4,6 +4,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
+node_modules/
 
 # Local/editor/runtime state
 .agents/
@@ -30,3 +32,8 @@ Energy consumption prediction of electric vehicles for data-scarce.pdf
 
 # Local handoff bundles
 *.bundle
+
+# Journal-paper QA intermediates
+paper/final/preview_*.png
+paper/final/*.inspect.ndjson
+paper/final/qa/

@@ -1,0 +1,1012 @@
+{
+  "protocol": {
+    "name": "layer12_adaptive_microbatch_holdout",
+    "truck_count": 100,
+    "shift_min": 1260,
+    "seeds": [
+      20260801,
+      20260802,
+      20260803,
+      20260804,
+      20260805,
+      20260806,
+      20260807,
+      20260808,
+      20260809,
+      20260810,
+      20260811,
+      20260812,
+      20260813,
+      20260814,
+      20260815,
+      20260816,
+      20260817,
+      20260818,
+      20260819,
+      20260820
+    ],
+    "scenario": {
+      "name": "normal_operation_v2",
+      "scenario_version": "normal-v2",
+      "travel_time_factor": 1.0,
+      "energy_factor": 1.0,
+      "loading_time_factor": 1.0,
+      "loading_time_variation_pct": 0.1,
+      "dump_time_factor": 1.0,
+      "swap_service_factor": 1.0,
+      "initial_soc_offset": 0.0,
+      "initial_soc_jitter": 0.0,
+      "hard_constraints": true,
+      "require_shift_end_return": true,
+      "swap_arrival_safety_soc_pct": 19.0,
+      "endgame_direct_return_horizon_min": 90.0
+    },
+    "policies": [
+      "rolling",
+      "layer11_refined",
+      "layer12_adaptive"
+    ]
+  },
+  "main_results": {
+    "rolling": {
+      "total_tons": 203802.0,
+      "completed_trips": 2423.7,
+      "truck_queue_min": 38190.1583,
+      "load_queue_min": 11209.2211,
+      "swap_queue_min": 26980.9372,
+      "dispatch_hold_min": 0.0,
+      "minimum_soc_pct": 19.06435,
+      "decision_time_p50_ms": 1.353985,
+      "decision_time_p95_ms": 2.128835,
+      "provenance_pct": {
+        "gps_calibrated": 29.7627,
+        "inferred": 24.70835,
+        "formula_fallback": 45.52895
+      }
+    },
+    "layer11_refined": {
+      "total_tons": 213744.0,
+      "completed_trips": 2547.4,
+      "truck_queue_min": 33979.5515,
+      "load_queue_min": 20225.84985,
+      "swap_queue_min": 13753.701649999999,
+      "dispatch_hold_min": 2700.6652999999983,
+      "minimum_soc_pct": 19.00845,
+      "decision_time_p50_ms": 2.255345,
+      "decision_time_p95_ms": 4.450805,
+      "mean_batch_size": 6.22725055,
+      "mean_batch_window_min": 1.68676995,
+      "provenance_pct": {
+        "gps_calibrated": 30.57985,
+        "inferred": 24.7557,
+        "formula_fallback": 44.66445
+      }
+    },
+    "layer12_adaptive": {
+      "total_tons": 214560.0,
+      "completed_trips": 2559.6,
+      "truck_queue_min": 34898.4436,
+      "load_queue_min": 20619.25165,
+      "swap_queue_min": 14279.19195,
+      "dispatch_hold_min": 746.8185000000005,
+      "minimum_soc_pct": 19.0057,
+      "decision_time_p50_ms": 0.97417,
+      "decision_time_p95_ms": 2.405665,
+      "mean_batch_size": 2.93427685,
+      "mean_batch_window_min": 0.4616661,
+      "provenance_pct": {
+        "gps_calibrated": 31.41305,
+        "inferred": 24.8116,
+        "formula_fallback": 43.7753
+      }
+    }
+  },
+  "paired_deltas": {
+    "layer11_refined_vs_rolling": {
+      "total_tons": {
+        "mean": 9942.0,
+        "sd": 821.907922,
+        "ci95_low": 9557.33755,
+        "ci95_high": 10326.66245
+      },
+      "completed_trips": {
+        "mean": 123.7,
+        "sd": 8.124686,
+        "ci95_low": 119.897553,
+        "ci95_high": 127.502447
+      },
+      "truck_queue_min": {
+        "mean": -4210.6068,
+        "sd": 2544.775801,
+        "ci95_low": -5401.59142,
+        "ci95_high": -3019.62218
+      },
+      "load_queue_min": {
+        "mean": 9016.62875,
+        "sd": 595.286864,
+        "ci95_low": 8738.027587,
+        "ci95_high": 9295.229913
+      },
+      "swap_queue_min": {
+        "mean": -13227.23555,
+        "sd": 2653.668639,
+        "ci95_low": -14469.183282,
+        "ci95_high": -11985.287818
+      },
+      "dispatch_hold_min": {
+        "mean": 2700.6653,
+        "sd": 31.377713,
+        "ci95_low": 2685.980166,
+        "ci95_high": 2715.350434
+      },
+      "minimum_soc_pct": {
+        "mean": -0.0559,
+        "sd": 0.060338,
+        "ci95_low": -0.084139,
+        "ci95_high": -0.027661
+      }
+    },
+    "layer12_adaptive_vs_rolling": {
+      "total_tons": {
+        "mean": 10758.0,
+        "sd": 993.979773,
+        "ci95_low": 10292.805926,
+        "ci95_high": 11223.194074
+      },
+      "completed_trips": {
+        "mean": 135.9,
+        "sd": 9.101186,
+        "ci95_low": 131.640539,
+        "ci95_high": 140.159461
+      },
+      "truck_queue_min": {
+        "mean": -3291.7147,
+        "sd": 2652.801614,
+        "ci95_low": -4533.256654,
+        "ci95_high": -2050.172746
+      },
+      "load_queue_min": {
+        "mean": 9410.03055,
+        "sd": 839.184793,
+        "ci95_low": 9017.282324,
+        "ci95_high": 9802.778776
+      },
+      "swap_queue_min": {
+        "mean": -12701.74525,
+        "sd": 2578.035802,
+        "ci95_low": -13908.295936,
+        "ci95_high": -11495.194564
+      },
+      "dispatch_hold_min": {
+        "mean": 746.8185,
+        "sd": 12.988433,
+        "ci95_low": 740.739763,
+        "ci95_high": 752.897237
+      },
+      "minimum_soc_pct": {
+        "mean": -0.05865,
+        "sd": 0.060926,
+        "ci95_low": -0.087164,
+        "ci95_high": -0.030136
+      }
+    },
+    "layer12_adaptive_vs_layer11_refined": {
+      "total_tons": {
+        "mean": 816.0,
+        "sd": 871.021179,
+        "ci95_low": 408.351976,
+        "ci95_high": 1223.648024
+      },
+      "completed_trips": {
+        "mean": 12.2,
+        "sd": 4.311551,
+        "ci95_low": 10.182144,
+        "ci95_high": 14.217856
+      },
+      "truck_queue_min": {
+        "mean": 918.8921,
+        "sd": 1905.636738,
+        "ci95_low": 27.031982,
+        "ci95_high": 1810.752218
+      },
+      "load_queue_min": {
+        "mean": 393.4018,
+        "sd": 837.220249,
+        "ci95_low": 1.573004,
+        "ci95_high": 785.230596
+      },
+      "swap_queue_min": {
+        "mean": 525.4903,
+        "sd": 1704.797194,
+        "ci95_low": -272.374579,
+        "ci95_high": 1323.355179
+      },
+      "dispatch_hold_min": {
+        "mean": -1953.8468,
+        "sd": 36.066885,
+        "ci95_low": -1970.726521,
+        "ci95_high": -1936.967079
+      },
+      "minimum_soc_pct": {
+        "mean": -0.00275,
+        "sd": 0.010203,
+        "ci95_low": -0.007525,
+        "ci95_high": 0.002025
+      }
+    }
+  },
+  "acceptance": {
+    "all_layer11_runs_safe": true,
+    "all_layer11_timelines_valid": true,
+    "production_ci95_above_zero": true,
+    "passed": true,
+    "layer12": {
+      "all_runs_safe": true,
+      "all_timelines_valid": true,
+      "production_ci95_above_zero": true,
+      "dispatch_hold_ci95_below_zero": true,
+      "passed": true
+    }
+  },
+  "ablation": {
+    "full": {
+      "run_count": 20,
+      "safe": true,
+      "total_tons_mean": 214864.0,
+      "truck_queue_min_mean": 35201.18775,
+      "dispatch_hold_min_mean": 744.6770499999986
+    },
+    "no_soc_urgency": {
+      "run_count": 20,
+      "safe": true,
+      "total_tons_mean": 214669.0,
+      "truck_queue_min_mean": 35230.73995,
+      "dispatch_hold_min_mean": 872.3415499999996,
+      "paired_vs_full": {
+        "total_tons": {
+          "mean": -195.0,
+          "sd": 812.47834,
+          "ci95_low": -575.249296,
+          "ci95_high": 185.249296
+        },
+        "truck_queue_min": {
+          "mean": 29.5522,
+          "sd": 1728.514004,
+          "ci95_low": -779.412422,
+          "ci95_high": 838.516822
+        },
+        "dispatch_hold_min": {
+          "mean": 127.6645,
+          "sd": 20.196332,
+          "ci95_low": 118.212382,
+          "ci95_high": 137.116618
+        }
+      }
+    },
+    "no_resource_pressure": {
+      "run_count": 20,
+      "safe": true,
+      "total_tons_mean": 214909.0,
+      "truck_queue_min_mean": 35420.7987,
+      "dispatch_hold_min_mean": 586.3998999999988,
+      "paired_vs_full": {
+        "total_tons": {
+          "mean": 45.0,
+          "sd": 974.838718,
+          "ci95_low": -411.235838,
+          "ci95_high": 501.235838
+        },
+        "truck_queue_min": {
+          "mean": 219.61095,
+          "sd": 2168.890079,
+          "ci95_low": -795.454788,
+          "ci95_high": 1234.676688
+        },
+        "dispatch_hold_min": {
+          "mean": -158.27715,
+          "sd": 19.640121,
+          "ci95_low": -167.468955,
+          "ci95_high": -149.085345
+        }
+      }
+    },
+    "no_endgame_shrink": {
+      "run_count": 20,
+      "safe": true,
+      "total_tons_mean": 214863.0,
+      "truck_queue_min_mean": 35199.81535,
+      "dispatch_hold_min_mean": 755.1543499999989,
+      "paired_vs_full": {
+        "total_tons": {
+          "mean": -1.0,
+          "sd": 88.132675,
+          "ci95_low": -42.247115,
+          "ci95_high": 40.247115
+        },
+        "truck_queue_min": {
+          "mean": -1.3724,
+          "sd": 13.67198,
+          "ci95_low": -7.771045,
+          "ci95_high": 5.026245
+        },
+        "dispatch_hold_min": {
+          "mean": 10.4773,
+          "sd": 2.819869,
+          "ci95_low": 9.157569,
+          "ci95_high": 11.797031
+        }
+      }
+    },
+    "fixed_window_timing": {
+      "run_count": 20,
+      "safe": true,
+      "total_tons_mean": 213624.0,
+      "truck_queue_min_mean": 33602.96645,
+      "dispatch_hold_min_mean": 2709.2568499999993,
+      "paired_vs_full": {
+        "total_tons": {
+          "mean": -1240.0,
+          "sd": 834.871563,
+          "ci95_low": -1630.729584,
+          "ci95_high": -849.270416
+        },
+        "truck_queue_min": {
+          "mean": -1598.2213,
+          "sd": 1992.358702,
+          "ci95_low": -2530.668303,
+          "ci95_high": -665.774297
+        },
+        "dispatch_hold_min": {
+          "mean": 1964.5798,
+          "sd": 37.489514,
+          "ci95_low": 1947.034272,
+          "ci95_high": 1982.125328
+        }
+      }
+    }
+  },
+  "network_support": {
+    "gps_supported_segments": 2800,
+    "inference_only_segments": 0,
+    "fallback_only_segments": 2910
+  },
+  "statistical_diagnostics": {
+    "throughput": {
+      "mean": 816.0,
+      "sd": 871.021179269966,
+      "se": 194.76625666896743,
+      "df": 19,
+      "effect_pct": 0.3817651021783068,
+      "paired_dz": 0.9368314105564216,
+      "positive_pairs": 17,
+      "n": 20,
+      "bootstrap_ci95": [
+        456.0,
+        1193.0
+      ],
+      "signflip_ci95": [
+        449.5900000000001,
+        1183.6
+      ]
+    },
+    "combined_wait": {
+      "mean": -1034.954699999998,
+      "sd": 1899.4394427859945,
+      "se": 424.7275713213806,
+      "df": 19,
+      "effect_pct": -2.821561021962111,
+      "paired_dz": -0.5448737541650618,
+      "positive_pairs": 7,
+      "n": 20,
+      "bootstrap_ci95": [
+        -1861.7224362499971,
+        -230.9826024999978
+      ],
+      "signflip_ci95": [
+        -1845.0460742499974,
+        -232.46886974999776
+      ]
+    }
+  },
+  "audit": {
+    "main": {
+      "hard_constraint_violations": 0.0,
+      "low_soc_events": 0.0,
+      "unreturned_trucks": 0.0,
+      "timeline_overlap_min": 0.0,
+      "time_accounting_error_abs_min": 0.0,
+      "run_count": 60
+    },
+    "ablation": {
+      "hard_constraint_violations": 0.0,
+      "low_soc_events": 0.0,
+      "unreturned_trucks": 0.0,
+      "timeline_overlap_min": 0.0,
+      "time_accounting_error_abs_min": 0.0,
+      "run_count": 100
+    }
+  },
+  "derived": {
+    "layer12_vs_layer11_combined_wait_min": {
+      "mean": -1034.954699999998,
+      "sd": 1899.4394427859945,
+      "ci95_low": -1923.9197002373594,
+      "ci95_high": -145.98969976263652,
+      "definition": "facility queue plus dispatch hold"
+    }
+  },
+  "matched_control": {
+    "selected_window_min": 0.05,
+    "screening_summaries": {
+      "fixed_0.000": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215832.0,
+        "completed_trips_mean": 2572.8,
+        "truck_queue_min_mean": 35590.3064,
+        "load_queue_min_mean": 19154.4246,
+        "swap_queue_min_mean": 16435.8818,
+        "dispatch_hold_min_mean": 0.0,
+        "combined_wait_min_mean": 35590.3064,
+        "minimum_soc_pct_mean": 19.0034,
+        "mean_batch_size_mean": 1.032047,
+        "mean_batch_window_min_mean": 0.0,
+        "decision_time_total_ms_mean": 1072.2464,
+        "decision_time_p50_ms_mean": 0.28362,
+        "decision_time_p95_ms_mean": 0.5877
+      },
+      "fixed_0.025": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215872.0,
+        "completed_trips_mean": 2570.0,
+        "truck_queue_min_mean": 36686.4928,
+        "load_queue_min_mean": 19230.8244,
+        "swap_queue_min_mean": 17455.6684,
+        "dispatch_hold_min_mean": 1.8992,
+        "combined_wait_min_mean": 36688.392,
+        "minimum_soc_pct_mean": 19.0056,
+        "mean_batch_size_mean": 1.08837,
+        "mean_batch_window_min_mean": 0.000638,
+        "decision_time_total_ms_mean": 1071.27632,
+        "decision_time_p50_ms_mean": 0.28966,
+        "decision_time_p95_ms_mean": 0.64186
+      },
+      "fixed_0.050": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215944.0,
+        "completed_trips_mean": 2572.0,
+        "truck_queue_min_mean": 36166.303,
+        "load_queue_min_mean": 20069.6948,
+        "swap_queue_min_mean": 16096.6082,
+        "dispatch_hold_min_mean": 8.252,
+        "combined_wait_min_mean": 36174.555,
+        "minimum_soc_pct_mean": 19.0096,
+        "mean_batch_size_mean": 1.153935,
+        "mean_batch_window_min_mean": 0.002887,
+        "decision_time_total_ms_mean": 1060.09486,
+        "decision_time_p50_ms_mean": 0.29868,
+        "decision_time_p95_ms_mean": 0.71738
+      },
+      "fixed_0.075": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215804.0,
+        "completed_trips_mean": 2571.4,
+        "truck_queue_min_mean": 35972.9334,
+        "load_queue_min_mean": 20230.1376,
+        "swap_queue_min_mean": 15742.7958,
+        "dispatch_hold_min_mean": 18.4208,
+        "combined_wait_min_mean": 35991.3542,
+        "minimum_soc_pct_mean": 19.0122,
+        "mean_batch_size_mean": 1.219653,
+        "mean_batch_window_min_mean": 0.006656,
+        "decision_time_total_ms_mean": 1078.21398,
+        "decision_time_p50_ms_mean": 0.33638,
+        "decision_time_p95_ms_mean": 0.79536
+      },
+      "fixed_0.100": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215684.0,
+        "completed_trips_mean": 2571.8,
+        "truck_queue_min_mean": 35758.5676,
+        "load_queue_min_mean": 19855.5366,
+        "swap_queue_min_mean": 15903.031,
+        "dispatch_hold_min_mean": 30.504,
+        "combined_wait_min_mean": 35789.0716,
+        "minimum_soc_pct_mean": 19.012,
+        "mean_batch_size_mean": 1.281715,
+        "mean_batch_window_min_mean": 0.011448,
+        "decision_time_total_ms_mean": 1038.18468,
+        "decision_time_p50_ms_mean": 0.33326,
+        "decision_time_p95_ms_mean": 0.8233
+      },
+      "fixed_0.125": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215628.0,
+        "completed_trips_mean": 2570.6,
+        "truck_queue_min_mean": 35423.322,
+        "load_queue_min_mean": 20090.6924,
+        "swap_queue_min_mean": 15332.6296,
+        "dispatch_hold_min_mean": 45.1688,
+        "combined_wait_min_mean": 35468.4908,
+        "minimum_soc_pct_mean": 19.0056,
+        "mean_batch_size_mean": 1.339395,
+        "mean_batch_window_min_mean": 0.0174,
+        "decision_time_total_ms_mean": 1041.1454,
+        "decision_time_p50_ms_mean": 0.35338,
+        "decision_time_p95_ms_mean": 0.86812
+      },
+      "fixed_0.150": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215896.0,
+        "completed_trips_mean": 2568.4,
+        "truck_queue_min_mean": 36658.6468,
+        "load_queue_min_mean": 19507.8054,
+        "swap_queue_min_mean": 17150.8414,
+        "dispatch_hold_min_mean": 61.1312,
+        "combined_wait_min_mean": 36719.778,
+        "minimum_soc_pct_mean": 19.006,
+        "mean_batch_size_mean": 1.401265,
+        "mean_batch_window_min_mean": 0.024156,
+        "decision_time_total_ms_mean": 1042.91744,
+        "decision_time_p50_ms_mean": 0.37786,
+        "decision_time_p95_ms_mean": 0.92128
+      },
+      "fixed_0.300": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215484.0,
+        "completed_trips_mean": 2567.0,
+        "truck_queue_min_mean": 36137.9604,
+        "load_queue_min_mean": 20540.7386,
+        "swap_queue_min_mean": 15597.2218,
+        "dispatch_hold_min_mean": 192.2762,
+        "combined_wait_min_mean": 36330.2366,
+        "minimum_soc_pct_mean": 19.0044,
+        "mean_batch_size_mean": 1.776407,
+        "mean_batch_window_min_mean": 0.085647,
+        "decision_time_total_ms_mean": 1045.06998,
+        "decision_time_p50_ms_mean": 0.49894,
+        "decision_time_p95_ms_mean": 1.21074
+      },
+      "fixed_0.450": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215420.0,
+        "completed_trips_mean": 2566.6,
+        "truck_queue_min_mean": 35960.0518,
+        "load_queue_min_mean": 20755.5756,
+        "swap_queue_min_mean": 15204.4762,
+        "dispatch_hold_min_mean": 359.6774,
+        "combined_wait_min_mean": 36319.7292,
+        "minimum_soc_pct_mean": 19.0046,
+        "mean_batch_size_mean": 2.146785,
+        "mean_batch_window_min_mean": 0.177815,
+        "decision_time_total_ms_mean": 989.27922,
+        "decision_time_p50_ms_mean": 0.56676,
+        "decision_time_p95_ms_mean": 1.33354
+      },
+      "fixed_0.600": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215336.0,
+        "completed_trips_mean": 2564.0,
+        "truck_queue_min_mean": 36186.8846,
+        "load_queue_min_mean": 21046.133,
+        "swap_queue_min_mean": 15140.7516,
+        "dispatch_hold_min_mean": 545.2502,
+        "combined_wait_min_mean": 36732.1348,
+        "minimum_soc_pct_mean": 19.0086,
+        "mean_batch_size_mean": 2.537073,
+        "mean_batch_window_min_mean": 0.285256,
+        "decision_time_total_ms_mean": 985.08684,
+        "decision_time_p50_ms_mean": 0.67104,
+        "decision_time_p95_ms_mean": 1.5746
+      },
+      "fixed_0.900": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 214344.0,
+        "completed_trips_mean": 2558.0,
+        "truck_queue_min_mean": 34767.4202,
+        "load_queue_min_mean": 20490.4172,
+        "swap_queue_min_mean": 14277.003,
+        "dispatch_hold_min_mean": 942.6932,
+        "combined_wait_min_mean": 35710.1134,
+        "minimum_soc_pct_mean": 19.0122,
+        "mean_batch_size_mean": 3.294988,
+        "mean_batch_window_min_mean": 0.537651,
+        "decision_time_total_ms_mean": 979.10982,
+        "decision_time_p50_ms_mean": 0.88648,
+        "decision_time_p95_ms_mean": 2.01644
+      },
+      "fixed_1.200": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 214072.0,
+        "completed_trips_mean": 2555.6,
+        "truck_queue_min_mean": 34200.8926,
+        "load_queue_min_mean": 20804.4536,
+        "swap_queue_min_mean": 13396.439,
+        "dispatch_hold_min_mean": 1355.3442,
+        "combined_wait_min_mean": 35556.2368,
+        "minimum_soc_pct_mean": 19.0034,
+        "mean_batch_size_mean": 4.030268,
+        "mean_batch_window_min_mean": 0.815405,
+        "decision_time_total_ms_mean": 981.54346,
+        "decision_time_p50_ms_mean": 1.11248,
+        "decision_time_p95_ms_mean": 2.33782
+      },
+      "fixed_1.500": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 213932.0,
+        "completed_trips_mean": 2548.6,
+        "truck_queue_min_mean": 35142.5048,
+        "load_queue_min_mean": 19986.9122,
+        "swap_queue_min_mean": 15155.5926,
+        "dispatch_hold_min_mean": 1820.2066,
+        "combined_wait_min_mean": 36962.7114,
+        "minimum_soc_pct_mean": 19.0052,
+        "mean_batch_size_mean": 4.833382,
+        "mean_batch_window_min_mean": 1.142803,
+        "decision_time_total_ms_mean": 963.8735,
+        "decision_time_p50_ms_mean": 1.32656,
+        "decision_time_p95_ms_mean": 2.66164
+      },
+      "fixed_1.800": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 214140.0,
+        "completed_trips_mean": 2552.6,
+        "truck_queue_min_mean": 34551.2854,
+        "load_queue_min_mean": 20687.7572,
+        "swap_queue_min_mean": 13863.5282,
+        "dispatch_hold_min_mean": 2207.5946,
+        "combined_wait_min_mean": 36758.88,
+        "minimum_soc_pct_mean": 19.0084,
+        "mean_batch_size_mean": 5.602457,
+        "mean_batch_window_min_mean": 1.397934,
+        "decision_time_total_ms_mean": 968.28936,
+        "decision_time_p50_ms_mean": 1.54906,
+        "decision_time_p95_ms_mean": 3.06888
+      },
+      "fixed_2.100": {
+        "run_count": 5,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 214000.0,
+        "completed_trips_mean": 2546.4,
+        "truck_queue_min_mean": 35033.058,
+        "load_queue_min_mean": 20075.2286,
+        "swap_queue_min_mean": 14957.8294,
+        "dispatch_hold_min_mean": 2701.4944,
+        "combined_wait_min_mean": 37734.5524,
+        "minimum_soc_pct_mean": 19.0072,
+        "mean_batch_size_mean": 6.235643,
+        "mean_batch_window_min_mean": 1.6781,
+        "decision_time_total_ms_mean": 968.79936,
+        "decision_time_p50_ms_mean": 1.72432,
+        "decision_time_p95_ms_mean": 3.39688
+      }
+    },
+    "holdout_summaries": {
+      "tuned_fixed": {
+        "run_count": 20,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215848.0,
+        "completed_trips_mean": 2571.3,
+        "truck_queue_min_mean": 36100.4219,
+        "load_queue_min_mean": 19405.84725,
+        "swap_queue_min_mean": 16694.57465,
+        "dispatch_hold_min_mean": 8.0071,
+        "combined_wait_min_mean": 36108.429,
+        "minimum_soc_pct_mean": 19.00805,
+        "mean_batch_size_mean": 1.150468,
+        "mean_batch_window_min_mean": 0.002803,
+        "decision_time_total_ms_mean": 994.91894,
+        "decision_time_p50_ms_mean": 0.28798,
+        "decision_time_p95_ms_mean": 0.649535
+      },
+      "matched_0p464_fixed": {
+        "run_count": 20,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 215256.0,
+        "completed_trips_mean": 2565.3,
+        "truck_queue_min_mean": 35881.58025,
+        "load_queue_min_mean": 20508.39975,
+        "swap_queue_min_mean": 15373.1805,
+        "dispatch_hold_min_mean": 375.5756,
+        "combined_wait_min_mean": 36257.15585,
+        "minimum_soc_pct_mean": 19.0057,
+        "mean_batch_size_mean": 2.195136,
+        "mean_batch_window_min_mean": 0.185695,
+        "decision_time_total_ms_mean": 918.889415,
+        "decision_time_p50_ms_mean": 0.532235,
+        "decision_time_p95_ms_mean": 1.236205
+      },
+      "layer12_adaptive": {
+        "run_count": 20,
+        "safe": true,
+        "all_timelines_valid": true,
+        "total_tons_mean": 214560.0,
+        "completed_trips_mean": 2559.6,
+        "truck_queue_min_mean": 34898.4436,
+        "load_queue_min_mean": 20619.25165,
+        "swap_queue_min_mean": 14279.19195,
+        "dispatch_hold_min_mean": 746.8185,
+        "combined_wait_min_mean": 35645.2621,
+        "minimum_soc_pct_mean": 19.0057,
+        "mean_batch_size_mean": 2.934277,
+        "mean_batch_window_min_mean": 0.461666,
+        "decision_time_total_ms_mean": 892.2361,
+        "decision_time_p50_ms_mean": 0.73457,
+        "decision_time_p95_ms_mean": 1.609935
+      }
+    },
+    "paired_comparisons": {
+      "layer12_vs_tuned_fixed": {
+        "direction": "Layer12 minus fixed-window control",
+        "paired_seed_count": 20,
+        "student_t_two_sided_ci": 0.95,
+        "metrics": {
+          "total_tons": {
+            "mean": -1288.0,
+            "sd": 943.038761,
+            "ci95_low": -1729.353089,
+            "ci95_high": -846.646911,
+            "effect_pct_of_fixed_mean": -0.596716
+          },
+          "completed_trips": {
+            "mean": -11.7,
+            "sd": 4.878524,
+            "ci95_low": -13.983206,
+            "ci95_high": -9.416794,
+            "effect_pct_of_fixed_mean": -0.455023
+          },
+          "truck_queue_min": {
+            "mean": -1201.9783,
+            "sd": 1812.732567,
+            "ci95_low": -2050.358187,
+            "ci95_high": -353.598413,
+            "effect_pct_of_fixed_mean": -3.329541
+          },
+          "load_queue_min": {
+            "mean": 1213.4044,
+            "sd": 965.998567,
+            "ci95_low": 761.305855,
+            "ci95_high": 1665.502945,
+            "effect_pct_of_fixed_mean": 6.252777
+          },
+          "swap_queue_min": {
+            "mean": -2415.3827,
+            "sd": 1612.275729,
+            "ci95_low": -3169.94646,
+            "ci95_high": -1660.81894,
+            "effect_pct_of_fixed_mean": -14.46807
+          },
+          "dispatch_hold_min": {
+            "mean": 738.8114,
+            "sd": 13.108296,
+            "ci95_low": 732.676565,
+            "ci95_high": 744.946235,
+            "effect_pct_of_fixed_mean": 9226.953579
+          },
+          "combined_wait_min": {
+            "mean": -463.1669,
+            "sd": 1809.255569,
+            "ci95_low": -1309.919511,
+            "ci95_high": 383.585711,
+            "effect_pct_of_fixed_mean": -1.282711
+          },
+          "minimum_soc_pct": {
+            "mean": -0.00235,
+            "sd": 0.007631,
+            "ci95_low": -0.005922,
+            "ci95_high": 0.001222,
+            "effect_pct_of_fixed_mean": -0.012363
+          },
+          "mean_batch_size": {
+            "mean": 1.783809,
+            "sd": 0.035723,
+            "ci95_low": 1.76709,
+            "ci95_high": 1.800528,
+            "effect_pct_of_fixed_mean": 155.050727
+          },
+          "mean_batch_window_min": {
+            "mean": 0.458863,
+            "sd": 0.008901,
+            "ci95_low": 0.454697,
+            "ci95_high": 0.463029,
+            "effect_pct_of_fixed_mean": 16370.424545
+          },
+          "decision_time_total_ms": {
+            "mean": -102.68284,
+            "sd": 36.241277,
+            "ci95_low": -119.644179,
+            "ci95_high": -85.721501,
+            "effect_pct_of_fixed_mean": -10.320724
+          },
+          "decision_time_p50_ms": {
+            "mean": 0.44659,
+            "sd": 0.0188,
+            "ci95_low": 0.437791,
+            "ci95_high": 0.455389,
+            "effect_pct_of_fixed_mean": 155.076741
+          },
+          "decision_time_p95_ms": {
+            "mean": 0.9604,
+            "sd": 0.067587,
+            "ci95_low": 0.928768,
+            "ci95_high": 0.992032,
+            "effect_pct_of_fixed_mean": 147.859623
+          }
+        }
+      },
+      "layer12_vs_matched_0p464_fixed": {
+        "direction": "Layer12 minus fixed-window control",
+        "paired_seed_count": 20,
+        "student_t_two_sided_ci": 0.95,
+        "metrics": {
+          "total_tons": {
+            "mean": -696.0,
+            "sd": 958.850189,
+            "ci95_low": -1144.75302,
+            "ci95_high": -247.24698,
+            "effect_pct_of_fixed_mean": -0.323336
+          },
+          "completed_trips": {
+            "mean": -5.7,
+            "sd": 3.54074,
+            "ci95_low": -7.357108,
+            "ci95_high": -4.042892,
+            "effect_pct_of_fixed_mean": -0.222196
+          },
+          "truck_queue_min": {
+            "mean": -983.13665,
+            "sd": 2212.493412,
+            "ci95_low": -2018.609254,
+            "ci95_high": 52.335954,
+            "effect_pct_of_fixed_mean": -2.739948
+          },
+          "load_queue_min": {
+            "mean": 110.8519,
+            "sd": 927.997495,
+            "ci95_low": -323.461702,
+            "ci95_high": 545.165502,
+            "effect_pct_of_fixed_mean": 0.54052
+          },
+          "swap_queue_min": {
+            "mean": -1093.98855,
+            "sd": 1958.272558,
+            "ci95_low": -2010.482843,
+            "ci95_high": -177.494257,
+            "effect_pct_of_fixed_mean": -7.116215
+          },
+          "dispatch_hold_min": {
+            "mean": 371.2429,
+            "sd": 13.499458,
+            "ci95_low": 364.924997,
+            "ci95_high": 377.560803,
+            "effect_pct_of_fixed_mean": 98.846384
+          },
+          "combined_wait_min": {
+            "mean": -611.89375,
+            "sd": 2206.704371,
+            "ci95_low": -1644.657015,
+            "ci95_high": 420.869515,
+            "effect_pct_of_fixed_mean": -1.68765
+          },
+          "minimum_soc_pct": {
+            "mean": 0.0,
+            "sd": 0.004877,
+            "ci95_low": -0.002283,
+            "ci95_high": 0.002283,
+            "effect_pct_of_fixed_mean": 0.0
+          },
+          "mean_batch_size": {
+            "mean": 0.73914,
+            "sd": 0.047802,
+            "ci95_low": 0.716768,
+            "ci95_high": 0.761512,
+            "effect_pct_of_fixed_mean": 33.671718
+          },
+          "mean_batch_window_min": {
+            "mean": 0.275971,
+            "sd": 0.009641,
+            "ci95_low": 0.271459,
+            "ci95_high": 0.280483,
+            "effect_pct_of_fixed_mean": 148.615202
+          },
+          "decision_time_total_ms": {
+            "mean": -26.653315,
+            "sd": 28.94622,
+            "ci95_low": -40.200482,
+            "ci95_high": -13.106148,
+            "effect_pct_of_fixed_mean": -2.900601
+          },
+          "decision_time_p50_ms": {
+            "mean": 0.202335,
+            "sd": 0.022351,
+            "ci95_low": 0.191875,
+            "ci95_high": 0.212795,
+            "effect_pct_of_fixed_mean": 38.016102
+          },
+          "decision_time_p95_ms": {
+            "mean": 0.37373,
+            "sd": 0.079597,
+            "ci95_low": 0.336478,
+            "ci95_high": 0.410982,
+            "effect_pct_of_fixed_mean": 30.232041
+          }
+        }
+      }
+    },
+    "safety_time_audits": {
+      "tuned_fixed": {
+        "run_count": 20,
+        "hard_constraint_violations_total": 0,
+        "low_soc_events_total": 0,
+        "unreturned_trucks_total": 0,
+        "timeline_overlap_abs_max_min": 0.0,
+        "time_accounting_error_abs_max_min": 0.0,
+        "all_safe": true,
+        "all_timelines_valid": true
+      },
+      "matched_0p464_fixed": {
+        "run_count": 20,
+        "hard_constraint_violations_total": 0,
+        "low_soc_events_total": 0,
+        "unreturned_trucks_total": 0,
+        "timeline_overlap_abs_max_min": 0.0,
+        "time_accounting_error_abs_max_min": 0.0,
+        "all_safe": true,
+        "all_timelines_valid": true
+      },
+      "layer12_adaptive": {
+        "run_count": 20,
+        "hard_constraint_violations_total": 0,
+        "low_soc_events_total": 0,
+        "unreturned_trucks_total": 0,
+        "timeline_overlap_abs_max_min": 0.0,
+        "time_accounting_error_abs_max_min": 0.0,
+        "all_safe": true,
+        "all_timelines_valid": true
+      }
+    },
+    "solver_backend_proof": {
+      "required_backend": "ortools_min_cost_flow",
+      "ortools_version": "9.15.6755",
+      "ortools_module_path": "ortools/__init__.py",
+      "dispatcher_ortools_import_available": true,
+      "python_executable": "python.exe",
+      "python_version": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+      "backend_method_call_counts": {
+        "ortools_min_cost_flow": 239260
+      },
+      "actual_primary_backend": "ortools_min_cost_flow",
+      "fallback_backend_calls_total": 0
+    }
+  }
+}

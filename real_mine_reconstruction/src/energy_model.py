@@ -8,6 +8,7 @@ has no calibrated data, it falls back to the original conservative formula.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, asdict
 from functools import lru_cache
 from pathlib import Path
@@ -34,6 +35,8 @@ class SpeedEnergyResult:
     grade_pct: float
     roughness: float
     distance_m: float
+    source: str
+    confidence: str
 
 
 TRUCK_TYPES: dict[str, TruckType] = {
@@ -94,7 +97,8 @@ def normalize_payload_state(payload: str | float | int) -> str:
 @lru_cache(maxsize=1)
 def real_lookup_table() -> dict[tuple[str, str, str, str], dict[str, Any]]:
     root = Path(__file__).resolve().parents[1]
-    complete_path = root / "outputs" / "complete_energy_model_table.json"
+    override = os.environ.get("BOONRAY_ENERGY_MODEL_TABLE")
+    complete_path = Path(override).resolve() if override else root / "outputs" / "complete_energy_model_table.json"
     table_path = complete_path if complete_path.exists() else root / "outputs" / "real_energy_model_table.json"
     if not table_path.exists():
         return {}
@@ -139,7 +143,11 @@ def query_real_speed_energy(
     speed_kmh = float(row.get("speed_kmh") or row.get("speed_kmh_p50") or row.get("speed_kmh_mean") or truck.max_speed_kmh)
     speed_kmh = clamp(speed_kmh, 1.0, truck.max_speed_kmh)
     soc_per_km = row.get("soc_drop_pct_per_km")
-    if isinstance(soc_per_km, (int, float)):
+    row_soc_delta = row.get("soc_delta_pct")
+    if isinstance(row_soc_delta, (int, float)):
+        soc_delta_pct = max(0.0, float(row_soc_delta))
+        energy_kwh = soc_delta_pct / 100.0 * truck.battery_kwh
+    elif isinstance(soc_per_km, (int, float)):
         soc_delta_pct = max(0.0, float(soc_per_km) * distance_km)
         energy_kwh = soc_delta_pct / 100.0 * truck.battery_kwh
     else:
@@ -150,12 +158,17 @@ def query_real_speed_energy(
 
     return SpeedEnergyResult(
         speed_kmh=round(speed_kmh, 2),
-        travel_time_min=round(distance_km / speed_kmh * 60.0, 4),
+        travel_time_min=round(
+            float(row.get("travel_time_min", distance_km / speed_kmh * 60.0)),
+            5,
+        ),
         energy_kwh=round(energy_kwh, 4),
-        soc_delta_pct=round(soc_delta_pct, 4),
+        soc_delta_pct=round(soc_delta_pct, 6),
         grade_pct=round(segment_grade(segment, direction), 3),
         roughness=round(float(segment.get("roughness", 1.0)), 3),
         distance_m=round(distance_m, 2),
+        source=str(row.get("source", "gps_calibrated")),
+        confidence=str(row.get("confidence", "high")),
     )
 
 
@@ -222,6 +235,8 @@ def query_formula_speed_energy(
         grade_pct=round(grade_pct, 3),
         roughness=round(roughness, 3),
         distance_m=round(distance_m, 2),
+        source="formula_fallback",
+        confidence="low",
     )
 
 

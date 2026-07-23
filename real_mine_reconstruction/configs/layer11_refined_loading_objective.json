@@ -1,4 +1,14 @@
 {
+  "_schema_version": "dispatch-config.v2",
+  "_config_hash": "477f4411224ec5b734646c8136831f8f751821b493de99aa4de93ab745606d7e",
+  "_config_hash_scope": "normalized CentralizedDispatchConfig",
+  "scenario_version": "normal-v2",
+  "valid_for": {
+    "truck_count": 100,
+    "shift_minutes": 1260,
+    "operating_mode": "normal_equipment_operation"
+  },
+  "baseline_seed": 20260708,
   "name": "sb_0p0400_dp_0p0000",
   "batch_window_min": 2.1,
   "max_batch_size": 20,

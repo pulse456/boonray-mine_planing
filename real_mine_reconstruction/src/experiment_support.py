@@ -17,7 +17,7 @@ from src.stream_json import load_json
 
 
 TASK_ROOT = Path(__file__).resolve().parents[1]
-POLICY_SCRIPT = TASK_ROOT / "scripts" / "13_run_small_scale_policy_comparison.py"
+POLICY_SCRIPT = TASK_ROOT / "src" / "simulator.py"
 LAYER7_SCRIPT = TASK_ROOT / "scripts" / "20_tune_ortools_objective.py"
 
 REPORT_METRICS = [
@@ -93,7 +93,6 @@ def run_rule_policy(
     tag: str,
 ) -> dict[str, Any]:
     module = load_module(POLICY_SCRIPT, f"robust_policy_{tag}_{time.time_ns()}")
-    module.TRUCK_COUNT = truck_count
     inference = load_json(TASK_ROOT / "outputs" / "task_type_inference.json")
     route_network = get_route_network()
     simulator = module.SmallScaleSimulator(
@@ -102,6 +101,7 @@ def run_rule_policy(
         route_network,
         seed=seed,
         scenario=scenario,
+        truck_count=truck_count,
     )
     return simulator.run()
 

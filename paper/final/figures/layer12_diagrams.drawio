@@ -1,0 +1,185 @@
+<mxfile host="app.diagrams.net" modified="2026-07-24T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="framework" name="Overall Framework">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-title" value="Data-traceable dispatch and audit framework" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=1;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="720" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-subtitle" value="Field evidence is carried through simulation, dispatch, feasibility control, and event-level verification." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;fontColor=#5F6B73;" vertex="1" parent="1">
+          <mxGeometry x="60" y="51" width="680" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h1" value="FIELD INPUT" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#4C78A8;" vertex="1" parent="1">
+          <mxGeometry x="45" y="78" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h2" value="TRACEABLE CALIBRATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#23877A;" vertex="1" parent="1">
+          <mxGeometry x="225" y="78" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h3" value="MINE SIMULATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#51797B;" vertex="1" parent="1">
+          <mxGeometry x="405" y="78" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h4" value="CLEARING CONTROL" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#C47F00;" vertex="1" parent="1">
+          <mxGeometry x="585" y="78" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n1" value="&lt;b&gt;HD map + GPS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Road geometry, speed traces, and energy observations&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=14;fontColor=#203040;fillColor=#EAF2F8;strokeColor=#4C78A8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="100" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n2" value="&lt;b&gt;Map matching + provenance&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Measured, inferred, and fallback edge attributes&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=14;fontColor=#203040;fillColor=#E8F5F2;strokeColor=#2A9D8F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="225" y="100" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n3" value="&lt;b&gt;Route model + DES&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Travel, service, queues, SOC, and resource events&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=14;fontColor=#203040;fillColor=#EDF4F5;strokeColor=#5B8A8B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="405" y="100" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n4" value="&lt;b&gt;Layer12 adaptive micro-batch clearing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Choose when pending vehicles are released&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="585" y="100" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h5" value="JOINT ALLOCATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#705493;" vertex="1" parent="1">
+          <mxGeometry x="585" y="315" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h6" value="FEASIBILITY CONTROL" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#3F7A49;" vertex="1" parent="1">
+          <mxGeometry x="315" y="315" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-h7" value="VERIFICATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#59636E;" vertex="1" parent="1">
+          <mxGeometry x="45" y="315" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n5" value="&lt;b&gt;Minimum-cost flow assignment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Centralized vehicle–task matching for each cleared batch&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="585" y="340" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n6" value="&lt;b&gt;SOC + resource clocks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Task-chain feasibility, return reserve, and capacity consistency&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="315" y="340" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n7" value="&lt;b&gt;KPI and internal checks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Throughput, waits, counters, and trace overlap&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F2F3F5;strokeColor=#59636E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="340" width="150" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-trace" value="&lt;b&gt;Traceability chain&lt;/b&gt; &#160; raw observations → mixed-source edge attributes → dispatched task chains → checked event log" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#46525A;fillColor=#FAFAFA;strokeColor=#B0B7BC;strokeWidth=1;dashed=1;dashPattern=4 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="500" width="690" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p1-n1" target="p1-n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p1-n2" target="p1-n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p1-n3" target="p1-n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e4" value="clear" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Arial;fontSize=10;fontColor=#52656F;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1-n4" target="p1-n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="p1-n5" target="p1-n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=18;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="p1-n6" target="p1-n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="adaptive-clearing" name="Adaptive Clearing">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-title" value="Opportunity-cost-based adaptive micro-batch clearing" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=1;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="720" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-subtitle" value="Layer12 releases an asynchronous batch when waiting is no longer justified or a feasibility trigger becomes active." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;fontColor=#5F6B73;" vertex="1" parent="1">
+          <mxGeometry x="55" y="51" width="690" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-panel1" value="" style="rounded=1;arcSize=6;html=1;fillColor=#F8FAFC;strokeColor=#D7E0E7;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="92" width="218" height="452" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-panel2" value="" style="rounded=1;arcSize=6;html=1;fillColor=#FFFCF6;strokeColor=#E8D9B7;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="268" y="92" width="275" height="452" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-panel3" value="" style="rounded=1;arcSize=6;html=1;fillColor=#FAF8FC;strokeColor=#DCCFE8;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="563" y="92" width="207" height="452" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-h1" value="1 &#160; ASYNCHRONOUS ARRIVALS" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#4C78A8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="102" width="198" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-h2" value="2 &#160; CLEARING RULE" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#B17600;" vertex="1" parent="1">
+          <mxGeometry x="278" y="102" width="255" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-h3" value="3 &#160; JOINT ASSIGNMENT" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#705493;" vertex="1" parent="1">
+          <mxGeometry x="573" y="102" width="187" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-timeaxis" value="" style="endArrow=block;endFill=1;strokeColor=#6D7A82;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="55" y="175" as="sourcePoint" />
+            <mxPoint x="225" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-t1" value="" style="ellipse;html=1;aspect=fixed;fillColor=#4C78A8;strokeColor=#4C78A8;" vertex="1" parent="1">
+          <mxGeometry x="73" y="169" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-t2" value="" style="ellipse;html=1;aspect=fixed;fillColor=#4C78A8;strokeColor=#4C78A8;" vertex="1" parent="1">
+          <mxGeometry x="126" y="169" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-t3" value="" style="ellipse;html=1;aspect=fixed;fillColor=#4C78A8;strokeColor=#4C78A8;" vertex="1" parent="1">
+          <mxGeometry x="194" y="169" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-tlabels" value="Truck a&#160;&#160;&#160;&#160;&#160;&#160; Truck b&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Truck c&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#6D7A82&quot;&gt;t₁&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; t₂&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; t₃&#160;&#160;&#160; time&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=10;fontColor=#3D4A52;" vertex="1" parent="1">
+          <mxGeometry x="48" y="130" width="188" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-batch" value="&lt;b&gt;Pending micro-batch B(t)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Available vehicles accumulate between events&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF2F8;strokeColor=#4C78A8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="57" y="222" width="164" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-window" value="&lt;b&gt;Maximum hold window&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:18px;color:#C47F00&quot;&gt;2.1 min&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Upper bound, not a fixed delay&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=12;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="57" y="360" width="164" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-rule" value="&lt;b&gt;Opportunity-cost comparison&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ΔH = marginal cost of holding the batch&lt;br&gt;V = bounded coordination proxy&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#A66F00&quot;&gt;&lt;b&gt;Clear when ΔH &amp;gt; V&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=8;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="295" y="142" width="221" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-overrides" value="&lt;b&gt;Clearing guards&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• SOC reserve becomes urgent&lt;br&gt;• Shift-end feasible horizon shrinks&lt;br&gt;• Current permitted window W(t) expires&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FDF9EF;strokeColor=#C89B3C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="295" y="343" width="221" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-decision" value="Any clearing&lt;br&gt;condition met?" style="rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#203040;fillColor=#FFF8E8;strokeColor=#B98414;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="343" y="466" width="125" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-release" value="&lt;b&gt;Freeze and release batch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;One decision epoch&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="585" y="150" width="163" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-mcf" value="&lt;b&gt;Minimum-cost flow&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Joint vehicle–task assignment&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="585" y="282" width="163" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-reserve" value="&lt;b&gt;Feasible dispatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Commit SOC and resource clocks&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="585" y="414" width="163" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-hold" value="No: hold and re-evaluate at the next event" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#5F6B73;fillColor=#FFFFFF;strokeColor=#A8B0B5;strokeWidth=1;dashed=1;dashPattern=4 4;" vertex="1" parent="1">
+          <mxGeometry x="57" y="488" width="164" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-arrival" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="p2-timeaxis" target="p2-batch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-batch-rule" value="on each event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.42;entryX=0;entryY=0.42;fontFamily=Arial;fontSize=9;fontColor=#52656F;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-batch" target="p2-rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-window" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="p2-window" target="p2-overrides">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-rule-decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.3;" edge="1" parent="1" source="p2-rule" target="p2-decision"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="530" y="327" /><mxPoint x="530" y="487" /></Array></mxGeometry></mxCell>
+        <mxCell id="p2-e-override-decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.32;entryY=0;" edge="1" parent="1" source="p2-overrides" target="p2-decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=16;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#3F7A49;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-decision" target="p2-release">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="548" y="501" /><mxPoint x="548" y="188" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-e-no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#7D878D;strokeWidth=1.2;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontFamily=Arial;fontSize=10;fontColor=#7D878D;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-decision" target="p2-hold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-mcf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="p2-release" target="p2-mcf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e-reserve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=14;html=1;strokeColor=#52656F;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="p2-mcf" target="p2-reserve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
+Pages (2): [0] id=framework name="Overall Framework" cells=25 | [1] id=adaptive-clearing name="Adaptive Clearing" cells=33

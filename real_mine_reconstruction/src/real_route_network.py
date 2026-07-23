@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import heapq
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from src.energy_model import query_speed_energy
 from src.stream_json import load_json
 
 
@@ -22,6 +24,8 @@ class Edge:
     from_xy: tuple[float, float]
     to_xy: tuple[float, float]
     connector: bool = False
+    source: str = "unknown"
+    confidence: str = "unknown"
 
 
 @dataclass
@@ -35,6 +39,7 @@ class Route:
     distance_m: float
     points: list[tuple[float, float]]
     segment_ids: list[str]
+    source_distance_m: dict[str, float]
 
 
 def haversine_m(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -54,12 +59,12 @@ class RealRouteNetwork:
         self.task_root = task_root
         self.connector_radius_m = connector_radius_m
         self.segments = load_json(task_root / "outputs" / "real_road_segments.json")["segments"]
-        self.energy_rows = load_json(task_root / "outputs" / "complete_energy_model_table.json")["rows"]
         self.bounds = load_json(task_root / "web" / "viewer_data.json")["bounds"]
         self.nodes: dict[str, tuple[float, float]] = {}
         self.adj: dict[tuple[str, str, str], list[Edge]] = {}
         self.resource_nodes: dict[str, str] = {}
         self.route_cache: dict[tuple[str, str, str, str], Route] = {}
+        self.resource_topology_connector_count = 0
         self._build()
 
     def node_key(self, x: float, y: float) -> str:
@@ -72,17 +77,10 @@ class RealRouteNetwork:
         self.nodes.setdefault(key, (round(x, 7), round(y, 7)))
         return key
 
-    def _energy_lookup(self) -> dict[tuple[str, str, str, str], dict[str, Any]]:
-        return {
-            (row["segment_id"], row["direction"], row["truck_type"], row["payload_state"]): row
-            for row in self.energy_rows
-        }
-
     def _append_edge(self, truck_type: str, payload: str, from_node: str, edge: Edge) -> None:
         self.adj.setdefault((truck_type, payload, from_node), []).append(edge)
 
     def _build(self) -> None:
-        lookup = self._energy_lookup()
         for segment in self.segments:
             a = self.add_node(segment["x1"], segment["y1"])
             b = self.add_node(segment["x2"], segment["y2"])
@@ -92,19 +90,111 @@ class RealRouteNetwork:
                         ("ab", a, b, (segment["x1"], segment["y1"]), (segment["x2"], segment["y2"])),
                         ("ba", b, a, (segment["x2"], segment["y2"]), (segment["x1"], segment["y1"])),
                     ]:
-                        row = lookup[(segment["segment_id"], direction, truck_type, payload)]
+                        result = query_speed_energy(truck_type, payload, segment, direction)
                         edge = Edge(
                             to_node=to_node,
                             segment_id=segment["segment_id"],
                             direction=direction,
-                            distance_m=float(row["distance_m"]),
-                            travel_time_min=float(row["travel_time_min"]),
-                            soc_delta_pct=float(row["soc_delta_pct"]),
+                            distance_m=float(result.distance_m),
+                            travel_time_min=float(result.travel_time_min),
+                            soc_delta_pct=float(result.soc_delta_pct),
                             from_xy=(float(from_xy[0]), float(from_xy[1])),
                             to_xy=(float(to_xy[0]), float(to_xy[1])),
+                            source=result.source,
+                            confidence=result.confidence,
                         )
                         self._append_edge(truck_type, payload, from_node, edge)
+        self._add_resource_topology_connectors()
         self._add_nearby_connectors()
+
+    def _add_resource_topology_connectors(self) -> None:
+        """Honor explicit successor links only when GPS also observes the lane pair."""
+        lane_path = self.task_root / "outputs" / "real_lanes.json"
+        if not lane_path.exists():
+            return
+        if os.environ.get("BOONRAY_DISABLE_GPS_TOPOLOGY") == "1":
+            return
+        topology_override = os.environ.get("BOONRAY_GPS_TOPOLOGY_PATH")
+        topology_path = (
+            Path(topology_override).resolve()
+            if topology_override
+            else self.task_root / "outputs" / "gps_observed_topology.json"
+        )
+        if not topology_path.exists():
+            return
+        observed_by_lane_pair: dict[tuple[str, str], int] = {}
+        topology = load_json(topology_path)
+        for item in topology.get("observed_transitions", []):
+            key = (str(item.get("from_lane_uid")), str(item.get("to_lane_uid")))
+            observed_by_lane_pair[key] = (
+                observed_by_lane_pair.get(key, 0) + int(item.get("count", 0))
+            )
+        lanes = load_json(lane_path).get("lanes", [])
+        by_lane_segments: dict[str, list[dict[str, Any]]] = {}
+        for segment in self.segments:
+            by_lane_segments.setdefault(str(segment.get("lane_uid")), []).append(segment)
+        terminal_nodes: dict[str, tuple[str, str]] = {}
+        for lane_uid, segments in by_lane_segments.items():
+            ordered = sorted(segments, key=lambda item: str(item["segment_id"]))
+            terminal_nodes[lane_uid] = (
+                self.node_key(float(ordered[0]["x1"]), float(ordered[0]["y1"])),
+                self.node_key(float(ordered[-1]["x2"]), float(ordered[-1]["y2"])),
+            )
+
+        added_pairs: set[tuple[str, str]] = set()
+        for lane in lanes:
+            lane_uid = str(lane.get("uid"))
+            terminals = terminal_nodes.get(lane_uid)
+            if not terminals:
+                continue
+            _, lane_end = terminals
+            for successor_uid in lane.get("successor_uid") or []:
+                successor_uid = str(successor_uid)
+                if observed_by_lane_pair.get((lane_uid, successor_uid), 0) < 20:
+                    continue
+                successor = terminal_nodes.get(successor_uid)
+                if not successor:
+                    continue
+                successor_start, _ = successor
+                if lane_end == successor_start:
+                    continue
+                gap = haversine_m(self.nodes[lane_end], self.nodes[successor_start])
+                # Below the normal connector radius the geometric stitcher
+                # already handles the link. Larger gaps need explicit resource
+                # topology evidence; very large gaps are rejected as suspect.
+                if gap <= self.connector_radius_m or gap > 60.0:
+                    continue
+                pair = (lane_end, successor_start)
+                if pair in added_pairs:
+                    continue
+                added_pairs.add(pair)
+                self.resource_topology_connector_count += 1
+                travel = gap / 1000.0 / 12.0 * 60.0
+                for truck_type in ["dn145", "dn105"]:
+                    for payload in ["empty", "loaded"]:
+                        soc = gap / 1000.0 * (0.72 if payload == "empty" else 3.15)
+                        for from_node, to_node, direction in [
+                            (lane_end, successor_start, "ab"),
+                            (successor_start, lane_end, "ba"),
+                        ]:
+                            self._append_edge(
+                                truck_type,
+                                payload,
+                                from_node,
+                                Edge(
+                                    to_node,
+                                    "resource_topology_connector",
+                                    direction,
+                                    gap,
+                                    travel,
+                                    soc,
+                                    self.nodes[from_node],
+                                    self.nodes[to_node],
+                                    True,
+                                    "resource_successor_topology",
+                                    "high",
+                                ),
+                            )
 
     def _bucket_key(self, xy: tuple[float, float], meters: float) -> tuple[int, int]:
         lon, lat = xy
@@ -140,8 +230,42 @@ class RealRouteNetwork:
             for truck_type in ["dn145", "dn105"]:
                 for payload in ["empty", "loaded"]:
                     soc = dist / 1000.0 * (0.72 if payload == "empty" else 3.15)
-                    self._append_edge(truck_type, payload, a, Edge(b, "connector", "ab", dist, travel, soc, (ax, ay), (bx, by), True))
-                    self._append_edge(truck_type, payload, b, Edge(a, "connector", "ba", dist, travel, soc, (bx, by), (ax, ay), True))
+                    self._append_edge(
+                        truck_type,
+                        payload,
+                        a,
+                        Edge(
+                            b,
+                            "connector",
+                            "ab",
+                            dist,
+                            travel,
+                            soc,
+                            (ax, ay),
+                            (bx, by),
+                            True,
+                            "connector_assumption",
+                            "low",
+                        ),
+                    )
+                    self._append_edge(
+                        truck_type,
+                        payload,
+                        b,
+                        Edge(
+                            a,
+                            "connector",
+                            "ba",
+                            dist,
+                            travel,
+                            soc,
+                            (bx, by),
+                            (ax, ay),
+                            True,
+                            "connector_assumption",
+                            "low",
+                        ),
+                    )
 
     def nearest_node(self, x: float, y: float) -> str:
         target = (x, y)
@@ -217,5 +341,12 @@ class RealRouteNetwork:
             distance_m=round(sum(edge.distance_m for edge in edges), 3),
             points=points,
             segment_ids=[edge.segment_id for edge in edges if not edge.connector],
+            source_distance_m={
+                source: round(
+                    sum(edge.distance_m for edge in edges if edge.source == source),
+                    3,
+                )
+                for source in sorted({edge.source for edge in edges})
+            },
         )
         return route
