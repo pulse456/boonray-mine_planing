@@ -1,0 +1,790 @@
+论文/章节名称：Learning-Enhanced Safety-Shielded Adaptive Micro-Batch Clearing for Battery-Electric Mine Haulage——三位独立审稿评分与语言表达逐处修改稿
+
+使用说明
+========
+1. 本文件仅依据“小论文_1_801.docx”的论文内容生成。三位审稿人彼此独立，未查看工作区中的代码、数据、说明文件或其他材料。
+2. 本文件包含：三位审稿人的独立评分、共同投稿风险、提交前阻断性清稿项、逐处英文修改稿、全文统一替换表、实施顺序和最小替换版本。
+3. 【位置】【操作】【原文】【修改稿】【新增英文内容】【为什么修改】【建议实验】【注意事项】均为中文操作标签，不要粘贴进论文。只有【修改稿】或【新增英文内容】下的英文内容可直接进入正文。
+4. 本文件不修改原DOCX，也不编造实验数值、参数、数据划分或文献元数据。凡需由实验、代码、日志或外部数据库确认的内容，均明确标注。
+
+三位独立审稿人评分
+==================
+
+审稿人A：技术创新、方法严谨性、理论与算法完整性
+------------------------------------------------
+技术创新性：23/30
+方法严谨性：25/40
+理论与算法完整性：18/30
+总分：66/100
+接收建议：Major Revision
+置信度：0.93
+
+主要肯定：
+1. “数据溯源—可行性屏蔽—集中式MCF—微批释放—资源承诺—独立回放”的方法链条完整。
+2. 完整运输链SOC、班末返回、换电库存、服务日历、提交前复核和顺序承诺的联合建模具有实际价值。
+3. 论文诚实区分了集中联合分配的主要收益和清批时机的较小增量收益。
+
+主要问题：
+1. learned SS-AMBC使用event-calendar oracle中的未来资格时间，尚不是可直接部署的因果策略。
+2. 未披露最终线性系数、特征缩放、交叉熵搜索设置、训练/选择/测试种子划分及完整MCF参数，算法不可复现。
+3. learned SS-AMBC的产量未优于fixed 0.050-min MCF和zero-wait MCF；“减少34%清批次数”尚不能等价为实际计算收益。
+4. 未报告图剪枝上限、dummy命中率、修复率、完全展开图敏感性和墙钟/P95/P99求解时间。
+5. 安全结论主要来自有限仿真中的未观察到违规，不是形式化安全保证。
+
+最优先的三项：消除或量化oracle依赖；补全可复现算法规范；用实际求解时间和延迟证明相对固定窗口的价值。
+
+审稿人B：实验设计、数据划分、统计证据与复现性
+------------------------------------------------
+实验设计：18/25
+数据划分：7/15
+基线公平性：14/15
+统计证据：11/20
+复现性：8/15
+图表支撑：8/10
+总分：66/100
+接收建议：Major Revision
+置信度：0.91
+
+主要肯定：
+1. 四种MCF策略共享图、成本、可行性掩码、承诺顺序与修复逻辑，组内比较较公平。
+2. 使用共同随机数、20个配对种子和配对区间，比非配对仿真比较更有说服力。
+3. 论文主动承认没有held-out道路—能耗验证、扰动未按现场故障标定、压力测试未包含learned SS-AMBC。
+
+主要问题：
+1. 未说明20个测试种子是否与训练、选择种子完全独立，也未给出三组样本量和生成规则。
+2. 道路—能耗模型没有留出验证，约一半路段依赖公式补全，外推误差未进入不确定性分析。
+3. 20个种子对多组主比较、特征消融、防护消融和扰动比较偏少；缺少种子级差值图、稳健区间或置换检验。
+4. 压力测试没有评估标题中的learned SS-AMBC。
+5. fleet-battery capacity结论没有对应二维矩阵、可行率、重复次数和不确定性图表。
+
+最优先的三项：明确train/validation/test划分；公开复现参数；增加种子与稳健统计，并把learned SS-AMBC加入压力测试。
+
+审稿人C：英文科技写作、逻辑组织与美国期刊表达
+------------------------------------------------
+英文科技写作：21/25
+逻辑组织与论证：17/25
+术语与标签一致性：10/15
+美国本土研究者表达习惯：13/15
+期刊可读性与成稿完整性：8/20
+总分：69/100
+接收建议：Major Revision
+置信度：0.96
+
+主要肯定：
+1. 英文总体可读，证据边界和局限性部分的语气成熟。
+2. centralized assignment与clearing timing的分层叙事清楚。
+3. 对跨零置信区间没有强行写成显著优势。
+
+主要问题：
+1. 标题编号乱码、MERGEFORMAT域代码、公式字符损坏、Layer12图例、断裂参考文献和空白页可能导致编辑初筛退稿。
+2. learned-versus-Greedy同时改变assignment与clearing，不能把全部差异单独归因于centralized joint assignment。
+3. 引言偏长，提前复述大量第2—4节方法；第6.3节又重复定义Basic和Greedy。
+4. methods/baselines/figures中存在Analytical、Adaptive、Layer12、Rolling等名称不统一问题。
+5. 少数表达不够地道或过强，如non-MCF references、statistically unresolved、demonstrating、most influential和practical guidance。
+
+最优先的三项：完成全文清稿；重新校准贡献归因；补齐learned SS-AMBC复现说明并统一名称。
+
+综合结论
+========
+三位审稿人平均分：67.0/100。
+一致建议：Major Revision。
+
+共同判断：论文的系统框架、可行性建模、配对比较和证据边界意识是明显优点，不属于应直接否定的工作。当前最影响接收概率的不是一般语法，而是以下四类风险：
+1. 成稿完整性风险：域代码、乱码、错误图例、断裂参考文献和空白页。
+2. 贡献归因风险：learned-versus-Greedy同时包含assignment和clearing差异；learned方法也未在产量上优于两个简单强MCF基线。
+3. 复现性风险：核心学习系数、特征缩放、搜索设置、种子划分、MCF权重与剪枝/修复参数未披露。
+4. 外部有效性风险：oracle输入、缺少held-out道路—能耗验证、名义场景随机性较弱、压力测试未包含learned SS-AMBC。
+
+修改原则
+========
+1. 先修复会触发编辑初筛退稿的成稿故障，再润色语言。
+2. 把“集中式MCF的系统级收益”和“学习型清批的增量收益”严格分开。
+3. 结果支持“indicates”“suggests”“is consistent with”时，不使用“demonstrates”“proves”“guarantees”。
+4. 对20种子、边际区间、未校准压力测试和无held-out验证的结果保持探索性措辞。
+5. 不把“清批次数减少”直接写成“计算成本下降”，除非补充墙钟时间、求解规模和延迟统计。
+6. 不把运行时可行性屏蔽写成形式化安全保证；优先使用“safety-related feasibility is handled by”或“no violations were observed in the tested runs”。
+7. 统一方法名、设施名、产量指标名和图表标签，减少连续复合名词堆叠。
+8. 不虚构实验、参数或文献元数据；缺失项必须从代码、日志、原始结果或文献数据库核对。
+
+公式占位符规则
+==============
+[[INLINE_EQ: $公式内容$]] 表示在Word中重建行内公式。
+[[DISPLAY_EQ: $公式内容$]] 表示在Word中重建独立居中公式。
+[[KEEP_ORIGINAL_EQ: 公式名称]] 表示保留原公式对象，但必须清除可见域代码并核对公式编号。
+占位符本身不要粘贴进最终论文。
+
+修改点1：修复第一节标题中的域代码乱码
+======================================
+【位置】
+第1页，Abstract和Index Terms之后的第一节标题。
+
+【操作】
+删除错误域代码后重建章节编号；保留正确英文标题。
+
+【原文】
+1. Introduction111公式章 1 节 1 and Related Work
+
+【修改稿】
+1. Introduction and Related Work
+
+【为什么修改】
+中文域代码和重复编号是明显的成稿故障，可能在编辑初筛阶段直接降低可信度。
+
+【注意事项】
+需要在Word中检查标题编号域和交叉引用，不要只覆盖可见文字后保留隐藏域。
+
+修改点2：清除公式编号后的MERGEFORMAT残留
+=======================================
+【位置】
+第2.2、3.2、3.3、4.1—4.3节所有公式，当前可见“22|* MERGEFORMAT ()”至“1616|* MERGEFORMAT ()”等残留。
+
+【操作】
+删除可见域代码，重建连续公式编号，并逐个核对公式字符。
+
+【原文】
+各公式右侧出现“* MERGEFORMAT ()”及重复数字；第4.3节特征向量和权重符号还出现损坏字符。
+
+【修改稿】
+[[KEEP_ORIGINAL_EQ: Section 2.2—4.3 equations; remove visible field codes and rebuild equation numbers]]
+
+【为什么修改】
+域代码残留会妨碍公式核对，并给人文稿未经最终编译或清稿的印象。
+
+【注意事项】
+公式内容不能依据TXT猜测重建。必须以原公式对象、推导或源文件为准，检查变量粗体、上下标、转置符号和编号引用。
+
+修改点3：统一图4、图5和表8的方法名称
+===================================
+【位置】
+图4、图5的方法标签；表8“Adaptive”列；第5.5节首次出现Rolling的位置。
+
+【操作】
+全文统一替换，并在首次出现Rolling时给出定义。
+
+【原文】
+Analytical Layer12
+Learned Layer12
+Adaptive
+Rolling
+
+【修改稿】
+Analytical SS-AMBC
+Learned SS-AMBC
+Analytical SS-AMBC
+Rolling-horizon policy (Rolling)
+
+【为什么修改】
+Layer12未在正文定义；表8的Adaptive可能被误认为learned SS-AMBC，但压力测试实际评估的是analytical SS-AMBC。
+
+【注意事项】
+如果Rolling不是rolling-horizon policy，应根据真实算法定义改写，不能直接采用该扩展名称。
+
+修改点4：修复参考文献断裂、数据库标记与空白末页
+============================================
+【位置】
+参考文献[6]、[9]、[10]、[16]、[20]、[25]、[29]及其他条目；全文最后一页。
+
+【操作】
+按目标期刊格式重新导出并逐条核对；删除多余空白页。
+
+【原文】
+[25] ... Minerals, 2021,11(6},
+ARTICLE-NUMBER = {587).
+部分条目包含重复作者串、“[J]”“[Z]”、缺失卷页或数据库导出残片。
+
+【修改稿】
+无可安全直接替换的统一英文版本；必须从可靠文献记录核对后重新生成参考文献表。
+
+【为什么修改】
+参考文献断裂和数据库残片属于出版完整性问题，不是普通语言瑕疵。
+
+【注意事项】
+不得凭空补卷号、页码、文章号或DOI。第15页为空白页，应检查分节符、分页符和末段落设置后删除。
+
+修改点5：消除无依据的伪精确表达
+================================
+【位置】
+第3.2和4.3节，涉及21.581% SOC、31.264% SOC和0.430226 min的句子；摘要、正文和表格中的同类位置。
+
+【操作】
+在不改变真实配置的前提下统一有效位数；若保留高精度，说明其来源是优化输出或冻结配置值。
+
+【原文】
+A direct return must reach parking before shift end with at least 21.581% SOC.
+Preventive and forced swapping begin below 50% and 31.264% SOC, respectively.
+The retained maximum window is 0.430226 min, approximately 25.8 s.
+
+【修改稿】
+The reported thresholds are frozen configuration values; their precision reflects the retained parameterization rather than measurement accuracy.
+
+【为什么修改】
+过多小数位会被美国期刊审稿人理解为伪精确或过拟合，尤其当正文没有解释精度来源时。
+
+【注意事项】
+实际舍入位数必须由原始配置和敏感性结果决定，本文件不替你选择或编造新阈值。
+
+修改点6：重写摘要中的基线称谓与贡献归因
+======================================
+【位置】
+摘要，以“Two non-MCF references produced...”开头并以“demonstrating...”结尾的三句。
+
+【操作】
+删除替换。
+
+【原文】
+Two non-MCF references produced mean shift tonnages of 189,679 t for a Basic rule and 203,898 t for Greedy dispatch. Learned SS-AMBC exceeded them by 25,779 t (95% CI: 25,357 to 26,201 t) and 11,560 t (95% CI: 10,711 to 12,409 t), respectively, demonstrating the system-level value of centralized joint assignment.
+
+【修改稿】
+The Basic and Greedy benchmark policies achieved mean shift tonnages of 189,679 and 203,898 t, respectively. Learned SS-AMBC exceeded these benchmarks by 25,779 t (95% CI: 25,357 to 26,201 t) and 11,560 t (95% CI: 10,711 to 12,409 t), respectively. Because these contrasts differ in both assignment and release timing, they indicate the combined system-level benefit of the proposed centralized framework rather than the isolated effect of learned clearing.
+
+【为什么修改】
+“references produced”不够地道；更重要的是learned-versus-Greedy同时改变assignment和clearing，原文把全部差异归因于joint assignment过强。
+
+修改点7：替换摘要中的“statistically unresolved”
+===========================================
+【位置】
+摘要，learned SS-AMBC与fixed 0.050-min MCF、zero-wait MCF的比较句。
+
+【操作】
+局部替换。
+
+【原文】
+...while its differences from fixed 0.050-min MCF and zero-wait MCF were small and statistically unresolved: ...
+
+【修改稿】
+...while its differences from fixed 0.050-min MCF and zero-wait MCF were small, and both 95% confidence intervals included zero: ...
+
+【为什么修改】
+“statistically unresolved”较含混；直接陈述置信区间跨零更符合美国科技论文的透明写法。
+
+修改点8：改写摘要中的Basic安全诊断句
+===================================
+【位置】
+摘要，以“The Basic rule is retained only...”开头的句子。
+
+【操作】
+删除替换。
+
+【原文】
+The Basic rule is retained only as a diagnostic reference because it produced 26 hard-constraint violation events and 183 unreturned-truck instances after repair.
+
+【修改稿】
+The Basic policy is reported only as a diagnostic benchmark because, even with the common repair layer, it produced 26 hard-constraint violations and 183 instances in which trucks did not return by the end of the shift.
+
+【为什么修改】
+“unreturned-truck instances”生硬；修改稿也更清楚地说明这些实例发生在共同修复层启用后。
+
+修改点9：使引言首句更自然
+========================
+【位置】
+第1节第一段第一句。
+
+【操作】
+局部替换。
+
+【原文】
+Haulage links extraction, loading, dumping, and energy replenishment in an open-pit mine.
+
+【修改稿】
+Haulage connects extraction, loading, dumping, and energy replenishment across an open-pit mining operation.
+
+【为什么修改】
+“links ... in a mine”语法虽可理解，但“connects ... across an operation”更符合本土学术表达。
+
+修改点10：改写“exact real-time solution becomes difficult”
+===============================================
+【位置】
+第1节第二段末句。
+
+【操作】
+局部替换。
+
+【原文】
+As fleet size and planning resolution increase, however, exact real-time solution becomes difficult, which has encouraged the use of heuristics, decomposition, and repeated short-horizon optimization.
+
+【修改稿】
+As fleet size and planning resolution increase, however, exact real-time optimization becomes increasingly difficult, motivating the use of heuristics, decomposition, and repeated short-horizon solution methods.
+
+【为什么修改】
+“exact real-time solution”搭配不自然；“optimization becomes increasingly difficult”更专业、直接。
+
+修改点11：压缩自动驾驶文献综述中的绕口表达
+==========================================
+【位置】
+第1节自动驾驶矿卡相关段落，以“Together, these studies...”开头的三句。
+
+【操作】
+删除替换。
+
+【原文】
+Together, these studies move mine dispatching beyond average cycle-time models. Their main concern, however, is usually how trucks move after an operating task has been selected. Loading queues, battery-swapping demand, and the feasibility of the next complete task chain are often handled separately.
+
+【修改稿】
+Together, these studies extend mine dispatching beyond average cycle-time models. However, they focus primarily on vehicle motion after task assignment and often treat loading queues, battery-swapping demand, and full-chain task feasibility separately.
+
+【为什么修改】
+原文“their main concern is usually how trucks move”偏口语且冗长；修改稿更紧凑、更像期刊综述。
+
+修改点12：将“real-data-driven”改为更稳健的证据称谓
+===============================================
+【位置】
+第1节“This study addresses...”段及全文所有概括性使用位置。
+
+【操作】
+全文统一替换；保留后文对数据来源边界的详细说明。
+
+【原文】
+This study addresses that decision in a real-data-driven simulation...
+The term real-data-driven is used in this qualified sense.
+
+【修改稿】
+This study investigates that decision in a field-data-informed simulation...
+Accordingly, we describe the simulation as field-data-informed rather than fully field-calibrated.
+
+【为什么修改】
+约一半路段使用公式补全，设施容量和多项规则也是场景假设。“field-data-informed”更准确，也更不容易触发审稿人对夸大数据真实性的质疑。
+
+修改点13：收缩引言第三项贡献的表述
+=================================
+【位置】
+第1节编号贡献3。
+
+【操作】
+删除替换末两句。
+
+【原文】
+It improves the analytical SS-AMBC baseline, reduces the number of centralized clearing epochs relative to fixed 0.050-min MCF, and exposes the limited but measurable contribution of clearing timing after the assignment algorithm is held constant. Feature and shield ablations identify the policy inputs that matter and show that the complete clearing shield is not redundant.
+
+【修改稿】
+It improves on the analytical SS-AMBC baseline and reduces the number of centralized clearing epochs relative to fixed 0.050-min MCF. Comparisons within the shared MCF family quantify the comparatively modest contribution of release timing, while the ablations indicate which inputs affect the tested policy and show that removing the complete clearing shield can degrade the observed safety and replay outcomes.
+
+【为什么修改】
+“measurable contribution”容易被理解为相对所有强基线都有产量增益；“identify the inputs that matter”也超过20种子一因素移除实验能支持的范围。
+
+修改点14：修复Figures主谓一致
+=============================
+【位置】
+第1节贡献列表之后。
+
+【操作】
+局部替换。
+
+【原文】
+Figure 1 and 2 summarize the framework.
+
+【修改稿】
+Figures 1 and 2 summarize the framework.
+
+【为什么修改】
+两个图作复数主语，应使用“Figures”。
+
+修改点15：使公式补全与实现描述更专业
+=================================
+【位置】
+第2.2节“All 5,710 by 2 by 2 by 2...”句和“The archived builder...”句。
+
+【操作】
+逐句替换。
+
+【原文】
+All 5,710 by 2 by 2 by 2 combinations are populated, producing 45,680 rows.
+The archived builder implements this order exactly.
+
+【修改稿】
+All 5,710 × 2 × 2 × 2 segment-direction-truck-payload combinations are populated, yielding 45,680 query rows.
+The implementation applies these transformations in the stated order.
+
+【为什么修改】
+连续“by”不够易读；“archived builder”像内部开发术语，不适合作为论文方法说明。
+
+修改点16：将“Hard feasibility”改为标准术语
+=====================================
+【位置】
+第3.3节成本系数说明段末句。
+
+【操作】
+删除替换。
+
+【原文】
+Hard feasibility is applied before cost evaluation, so a retained physical arc is not made feasible by a penalty term.
+
+【修改稿】
+Physical feasibility is enforced before cost evaluation; therefore, a penalty term cannot render an otherwise infeasible arc admissible.
+
+【为什么修改】
+“Hard feasibility is applied”不是常见搭配；修改稿明确了筛选顺序和逻辑结果。
+
+修改点17：避免把运行时屏蔽写成安全保证
+==================================
+【位置】
+第4.4节末句。
+
+【操作】
+删除替换。
+
+【原文】
+This separation is important: safety is enforced by deterministic layers, while learning is confined to the timing of joint optimization.
+
+【修改稿】
+This separation is important: safety-related feasibility is handled by deterministic screening, rechecking, and repair layers, while learning is confined to the timing of joint optimization.
+
+【为什么修改】
+论文没有形式化安全证明，且方法允许在复核失败后记录hard-constraint failure并进入safe stop。“safety is enforced”可能被理解为一般性保证。
+
+修改点18：用“learned variant”替换“final method”
+==========================================
+【位置】
+第4.3节第一句。
+
+【操作】
+局部替换。
+
+【原文】
+The final method replaces the analytical boundary with a learned linear wait/clear score.
+
+【修改稿】
+The learned variant replaces the analytical boundary with a linear wait/clear score estimated from simulation data.
+
+【为什么修改】
+“final method”带有开发过程口吻；“learned variant”更准确地对应比较对象。
+
+修改点19：明确配对置信区间的统计称谓
+=================================
+【位置】
+第5.2节第二段。
+
+【操作】
+局部替换。
+
+【原文】
+Results are reported as seed means and paired Student's t intervals with 19 degrees of freedom.
+
+【修改稿】
+Results are reported as seed-level means and paired 95% Student's t confidence intervals with 19 degrees of freedom.
+
+【为什么修改】
+“Student's t intervals”信息不完整；明确95%和confidence intervals更规范。
+
+修改点20：改写独立回放模块的长名词串
+=================================
+【位置】
+第5.4节末句。
+
+【操作】
+删除替换。
+
+【原文】
+Every reported run exports event traces and resource reservations to an independent replay module that reconstructs SOC, return, resource occupation, inventory, and time closure.
+
+【修改稿】
+For every reported run, an independent replay module uses the exported event trace and resource reservations to verify SOC trajectories, end-of-shift return, resource occupancy, inventory balance, and temporal consistency.
+
+【为什么修改】
+“reconstructs SOC, return...time closure”不自然；修改稿清楚说明回放模块执行的是验证。
+
+修改点21：明确压力测试不估计现场故障风险
+===================================
+【位置】
+第5.5节第二段末句。
+
+【操作】
+删除替换。
+
+【原文】
+...the experiment evaluates the operational robustness of the shared guarded MCF framework and analytical SS-AMBC under controlled disruptions rather than field failure risk.
+
+【修改稿】
+Accordingly, the experiment evaluates the behavior of the guarded MCF framework and analytical SS-AMBC under controlled disruptions; it does not estimate field failure probabilities or field-level reliability.
+
+【为什么修改】
+原文“evaluates ... rather than field failure risk”搭配生硬；修改稿直接限定结论范围。
+
+修改点22：降低结果部分对因果归因的强度
+=================================
+【位置】
+第6.1节第一段末句。
+
+【操作】
+删除替换。
+
+【原文】
+Because Greedy is a feasible immediate per-truck dispatcher, the latter contrast provides the cleaner operational estimate of the value added by centralized, feasibility-aware MCF coordination.
+
+【修改稿】
+Because Greedy is a feasible immediate per-truck dispatcher, this contrast provides a more direct estimate of the combined benefit of centralized assignment and learned release timing relative to local dispatch.
+
+【为什么修改】
+该对照不仅改变MCF assignment，也改变release timing，因此不能作为MCF单独效应的纯净估计。
+
+【建议实验】
+若要隔离assignment效应，应优先报告zero-wait MCF versus Greedy，或设计只改变assignment而保持release timing一致的比较。
+
+修改点23：将“recovered production loss”改为证据相容表达
+===============================================
+【位置】
+第6.1节第二段，learned与analytical SS-AMBC比较句。
+
+【操作】
+局部替换。
+
+【原文】
+...showing that the learned boundary recovered part of the production loss associated with the hand-specified rule.
+
+【修改稿】
+...indicating that, in the tested scenarios, the learned boundary partially offset the lower production observed with the hand-specified analytical rule.
+
+【为什么修改】
+“recovered”带有较强因果和稳定性含义；修改稿把结论限制在已测试场景。
+
+修改点24：避免把清批次数直接等同于计算成本
+===================================
+【位置】
+第6.2节第二段末两句及摘要对应表述。
+
+【操作】
+删除替换。
+
+【原文】
+This is 34% fewer MCF calls than fixed 0.050-min MCF, while avoiding the much longer average window of analytical SS-AMBC.
+
+【修改稿】
+This corresponds to 34% fewer MCF calls than fixed 0.050-min MCF while avoiding the longer average clearing window of analytical SS-AMBC. Because batch size also changes, this reduction in call count should not be interpreted as a proportional reduction in computation time.
+
+【为什么修改】
+“This is 34% fewer”语法不自然；增加限定句可避免把调用次数直接包装成计算成本收益。
+
+【建议实验】
+报告相同硬件上的总墙钟时间、平均与P95/P99决策延迟、每次MCF节点/边规模和单位吨位计算成本。
+
+修改点25：收缩“most influential feature”
+=====================================
+【位置】
+第6.4节第一句。
+
+【操作】
+删除替换。
+
+【原文】
+Figure 6 shows that SOC margin is the most influential learned feature.
+
+【修改稿】
+Among the tested one-feature removals, excluding SOC margin produced the largest observed decrease in mean production.
+
+【为什么修改】
+一因素移除不证明全局“最有影响力”，尤其特征可能相关且样本量仅20。修改稿只陈述实验直接支持的结果。
+
+修改点26：降低fleet-battery容量结论的行动性
+=========================================
+【位置】
+第6.5节第一段首尾句。
+
+【操作】
+删除替换。
+
+【原文】
+The fleet-battery matrix provides a practical reference for matching fleet size with full-pack inventory at each swapping station.
+These results provide an initial planning range for station inventory under the modeled service and recharge assumptions.
+
+【修改稿】
+The fleet-battery matrix provides an exploratory, scenario-specific view of how fleet size interacts with full-pack inventory at each swapping station.
+These results identify a tested planning range under the modeled service and recharge assumptions but should not be interpreted as a field-certified capacity recommendation.
+
+【为什么修改】
+正文未展示完整矩阵、重复次数、可行率和不确定性，原文“practical reference/planning range”可能被理解为可直接部署的工程建议。
+
+【建议实验】
+新增二维热图或完整表格，报告每个fleet-pack组合的种子数、可行率、产量均值/区间和平台判定规则。
+
+修改点27：将压力测试“remained feasible”改为观察性结论
+==============================================
+【位置】
+第6.6节末段第一句及结论对应句。
+
+【操作】
+删除替换。
+
+【原文】
+The stress test shows that the guarded MCF architecture remained feasible under temporary vehicle and facility outages.
+
+【修改稿】
+Across the tested disruption scenarios, all planned guarded-MCF runs completed without an observed low-SOC event, hard-constraint violation, unreturned truck, or timeline overlap.
+
+【为什么修改】
+“remained feasible”容易被解释为超出试验范围的一般性保证；修改稿明确是有限测试中的未观察到事件。
+
+修改点28：重写结论中的核心贡献归因
+=================================
+【位置】
+第7节第二段。
+
+【操作】
+删除替换前两句。
+
+【原文】
+The method hierarchy separates two sources of value. Relative to the feasible local Greedy dispatcher, learned SS-AMBC transported 11,560 t more per shift, demonstrating the contribution of centralized joint MCF assignment.
+
+【修改稿】
+The method hierarchy distinguishes the system-level effect of the centralized framework from the smaller incremental effect of release timing. Relative to the feasible local Greedy dispatcher, learned SS-AMBC transported 11,560 t more per shift; because the two policies differ in both assignment and release timing, this contrast indicates the combined benefit of the proposed centralized framework.
+
+【为什么修改】
+“demonstrating”及单独归因于MCF assignment均超过现有对照能够支持的范围。
+
+修改点29：收缩结论中的容量指导和安全概括
+===================================
+【位置】
+第7节末段。
+
+【操作】
+删除替换相关两句。
+
+【原文】
+The disruption experiment showed that the guarded MCF architecture remained feasible under equipment outages, and the fleet-battery matrix provides practical guidance for matching pack inventory to fleet size.
+
+【修改稿】
+In the tested disruption scenarios, the guarded-MCF runs completed without observed safety or return failures. The fleet-battery matrix offers scenario-specific exploratory evidence on the relationship between pack inventory and fleet size.
+
+【为什么修改】
+同时避免一般性安全保证和未经完整图表支撑的“practical guidance”。
+
+修改点30：统一全文术语并修复引文空格
+=================================
+【位置】
+全文，尤其第1、5、6节、图4—5和表8；第1节参考文献[4]、[6]、[16]附近。
+
+【操作】
+全文统一替换和格式清理。
+
+【原文】
+Basic rule / Basic / Basic rule-based dispatcher
+Greedy dispatch / Greedy / local Greedy dispatcher
+analytical SS-AMBC / Analytical Layer12 / Adaptive
+loader / shovel / loading point / loading area
+dump / dumping point / dumping facility
+effective tonnage / shift tonnage / transported tonnage
+frameworks[4] , ... methods[6]have ... assignment [16]
+
+【修改稿】
+建议统一为：
+Basic policy（首次定义后全文一致）
+Greedy policy（首次定义后全文一致）
+analytical SS-AMBC
+shovel（若模型对象确为shovel）
+dumping facility（若模型对象为设施）
+effective shift tonnage（若这确是主指标定义）
+frameworks [4], ... methods [6] have ... assignment [16]
+
+【为什么修改】
+方法名和设施名漂移会增加读者认知负担；引文前后缺少空格或多余空格会显得未经母语级清稿。
+
+【注意事项】
+术语最终选择必须与真实模型对象和目标期刊格式一致。“effective shift tonnage”仅在与论文指标定义完全一致时采用。
+
+全文统一替换表
+==============
+原表述：non-MCF references
+建议：non-MCF benchmark policies
+
+原表述：statistically unresolved
+建议：the 95% confidence interval included zero
+
+原表述：demonstrating（用于非完全隔离的比较）
+建议：indicating / suggesting / is consistent with
+
+原表述：real-data-driven simulation
+建议：field-data-informed simulation
+
+原表述：safety is enforced by deterministic layers
+建议：safety-related feasibility is handled by deterministic screening, rechecking, and repair layers
+
+原表述：the final method
+建议：the learned variant
+
+原表述：most influential feature
+建议：the feature whose removal produced the largest observed change among the tested ablations
+
+原表述：practical guidance / practical reference（容量矩阵）
+建议：scenario-specific exploratory evidence / exploratory reference
+
+原表述：remained feasible（有限仿真结果）
+建议：completed without observed violations in the tested scenarios
+
+原表述：unreturned-truck instances
+建议：instances in which trucks did not return by the end of the shift
+
+原表述：cleaner operational estimate
+建议：more direct estimate；若仍有混杂，明确写combined benefit
+
+原表述：34% fewer calls（暗示计算成本）
+建议：34% fewer MCF calls; this does not necessarily imply a proportional reduction in computation time
+
+原表述：Analytical Layer12 / Learned Layer12 / Adaptive
+建议：analytical SS-AMBC / learned SS-AMBC / analytical SS-AMBC
+
+原表述：Figure 1 and 2
+建议：Figures 1 and 2
+
+原表述：All 5,710 by 2 by 2 by 2 combinations
+建议：All 5,710 × 2 × 2 × 2 segment-direction-truck-payload combinations
+
+实施顺序
+========
+1. 先修复标题域、所有公式域代码、损坏公式字符、图表标签、参考文献[25]及末尾空白页；重新导出PDF逐页检查。
+2. 统一方法名称、设施名称、产量指标、图表标签、题注标点和引文空格。
+3. 修改摘要、引言贡献3、6.1结果解释和结论中的贡献归因；这是降低审稿风险的最高优先级语言修改。
+4. 将安全、容量、压力测试和特征重要性的表述改为测试范围内的观察性结论。
+5. 补充learned SS-AMBC的系数、特征缩放、搜索设置、训练/选择/测试种子划分和MCF参数。
+6. 若可以补实验，优先加入因果到达预测、learned SS-AMBC压力测试、更多种子/稳健统计、完整fleet-battery矩阵和计算延迟指标。
+7. 最后压缩引言：保留研究缺口、核心方法和三项贡献，把详细数据、资源日历、算法流程移回第2—4节；把第6.3节对Basic/Greedy的重复定义移回第5.1节。
+8. 完成后用Word更新全部域，再导出PDF检查每一页，确认没有MERGEFORMAT、乱码、重叠、断裂参考文献或空白页。
+
+最小替换版本
+============
+如果暂时不能补实验，至少执行以下最小修改后再投稿：
+
+1. 摘要贡献归因：
+The Basic and Greedy benchmark policies achieved mean shift tonnages of 189,679 and 203,898 t, respectively. Learned SS-AMBC exceeded these benchmarks by 25,779 t (95% CI: 25,357 to 26,201 t) and 11,560 t (95% CI: 10,711 to 12,409 t), respectively. Because these contrasts differ in both assignment and release timing, they indicate the combined system-level benefit of the proposed centralized framework rather than the isolated effect of learned clearing.
+
+2. 摘要统计措辞：
+Within the common MCF family, learned SS-AMBC improved analytical SS-AMBC by 595 t (95% CI: 70 to 1,120 t), while its differences from fixed 0.050-min MCF and zero-wait MCF were small, and both 95% confidence intervals included zero.
+
+3. 引言贡献3：
+Learned SS-AMBC is introduced as an adaptive release-timing layer above the common MCF backbone. It improves on the analytical SS-AMBC baseline and reduces the number of centralized clearing epochs relative to fixed 0.050-min MCF. Comparisons within the shared MCF family quantify the comparatively modest contribution of release timing.
+
+4. 安全职责：
+Safety-related feasibility is handled by deterministic screening, rechecking, and repair layers, while learning is confined to the timing of joint optimization.
+
+5. 计算调用次数：
+Learned SS-AMBC used 34% fewer MCF calls than fixed 0.050-min MCF. Because batch size also changed, this reduction in call count should not be interpreted as a proportional reduction in computation time.
+
+6. 特征消融：
+Among the tested one-feature removals, excluding SOC margin produced the largest observed decrease in mean production.
+
+7. 压力测试：
+Across the tested disruption scenarios, all planned guarded-MCF runs completed without an observed low-SOC event, hard-constraint violation, unreturned truck, or timeline overlap.
+
+8. 容量矩阵：
+The fleet-battery matrix provides scenario-specific exploratory evidence on the relationship between full-pack inventory and fleet size under the modeled service and recharge assumptions.
+
+9. 结论归因：
+Relative to the feasible local Greedy dispatcher, learned SS-AMBC transported 11,560 t more per shift; because the two policies differ in both assignment and release timing, this contrast indicates the combined benefit of the proposed centralized framework.
+
+10. 提交前必须人工完成：
+删除所有可见MERGEFORMAT域代码和中文乱码；修复公式符号与编号；把Layer12/Adaptive改为准确方法名；核对并重新生成参考文献；删除空白第15页。
+
+不能凭空编造的内容
+==================
+1. learned SS-AMBC最终系数、特征缩放和CEM搜索超参数。
+2. train/selection/test种子数、种子编号及其是否完全独立。
+3. MCF成本权重、图剪枝上限、dummy和repair统计。
+4. 墙钟时间、P95/P99延迟、每次图规模和CPU负载。
+5. fleet-battery矩阵中未展示的组合结果、可行率和不确定性。
+6. held-out道路速度/SOC预测误差和因果到达预测性能。
+7. 参考文献缺失的卷号、页码、文章号、DOI或出版状态。
+
+投稿接受率提升建议
+==================
+1. 如果只能补一类实验，优先补“因果到达预测版本 versus oracle上界”，并把learned SS-AMBC加入所有扰动场景。这直接回答标题核心方法能否部署。
+2. 如果只能补一张表，优先补“完整复现参数表”：六个特征定义与尺度、最终b和w、CEM设置、三组种子划分、MCF成本权重、剪枝上限、dummy/repair率。
+3. 如果只能补一张图，优先补“产量—计算成本前沿”：每个MCF策略的产量、总墙钟时间、平均/P95/P99决策延迟和清批次数。这样34%更少调用才转化为可审查的工程价值。
+4. 将主卖点从“learned方法产量最好”调整为更符合结果的定位：在与强MCF基线产量统计接近的情况下，learned SS-AMBC以状态依赖方式形成更大批次并减少优化调用；其显著产量优势目前仅相对于analytical SS-AMBC得到支持。
+5. 把引言压缩约20%—30%，减少对第2—4节方法的提前复述；这会明显改善美国期刊读者的阅读节奏。

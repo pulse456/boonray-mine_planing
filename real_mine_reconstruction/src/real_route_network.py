@@ -40,6 +40,10 @@ class Route:
     points: list[tuple[float, float]]
     segment_ids: list[str]
     source_distance_m: dict[str, float]
+    base_travel_time_min: float | None = None
+    road_delay_min: float = 0.0
+    road_overlap_equivalent: float = 0.0
+    road_congestion_factor: float = 1.0
 
 
 def haversine_m(a: tuple[float, float], b: tuple[float, float]) -> float:

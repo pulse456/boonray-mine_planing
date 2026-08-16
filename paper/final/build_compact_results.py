@@ -66,11 +66,17 @@ def main() -> None:
     parser.add_argument("--validation", type=Path, required=True)
     parser.add_argument("--ablation", type=Path, required=True)
     parser.add_argument("--matched-control", type=Path)
+    parser.add_argument("--zero-wait-control", type=Path)
+    parser.add_argument("--mcf-sensitivity", type=Path)
+    parser.add_argument("--frozen-confirmation", type=Path)
     parser.add_argument("--previous", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     screening, validation, ablation = map(load, (args.screening, args.validation, args.ablation))
     matched_control = load(args.matched_control) if args.matched_control else None
+    zero_wait_control = load(args.zero_wait_control) if args.zero_wait_control else None
+    mcf_sensitivity = load(args.mcf_sensitivity) if args.mcf_sensitivity else None
+    frozen_confirmation = load(args.frozen_confirmation) if args.frozen_confirmation else None
     previous = load(args.previous)
     for item in (screening, validation, ablation):
         assert_backend(item)
@@ -167,6 +173,64 @@ def main() -> None:
             "solver_backend_proof": matched_control["solver_backend_proof"],
             "input_sha256": matched_control["input_sha256"],
             "source_sha256": sha256(args.matched_control),
+        }
+    if zero_wait_control is not None:
+        assert_backend(zero_wait_control)
+        zero_runs = zero_wait_control["holdout"]["runs"]
+        checked = audit(zero_runs)
+        assert all(checked[key] == 0 for key in checked if key.endswith("_sum") or key.startswith("max_abs_"))
+        payload["zero_wait_control"] = {
+            "source_json": args.zero_wait_control.as_posix(),
+            "selection_rule": zero_wait_control["selection_rule"],
+            "protocol": zero_wait_control["protocol"],
+            "holdout": zero_wait_control["holdout"],
+            "audit": checked,
+            "solver_backend_proof": zero_wait_control["solver_backend_proof"],
+            "input_sha256": zero_wait_control["input_sha256"],
+            "source_sha256": sha256(args.zero_wait_control),
+        }
+    if mcf_sensitivity is not None:
+        assert_backend(mcf_sensitivity)
+        checked = audit(mcf_sensitivity["runs"])
+        assert all(checked[key] == 0 for key in checked if key.endswith("_sum") or key.startswith("max_abs_"))
+        payload["mcf_approximation_sensitivity"] = {
+            "source_json": args.mcf_sensitivity.as_posix(),
+            "protocol": mcf_sensitivity["protocol"],
+            "graph_variants": mcf_sensitivity.get("graph_variants", {}),
+            "approximation": mcf_sensitivity["approximation"],
+            "factorial_summaries": mcf_sensitivity.get("factorial_summaries", {}),
+            "factorial_paired_comparisons": mcf_sensitivity.get("factorial_paired_comparisons", {}),
+            "factorial_effects_on_adaptive_minus_fixed_gap": mcf_sensitivity.get("factorial_effects_on_adaptive_minus_fixed_gap", {}),
+            "summaries": mcf_sensitivity["summaries"],
+            "paired_comparisons": mcf_sensitivity["paired_comparisons"],
+            "independent_audit": mcf_sensitivity.get("independent_audit", {}),
+            "audit": checked,
+            "solver_backend_proof": mcf_sensitivity["solver_backend_proof"],
+            "input_sha256": mcf_sensitivity["input_sha256"],
+            "run_level": mcf_sensitivity["runs"],
+            "source_sha256": sha256(args.mcf_sensitivity),
+        }
+    if frozen_confirmation is not None:
+        assert_backend(frozen_confirmation)
+        assert frozen_confirmation["independent_audit"]["all_runs_passed"] is True
+        assert all(run["audit"]["passed"] for run in frozen_confirmation["runs"])
+        checked = audit(frozen_confirmation["runs"])
+        assert all(checked[key] == 0 for key in checked if key.endswith("_sum") or key.startswith("max_abs_"))
+        payload["frozen_control_confirmation"] = {
+            "source_json": args.frozen_confirmation.as_posix(),
+            "protocol": frozen_confirmation["protocol"],
+            "protocol_sha256": frozen_confirmation["protocol_sha256"],
+            "summaries": frozen_confirmation["summaries"],
+            "paired_comparisons": frozen_confirmation["paired_comparisons"],
+            "frozen_contrast_inference": frozen_confirmation["frozen_contrast_inference"],
+            "precision_check": frozen_confirmation["precision_check"],
+            "robust_confirmation_diagnostics": frozen_confirmation.get("robust_confirmation_diagnostics", {}),
+            "execution_manifest": frozen_confirmation.get("execution_manifest", {}),
+            "repair_diagnostics": frozen_confirmation.get("repair_diagnostics", {}),
+            "independent_audit": frozen_confirmation["independent_audit"],
+            "solver_backend_proof": frozen_confirmation["solver_backend_proof"],
+            "run_level": frozen_confirmation["runs"],
+            "source_sha256": sha256(args.frozen_confirmation),
         }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,58 @@
+{
+  "_schema_version": "frozen-control-confirmation.v1",
+  "protocol_name": "layer12_fresh_control_confirmation_202611",
+  "frozen_before_execution_utc": "2026-07-24T00:00:00Z",
+  "status": "prospectively frozen replication; not externally preregistered",
+  "scenario": "normal-v2",
+  "truck_count": 100,
+  "seeds": [
+    20261101, 20261102, 20261103, 20261104, 20261105,
+    20261106, 20261107, 20261108, 20261109, 20261110,
+    20261111, 20261112, 20261113, 20261114, 20261115,
+    20261116, 20261117, 20261118, 20261119, 20261120
+  ],
+  "policies": {
+    "fixed_0p050": {
+      "base_config": "layer11_refined_loading_objective.json",
+      "batch_window_min": 0.05
+    },
+    "zero_wait": {
+      "base_config": "layer11_refined_loading_objective.json",
+      "batch_window_min": 0.0
+    },
+    "adaptive": {
+      "base_config": "layer12_adaptive_microbatch.json"
+    }
+  },
+  "assignment_graph": {
+    "top_k_transport": 12,
+    "top_k_swap": 8,
+    "duplicate_penalty_weight": 0.0,
+    "interpretation": "primary retained graph used by the original Layer12 comparison"
+  },
+  "outcome": "transported tonnage completed within 1260 min",
+  "contrast_family": [
+    "adaptive_minus_zero_wait",
+    "adaptive_minus_fixed_0p050"
+  ],
+  "inference": {
+    "paired_student_t_ci": 0.95,
+    "familywise_alpha": 0.05,
+    "multiplicity": "Holm adjustment across the two frozen contrasts",
+    "precision_target_max_half_width_t": 600.0,
+    "replications": 20,
+    "replication_basis": "same 20-pair design as the original holdout, with a target half-width wider than the prior paired intervals"
+  },
+  "independent_audit": {
+    "required": true,
+    "checks": [
+      "untruncated truck timeline and location continuity",
+      "route-replayed SOC and minimum margins",
+      "loader and swap-bay reservation non-overlap",
+      "five-pack station inventory with 60-min recharge",
+      "production and swap event closure",
+      "shift-end return for every truck"
+    ]
+  },
+  "tuning_on_confirmation_seeds": false
+}

@@ -1,0 +1,113 @@
+{
+  "_schema_version": "initial-epoch-diagnostic.v1",
+  "description": "Post-review deterministic diagnostic of the simultaneous time-zero epoch; not an additional inferential comparison.",
+  "seed_label": 20261101,
+  "initial_soc_pattern_pct": [
+    94.0,
+    95.5,
+    97.0,
+    98.5
+  ],
+  "configured_max_batch_size": 20,
+  "records": [
+    {
+      "graph_variant": "pruned",
+      "policy": "fixed_0p050",
+      "config_hash": "88ec8ce79c91ff19e1cb8746f7b980a82d4a924a536361f00eac574f03a2be9b",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "swap": 40,
+        "transport": 60
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    },
+    {
+      "graph_variant": "pruned",
+      "policy": "zero_wait",
+      "config_hash": "cd7bd3d9d498140b91429aacd372b860d3f8e832217051621997643bc4f658aa",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "swap": 40,
+        "transport": 60
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    },
+    {
+      "graph_variant": "pruned",
+      "policy": "adaptive",
+      "config_hash": "2e71fc13d1d57f4eb392187f4fe5fe00ec850ee0963834115dfc8b937d46fa1b",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "swap": 40,
+        "transport": 60
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    },
+    {
+      "graph_variant": "expanded",
+      "policy": "fixed_0p050",
+      "config_hash": "5d3086ced193f25c8b6358a90eaf450649154efa2bb6c49c99e6619dfc4f5c0d",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "transport": 100
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    },
+    {
+      "graph_variant": "expanded",
+      "policy": "zero_wait",
+      "config_hash": "14334d30305c775ea0e17607c36660c44661ea379852e92c4eddc21f8f18f8d8",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "transport": 100
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    },
+    {
+      "graph_variant": "expanded",
+      "policy": "adaptive",
+      "config_hash": "9ca779ddd909d9ec5aab38acd7c3dc38396b191f73b598982a4363caf79cca74",
+      "time_zero_request_count": 100,
+      "time_zero_action_counts": {
+        "transport": 100
+      },
+      "time_zero_batch_sizes": {
+        "batch-1": 20,
+        "batch-2": 20,
+        "batch-3": 20,
+        "batch-4": 20,
+        "batch-5": 20
+      }
+    }
+  ]
+}

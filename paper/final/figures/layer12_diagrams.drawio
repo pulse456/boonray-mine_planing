@@ -31,22 +31,22 @@
         <mxCell id="p1-n3" value="&lt;b&gt;Route model + DES&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Travel, service, queues, SOC, and resource events&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=14;fontColor=#203040;fillColor=#EDF4F5;strokeColor=#5B8A8B;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="405" y="100" width="150" height="94" as="geometry" />
         </mxCell>
-        <mxCell id="p1-n4" value="&lt;b&gt;Layer12 adaptive micro-batch clearing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Choose when pending vehicles are released&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p1-n4" value="&lt;b&gt;Adaptive micro-batch clearing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Choose when pending vehicles are released&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="585" y="100" width="150" height="94" as="geometry" />
         </mxCell>
         <mxCell id="p1-h5" value="JOINT ALLOCATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#705493;" vertex="1" parent="1">
           <mxGeometry x="585" y="315" width="150" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="p1-h6" value="FEASIBILITY CONTROL" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#3F7A49;" vertex="1" parent="1">
+        <mxCell id="p1-h6" value="POST-ASSIGNMENT COMMIT" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#3F7A49;" vertex="1" parent="1">
           <mxGeometry x="315" y="315" width="150" height="18" as="geometry" />
         </mxCell>
         <mxCell id="p1-h7" value="VERIFICATION" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#59636E;" vertex="1" parent="1">
           <mxGeometry x="45" y="315" width="150" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="p1-n5" value="&lt;b&gt;Minimum-cost flow assignment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Centralized vehicle–task matching for each cleared batch&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p1-n5" value="&lt;b&gt;Minimum-cost flow assignment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Feasibility-masked arcs; centralized matching&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="585" y="340" width="150" height="94" as="geometry" />
         </mxCell>
-        <mxCell id="p1-n6" value="&lt;b&gt;SOC + resource clocks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Task-chain feasibility, return reserve, and capacity consistency&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p1-n6" value="&lt;b&gt;Resource-clock commitment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Serialize accepted services; update SOC and calendars&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="315" y="340" width="150" height="94" as="geometry" />
         </mxCell>
         <mxCell id="p1-n7" value="&lt;b&gt;KPI and internal checks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Throughput, waits, counters, and trace overlap&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F2F3F5;strokeColor=#59636E;strokeWidth=1.5;" vertex="1" parent="1">
@@ -84,7 +84,7 @@
         <mxCell id="p2-title" value="Opportunity-cost-based adaptive micro-batch clearing" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=1;fontColor=#263238;" vertex="1" parent="1">
           <mxGeometry x="40" y="18" width="720" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="p2-subtitle" value="Layer12 releases an asynchronous batch when waiting is no longer justified or a feasibility trigger becomes active." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;fontColor=#5F6B73;" vertex="1" parent="1">
+        <mxCell id="p2-subtitle" value="A guarded heuristic releases a batch after feasibility, urgency, and minimum-size precedence checks." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;fontColor=#5F6B73;" vertex="1" parent="1">
           <mxGeometry x="55" y="51" width="690" height="24" as="geometry" />
         </mxCell>
         <mxCell id="p2-panel1" value="" style="rounded=1;arcSize=6;html=1;fillColor=#F8FAFC;strokeColor=#D7E0E7;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
@@ -129,7 +129,7 @@
         <mxCell id="p2-window" value="&lt;b&gt;Maximum hold window&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:18px;color:#C47F00&quot;&gt;2.1 min&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Upper bound, not a fixed delay&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=12;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="57" y="360" width="164" height="96" as="geometry" />
         </mxCell>
-        <mxCell id="p2-rule" value="&lt;b&gt;Opportunity-cost comparison&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ΔH = marginal cost of holding the batch&lt;br&gt;V = bounded coordination proxy&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#A66F00&quot;&gt;&lt;b&gt;Clear when ΔH &amp;gt; V&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=8;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p2-rule" value="&lt;b&gt;Opportunity-cost comparison&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ΔH = marginal cost of holding the batch&lt;br&gt;V = bounded coordination proxy&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#A66F00&quot;&gt;&lt;b&gt;After minimum-size admission:&lt;br&gt;clear when ΔH &amp;gt; V&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=8;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FFF4E6;strokeColor=#E69F00;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="295" y="142" width="221" height="168" as="geometry" />
         </mxCell>
         <mxCell id="p2-overrides" value="&lt;b&gt;Clearing guards&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• SOC reserve becomes urgent&lt;br&gt;• Shift-end feasible horizon shrinks&lt;br&gt;• Current permitted window W(t) expires&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#FDF9EF;strokeColor=#C89B3C;strokeWidth=1.5;" vertex="1" parent="1">
@@ -141,10 +141,10 @@
         <mxCell id="p2-release" value="&lt;b&gt;Freeze and release batch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;One decision epoch&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="585" y="150" width="163" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="p2-mcf" value="&lt;b&gt;Minimum-cost flow&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Joint vehicle–task assignment&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p2-mcf" value="&lt;b&gt;Minimum-cost flow&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Pre-screened feasible arcs&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#F4EEFA;strokeColor=#8064A2;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="585" y="282" width="163" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="p2-reserve" value="&lt;b&gt;Feasible dispatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Commit SOC and resource clocks&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="p2-reserve" value="&lt;b&gt;Clock commitment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Serialize service; update SOC and calendars&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=6;fontFamily=Arial;fontSize=13;fontColor=#203040;fillColor=#EAF4EA;strokeColor=#4E8B57;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="585" y="414" width="163" height="76" as="geometry" />
         </mxCell>
         <mxCell id="p2-hold" value="No: hold and re-evaluate at the next event" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#5F6B73;fillColor=#FFFFFF;strokeColor=#A8B0B5;strokeWidth=1;dashed=1;dashPattern=4 4;" vertex="1" parent="1">

@@ -16,6 +16,11 @@ from pathlib import Path
 
 REPLACEMENTS = {
     "fig1_framework.svg": {
+        "Layer12 adaptive micro-batch clearing": "Adaptive micro-batch clearing",
+        "FEASIBILITY CONTROL": "POST-ASSIGNMENT COMMIT",
+        "Centralized vehicle–task matching for each cleared batch": "Feasibility-masked arcs; centralized matching",
+        "SOC + resource clocks": "Resource-clock commitment",
+        "Task-chain feasibility, return reserve, and capacity consistency": "Serialize accepted services; update SOC and calendars",
         "SOC + resource reservations": "SOC + resource clocks",
         ">reservations</tspan>": ">clocks</tspan>",
         "KPI, safety, and time audit": "KPI and internal checks",
@@ -28,6 +33,11 @@ REPLACEMENTS = {
         "audited event log": "checked event log",
     },
     "fig2_adaptive_clearing.svg": {
+        "Layer12 releases an asynchronous batch when waiting is no longer justified or a feasibility trigger becomes active.": "A guarded heuristic releases a batch after feasibility, urgency, and minimum-size precedence checks.",
+        "<b>Clear when ΔH &gt; V</b>": "<b>After minimum-size admission:<br />clear when ΔH &gt; V</b>",
+        "Joint vehicle–task assignment": "Pre-screened feasible arcs",
+        "Feasible dispatch": "Clock commitment",
+        "Commit SOC and resource clocks": "Serialize service; update SOC and calendars",
         "Commit SOC and resource reservations": "Commit SOC and resource clocks",
         ">reservations</tspan>": ">clocks</tspan>",
         "V = expected coordination value of waiting": "V = bounded coordination proxy",

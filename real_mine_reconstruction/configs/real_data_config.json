@@ -1,6 +1,10 @@
 ﻿{
   "raw_data": {
     "gps_dir": "../gps_data(1)/gps_data",
+    "gps_dirs": [
+      "../gps_data(1)/gps_data",
+      "../gps_data(1)/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8"
+    ],
     "resource_file": "../资源文件.json"
   },
   "sampling": {

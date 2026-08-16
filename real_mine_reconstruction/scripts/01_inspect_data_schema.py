@@ -23,7 +23,7 @@ def read_config() -> dict:
     return load_json(TASK_ROOT / "configs" / "real_data_config.json")
 
 
-def gps_file_summary(gps_path: Path, task_limit: int) -> dict:
+def gps_file_summary(gps_path: Path, task_limit: int, source_dir: Path | None = None) -> dict:
     task_type_counter = Counter()
     point_keys = set()
     task_keys = set()
@@ -39,10 +39,14 @@ def gps_file_summary(gps_path: Path, task_limit: int) -> dict:
         if messages:
             point_keys.update(messages[0].keys())
             for msg in messages[: min(len(messages), 300)]:
-                lon.append(msg.get("longitude"))
-                lat.append(msg.get("latitude"))
-                alt.append(msg.get("altitude"))
-                speed.append(msg.get("speed"))
+                for target, value in [
+                    (lon, msg.get("longitude")),
+                    (lat, msg.get("latitude")),
+                    (alt, msg.get("altitude")),
+                    (speed, msg.get("speed")),
+                ]:
+                    if isinstance(value, (int, float)):
+                        target.append(value)
         if idx < 2:
             examples.append({
                 "task_id": task.get("task_id"),
@@ -55,6 +59,7 @@ def gps_file_summary(gps_path: Path, task_limit: int) -> dict:
     speed_values = [v for v in speed if isinstance(v, (int, float))]
     return {
         "file": gps_path.name,
+        "source_dir": str(source_dir or gps_path.parent),
         "size_mb": round(gps_path.stat().st_size / 1024 / 1024, 2),
         "sampled_tasks": sum(task_type_counter.values()),
         "task_keys": sorted(task_keys),
@@ -122,13 +127,18 @@ def collect_lon_lat(obj, lon: list, lat: list) -> None:
 
 def main() -> None:
     config = read_config()
-    gps_dir = (TASK_ROOT / config["raw_data"]["gps_dir"]).resolve()
+    raw_dirs = config["raw_data"].get("gps_dirs") or [config["raw_data"]["gps_dir"]]
+    gps_dirs = [(TASK_ROOT / raw).resolve() for raw in raw_dirs]
     resource_file = (TASK_ROOT / config["raw_data"]["resource_file"]).resolve()
     task_limit = int(config["sampling"]["gps_tasks_per_vehicle_for_inspection"])
     report = {
-        "gps_dir": str(gps_dir),
+        "gps_dirs": [str(path) for path in gps_dirs],
         "resource_file": str(resource_file),
-        "gps_files": [gps_file_summary(path, task_limit) for path in sorted(gps_dir.glob("*.json"))],
+        "gps_files": [
+            gps_file_summary(path, task_limit, source_dir=gps_dir)
+            for gps_dir in gps_dirs
+            for path in sorted(gps_dir.glob("*.json"))
+        ],
         "resources": resource_summary(resource_file),
     }
     out_path = TASK_ROOT / config["outputs"]["schema_report"]

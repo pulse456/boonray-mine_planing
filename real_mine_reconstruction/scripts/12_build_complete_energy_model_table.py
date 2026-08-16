@@ -13,6 +13,7 @@ data from assumptions.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import statistics
@@ -191,8 +192,22 @@ def choose_value(segment: dict[str, Any], key: tuple[str, str, str, str], lookup
 
 
 def main() -> None:
-    segments = load_json(TASK_ROOT / "outputs" / "real_road_segments.json")["segments"]
-    calibrated = load_json(TASK_ROOT / "outputs" / "real_energy_model_table.json")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--segments", default="outputs/real_road_segments.json")
+    parser.add_argument("--calibrated", default="outputs/real_energy_model_table.json")
+    parser.add_argument("--output", default="outputs/complete_energy_model_table.json")
+    args = parser.parse_args()
+    segment_path = Path(args.segments)
+    calibrated_path = Path(args.calibrated)
+    output_path = Path(args.output)
+    if not segment_path.is_absolute():
+        segment_path = TASK_ROOT / segment_path
+    if not calibrated_path.is_absolute():
+        calibrated_path = TASK_ROOT / calibrated_path
+    if not output_path.is_absolute():
+        output_path = TASK_ROOT / output_path
+    segments = load_json(segment_path)["segments"]
+    calibrated = load_json(calibrated_path)
     lookup = build_calibrated_lookup(calibrated)
 
     rows = []
@@ -233,6 +248,8 @@ def main() -> None:
     output = {
         "metadata": {
             "generated_at_epoch": time.time(),
+            "source_segments": str(segment_path),
+            "source_calibrated_table": str(calibrated_path),
             "segment_count": len(segments),
             "row_count": len(rows),
             "coverage": "all segment_id x direction x truck_type x payload_state combinations",
@@ -244,7 +261,7 @@ def main() -> None:
         },
         "rows": rows,
     }
-    write_json(TASK_ROOT / "outputs" / "complete_energy_model_table.json", output)
+    write_json(output_path, output)
     print(json.dumps(output["metadata"], ensure_ascii=False, indent=2))
 
 

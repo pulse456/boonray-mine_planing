@@ -37,3 +37,9 @@ Energy consumption prediction of electric vehicles for data-scarce.pdf
 paper/final/preview_*.png
 paper/final/*.inspect.ndjson
 paper/final/qa/
+
+# Local temp render/PDF scratch
+tmp/
+
+# Raw GPS update data (large)
+real_mine_reconstruction/outputs/gps_update_20260720/

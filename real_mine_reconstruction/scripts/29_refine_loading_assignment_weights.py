@@ -7,6 +7,7 @@ import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,8 @@ from src.experiment_support import (
     run_rule_policy,
     summarize_policy,
 )
+from src.centralized_dispatcher import CentralizedDispatchConfig
+from src.experiment_runner import canonical_hash
 from src.stream_json import load_json, write_json
 
 
@@ -30,9 +33,9 @@ DUPLICATE_PENALTY_VALUES = [0.0, 0.4, 0.8, 1.4021]
 
 
 def thesis_reward(kpi: dict[str, Any]) -> float:
+    """Historical reporting score; feasibility is handled lexicographically."""
     return (
         float(kpi["total_tons"])
-        - 1_000_000.0 * float(kpi["low_soc_events"])
         - 0.03 * float(kpi["truck_queue_min"])
         - 0.06 * float(kpi["swap_queue_min"])
     )
@@ -166,7 +169,14 @@ def select_candidate(
     ]
     if not valid:
         raise RuntimeError("no safe and time-valid screening candidate")
-    best_name = max(valid, key=lambda name: summaries[name]["thesis_reward"]["mean"])
+    best_name = min(
+        valid,
+        key=lambda name: (
+            -summaries[name]["total_tons"]["mean"],
+            summaries[name]["truck_queue_min"]["mean"],
+            summaries[name]["swap_queue_min"]["mean"],
+        ),
+    )
     return best_name, configs[best_name], summaries
 
 
@@ -216,7 +226,7 @@ def write_report(result: dict[str, Any]) -> None:
         "- 置信区间：配对 Student-t 95% CI。",
         "",
         "```text",
-        "reward = total_tons - 1,000,000 * low_soc_events - 0.03 * total_queue - 0.06 * swap_queue",
+        "选择规则：硬约束与时间线有效优先，其次最大化总运量，再最小化总排队和换电排队；综合奖励只保留为历史对照指标。",
         "```",
         "",
         "## 筛选结果",
@@ -337,7 +347,7 @@ def main() -> None:
         "holdout_runs": holdout_runs,
     }
     accepted = (
-        result["reward_deltas"]["refined_vs_original"]["ci95_low"] > 0.0
+        result["paired_deltas"]["refined_vs_original"]["total_tons"]["ci95_low"] > 0.0
         and holdout_summaries["refined"]["zero_low_soc_rate"] == 1.0
         and holdout_summaries["refined"]["valid_timeline_rate"] == 1.0
     )
@@ -345,7 +355,20 @@ def main() -> None:
     write_json(TASK_ROOT / "outputs" / "loading_assignment_weight_refinement.json", result)
     write_report(result)
     if accepted:
+        normalized_config = asdict(
+            CentralizedDispatchConfig.from_mapping(best_config)
+        )
         write_json(TASK_ROOT / "configs" / "layer11_refined_loading_objective.json", {
+            "_schema_version": "dispatch-config.v2",
+            "_config_hash": canonical_hash(normalized_config),
+            "_config_hash_scope": "normalized CentralizedDispatchConfig",
+            "scenario_version": "normal-v2",
+            "valid_for": {
+                "truck_count": truck_count,
+                "shift_minutes": 1260,
+                "operating_mode": "normal_equipment_operation",
+            },
+            "baseline_seed": 20260708,
             **best_config,
             "selection_reason": "Selected by factorial screening and accepted on independent paired holdout scenarios.",
         })

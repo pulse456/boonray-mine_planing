@@ -2,6 +2,17 @@
 
 > 论文结果更新（2026-07-14）：已修正集中式批处理提前调度和 KPI 跨班次累计问题，并完成20场景稳健性实验、12场景组件消融及装载分配权重的独立留出验证。论文引用请以 `docs/kpi_accounting_and_thesis_validation.md`、`docs/robustness_analysis.md`、`docs/layer11_policy_ablation.md`、`docs/loading_assignment_weight_refinement.md` 为准；下文旧单场景数值仅作为开发历史。
 
+> 平台重构（2026-07-17）：Layer11 已拆分为可注入配置的
+> `CentralizedMinCostFlowDispatcher` 和离线参数搜索，旧编号脚本保留为兼容入口。新实验统一从
+> `scripts/32_run_refactored_experiment.py` 运行，并使用 `experiment-result.v2`；
+> 架构、硬约束、随机数和复现说明见
+> `docs/refactored_dispatch_architecture.md`。
+
+> Layer12（2026-07-17）：在Layer11最小费用流联合分配之上新增机会成本驱动的自适应微批，
+> 根据边际等待、资源压力、SOC紧迫度和班末剩余时间决定清算时机。方法、创新点和边界见
+> `docs/thesis_innovations_and_layer12.md`；正式配对验证入口为
+> `scripts/34_run_layer12_validation.py`。
+
 这个目录是新的真实数据建模任务。根目录现有简化仿真原型没有删除，已复制归档到：
 
 ```text
@@ -401,3 +412,47 @@ NumPy: pinned to 2.2.6 for SciPy compatibility
 因此当前可直接利用的是 OR-Tools/SciPy 的底层优化例程和 CPU 批处理；GPU 在这台环境下不能加速。第 6 层脚本优先用 `ProcessPoolExecutor` 并行执行 20/50 车等独立算例；如果当前运行环境禁止 Windows multiprocessing pipe，会自动回退到 `ThreadPoolExecutor`。单个离散事件仿真内部仍保持串行，因为车辆状态、排队状态和电池状态存在时间递推依赖。若后续要做更严格的 VRP 或 MILP，可再接入商业 MILP 求解器，或把第 6 层清算器扩展为显式容量网络模型。
 
 注意：这是 20 车小规模算例，用于证明模型闭合、可运行、可比较；不是最终现场效果结论。正式证明还需要历史回放验证、fallback 敏感性分析和生产计划约束。
+
+## 2026-07-20 新增 GPS 数据更新
+
+已把 `gps_data(1)/gps_data` 与 `gps_data(1)/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8`
+合并去重，按原流程重新完成轨迹匹配、任务类型推断、分路段速度/电耗校准和完整模型表构建。合并后覆盖
+2026-06-08 至 2026-07-07，共 13,998 个任务、22,861,557 个 GPS 点；移动点匹配率为 89.52%，
+有 GPS 样本达到建模门槛的道路段由 2,042 增至 2,800 段，至少被匹配一次的道路段为
+3,353/5,710 段（58.72%）。
+
+当前建模入口表仍为：
+
+```text
+outputs/complete_energy_model_table.json
+```
+
+该表保持 45,680 行，覆盖 5,710 个路段、双向、`dn145/dn105` 两种车型和空载/重载两种载重状态；
+GPS 直接校准行由 6,046 增至 12,866。GPS 观测拓扑保存在
+`outputs/gps_observed_topology.json`。资源文件中 4 处断开的 successor 候选均未获得 GPS 转移验证，
+因此没有把它们强行接入模拟路网。
+
+同一组 20 个随机种子的 Layer 对比、完整指标和限制说明见：
+
+```text
+docs/gps_update_20260720_comparison.md
+outputs/gps_update_20260720/gps_update_comparison.json
+outputs/gps_update_20260720/新增GPS数据与Layer模拟对比.xlsx
+```
+
+## 随机事件压力测试
+
+仿真器支持配对的车辆临时故障、挖机停机和换电站停机事件。正式压力测试使用 100 车、
+4 档风险、每档 20 个配对重复，对比 Rolling、0.050-min fixed MCF、Layer11 和 Layer12，
+共 320 次运行：
+
+```text
+python scripts/42_run_random_event_stress_test.py --truck-count 100 --replicates 20
+```
+
+结果与论文使用边界见：
+
+```text
+outputs/layer12_random_event_stress_test.json
+docs/layer12_random_event_stress_test.md
+```

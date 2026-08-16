@@ -1,0 +1,265 @@
+Mining fleet management systems: a review of models and algorithms
+Moradi Afrapoli, Ali
+Askari-Nasab, Hooman
+The objective of this paper is to review and document the mine fleet management systems’ models and algorithms. The purpose is to understand the algorithms behind the fleet management systems and the proposed academic solutions in this area to identify any gaps in the current literature and to open up opportunities to establish research questions that need to be addressed in an integrated simulation and optimisation operational planning research framework. In this paper, we review industrial fleet management systems and the main academic algorithms behind such systems. The fleet management systems are divided into three subsequently related problems to review: shortest path, production optimisation and real-time dispatching. Finally, the limitations of current algorithms for fleet management systems are documented in terms of mining practice feasibility and optimality of the solution on large-scale problems. The results of this literature review enable us to evaluate the logical links between major components of an integrated simulation and optimisation operational planning framework with current theory of fleet management systems.
+
+
+An optimization model for the real-time truck dispatching problem in open-pit mining operations
+Mirzaei-Nasirabad, Hossein
+Mohtasham, Mehrnaz
+Askari-Nasab, Hooman
+Alizadeh, Behrooz
+This work is concerned with the real-time truck dispatching problem in open-pit mining operations. The proposed methodology is built on a multi-stage dispatching approach to optimize the truck-shovel material handling systems. The procedure consists of two main stages: allocation planning and dynamic allocation. At first, a scenario-based method is presented to estimate the optimal size of trucks in the mining operation. Then, a novel multi-objective mathematical model for solving the problem of dynamically allocating trucks is presented, aiming at minimizing fleet waiting times and deviations from the path production requirements established by the allocation planning. To evaluate the performance of the proposed model, three different heuristic methods, including criteria of minimizing shovel idle time, minimizing ratio variance, and minimizing the deviation from the allocation planning, are developed. Afterward, the dispatching methods are tested by building a discrete-event simulation of a copper ore mine case study to compare the results. The findings suggest that the multi-objective model developed in this paper has a great potential to meet the production requirements of the operation compared to the heuristic algorithms.
+
+A multiple objective transportation problem approach to dynamic truck dispatching in surface mines
+Afrapoli, Ali Moradi
+Tabesh, Mohammad
+Askari-Nasab, Hooman
+In surface mining operations, fleet management systems seek to make optimal decisions to handle material in two steps: path production optimization and real-time truck dispatching. This paper develops a multiple objective transportation model for real-time truck dispatching. The model addresses two major drawbacks of former models. The proposed model dispatches the trucks to destinations trying to simultaneously minimize shovel idle times, truck wait times, and deviations from the path production requirements established by the production optimization stage. To evaluate the performance of the proposed model, we developed a benchmark model based on the backbone of the most widely used fleet management system in the mining industry (Modular Mining DISPATCH). Afterward, we built a discrete event simulation model of the truck and shovel operation using an iron ore mine case study, implemented both of the dispatching models, and compared the results. The implementation of the models suggests that the multiple objective model developed in this paper is able to meet the production requirements of the operation using a fleet at 85% of the size of the deterministically calculated desired fleet. In addition, the model is able to meet the full capacity of the processing plants with a fleet of 30% less trucks than the desired fleet.
+
+
+
+Optimization‑based dispatching policies foropen‑pit mining
+Smith, Amanda
+Linderoth, Jeff
+Luedtke, James
+AbstractWe propose, implement, and test two approaches for dispatching trucks in an open-pit mining operation. The ﬁrst approach relies on a nonlinear optimization model that incorporates queueing eﬀects to set target average ﬂow rates between mine loca-tions. The second approach is based on a time-discretized mixed integer program-ming (MIP) model. The MIP model is diﬃcult to solve exactly in real-time opera-tions, so we present a heuristic that quickly produces high-quality feasible solutions. We test the dispatching policies by building a discrete-event simulation model of an open-pit mine. We present a full computational study of the two policies in which we perform output analysis on key metrics of the open-pit mine simulation. Results indicate that the MIP-based dispatching policy consistently outperforms the more commonly-used average ﬂow rate dispatching policy on open-pit mines in a wide variety of operations settings.
+
+Multi-stage optimization framework for the real-time truck decision problem in open-pit mines: a case study on Sungun copper mine
+Mohtasham, Mehrnaz
+Mirzaei-Nasirabad, Hossein
+Askari-Nasab, Hooman
+Alizadeh, Behrooz
+ABSTRACT
+This work deals with the optimal decisions for materials handling in open-pit mines. The main purpose of this research is to present a multi-stage approach, which has three sequential stages: (a) fleet size selection stage, (b) fleet allocation stage, and (c) real-time truck dispatching stage. At first, a simulation-based optimisation method is provided to evaluate the optimal number of trucks. Then, a new heuristic algorithm is developed for making operational decisions. To evaluate the performance of the proposed framework, the dispatching algorithm used by Modular Mining DISPATCH is developed. The results indicate that the proposed method yields fairly good performance.
+
+Real-Time Scheduling of Autonomous Mining Trucks via Flow Allocation-Accelerated Tabu Search
+Zhang, Xiaotong
+Guo, Ao
+Ai, Yunfeng
+Tian, Bin
+Chen, Long
+Abstract:
+Material transportation is an essential process in mining operations and accounts for a large portion of total energy consumption. With the development of automation technology, autonomous mining trucks have been deployed in open-pit mines to reduce transportation costs. Compared to manned mining trucks, autonomous trucks are more appropriate for automatic scheduling techniques due to their high informatization, high-precision perception, and sophisticated control. However, the existing truck scheduling research does not exploit autonomous trucks’ strengths to perform more delicate control, but still takes a traditional approach toward autonomous trucks. In this paper, we propose a mixed-integer programming model for joint optimization of autonomous trucks trips and speeds to minimize energy consumption. To solve the proposed scheduling model, a novel tabu search algorithm is proposed, which consists of two parts: an improved flow allocation model with matching factor is formulated in the upper part to determine the optimal truck flow, and in the lower part a tabu search procedure guided with the optimal flow is developed. Based on the mathematical model and solution technique, we also propose a real-time scheduling system of autonomous trucks for the stochastic and dynamic mining environment. A coal mine in Inner Mongolia, China, for example, we verified the effectiveness of the proposed truck scheduling model and real-time scheduling approach. We demonstrate that the proposed allocation model effectively accelerates the tabu search procedure, and for short-term decisions, the proposed solution technique satisfies the computational requirements of the real-time scheduling system.
+
+A dynamic dispatching problem for autonomous mine trucks in open-pit mines considering endogenous congestion
+
+Li Zhang
+, 
+Wenxuan Shan
+, 
+Bin Zhou
+, Bin Yu
+Abstract
+The introduction of autonomous mine trucks can improve the efficiency, productivity, and safety of open-pit mines, but may require more reasonable dynamic truck dispatching system to guide routes and schedules than manual driven mine trucks. In practical operations, for security consideration, only one autonomous mine truck is allowed to pass through each intersection at a time, which may lead to endogenous congestion at intersections. In this paper, we first introduce the autonomous mine trucks and endogenous congestion at intersections in the dynamic truck dispatching problem. We propose the concept of road resource which denotes the time-extended intersection and give the time–space network with road resources. The rolling horizon framework is applied to model the dynamic feature. In each horizon, the dispatching of autonomous mine trucks is formulated as a mixed integer linear programming model on the time–space network with road resources. To solve the dispatching problem in each horizon, we propose a Lagrangian relaxation algorithm to decompose the problem into a series of shortest path problem, which is solved by the designed label setting algorithm. Moreover, to yield high-quality feasible solution in each iteration of Lagrangian relaxation algorithm, a repairing algorithm with an adaptive initialization strategy is designed. A case study of an open-pit mine in China is involved to show the efficiency of the designed model with road resources and the proposed algorithm. The discussions about the productions, waiting time, travel distance, and serving time are given by sensitivity analysis.
+
+Reinforcement Learning-Based Fleet Dispatching for Greenhouse Gas Emission Reduction in Open-Pit Mining Operations
+Author links open overlay panel
+Da Huo
+, 
+Yuksel Asli Sari
+, 
+Ryan Kealey
+, 
+Qian Zhang
+Abstract
+In typical mining operations, more than half of the direct greenhouse gas (GHG) emissions come from haulage fuel consumption. Smarter truck fleet dispatching is a feasible and manageable solution to reduce direct emissions with existing equipment. Conventional scheduling-based and human-led dispatching solutions often cause lower efficiency that wastes resources and elevates emissions. In this study, a simulated environment is developed to enable testing smarter real-time dispatching systems, Q-learning as a model-free reinforcement learning algorithm is used to improve fleet productivity, decrease waiting time and, consequently, reduce GHG emissions. The proposed algorithm trains the fleet to make better decisions based on payload, traffic, queueing, and maintenance conditions. Results show that this solution can reduce GHG emissions from haulage fuel consumption by over 30% while achieving the same production levels as compared to fixed scheduling. The proposed solution also shows advantages in handling operational randomness and balancing fleet size, productivity, and emissions.
+
+Smart dispatching for low-carbon mining fleet: A deep reinforcement learning approach
+
+Da Huo a
+, 
+Yuksel Asli Sari b
+, 
+Qian Zhang b
+Abstract
+As the mining sector strives to meet its greenhouse gas (GHG) reduction targets by 2030 and 2050, the need for efficient energy-saving measures becomes paramount. This study presents an improved smart dispatching solution developed using deep reinforcement learning to improve the performance of mining haul truck fleets. The proposed solution based on double deep Q-network (DDQN) trains each truck in the fleet to make real-time decisions based on various factors such as in-situ grade (ore or waste), road traffic, estimated queueing, and maintenance requirements. Scenarios based on a synthetic mine are simulated to evaluate the effectiveness of this DDQN-based artificial intelligence solution versus conventional approaches. Our results demonstrate that the proposed DDQN solution not only improves productivity and reduces fuel-related GHG emissions, but also significantly improves fleet performance in handling operational disruptions (production loss reduced by over 50%) without human intervention, including unexpected changes in fleet size and shovel grade. The cost-effectiveness and scalability of the proposed solution are also assessed. Comparative analysis revealed that upgrading the fleet with the proposed DDQN solution to reduce GHG emissions only equates, on average, 47% and 21% of fleet electrification and carbon capture and storage costs, respectively, and can be rapidly adopted in the near term. These advantages position the smart fleet dispatching system as a cost-effective approach to enhance productivity and reduce direct GHG emissions in mining operations for short-term targets, making it an adaptive technology for future automated and sustainable mining.
+
+Deep Reinforcement Learning based real-time open-pit mining truck dispatching system
+Roberto Noriega a
+, Yashar Pourrahimian a, Hooman Askari-Nasab b
+Abstract
+Open-pit mines are highly dynamic and uncertain environments with complex interactions between haulage and loading equipment on a shared road network. Truck fleet management systems play a crucial role in providing real-time assignments of trucks for bulk material transportation in mining operations to ensure the efficient utilization of the mine equipment assets and achieve different mining and ore processing targets. This research proposes developing a Deep Reinforcement Learning (DRL) based truck dispatching system for open-pit operations using a Double Deep Q-Learning algorithm. A discrete event simulation model of the open-pit truck and shovel environment is developed to capture uncertainties throughout the equipment operating cycle and train the DRL truck dispatching system to learn a Q-value, expected cumulative return, function to guide the dispatching decisions to meet proposed mining quantity and quality targets. A case study is presented in an iron ore deposit where the trained agent learns a robust dispatching policy to achieve the ore and waste mining targets and maintain the metal concentration of the ore feed to the processing plants within a desired range.
+
+Integrating Production Planning with Truck-Dispatching Decisions through Reinforcement Learning While Managing Uncertainty
+by Joao Pedro de Carvalho *ORCID andRoussos Dimitrakopoulos *
+Abstract
+This paper presents a new truck dispatching policy approach that is adaptive given different mining complex configurations in order to deliver supply material extracted by the shovels to the processors. The method aims to improve adherence to the operational plan and fleet utilization in a mining complex context. Several sources of operational uncertainty arising from the loading, hauling and dumping activities can influence the dispatching strategy. Given a fixed sequence of extraction of the mining blocks provided by the short-term plan, a discrete event simulator model emulates the interaction arising from these mining operations. The continuous repetition of this simulator and a reward function, associating a score value to each dispatching decision, generate sample experiences to train a deep Q-learning reinforcement learning model. The model learns from past dispatching experience, such that when a new task is required, a well-informed decision can be quickly taken. The approach is tested at a copper–gold mining complex, characterized by uncertainties in equipment performance and geological attributes, and the results show improvements in terms of production targets, metal production, and fleet management.
+
+
+Development of a scenario-based robust model for the optimal truck-shovel allocation in open-pit mining
+Author links open overlay panelE. Bakhtavar
+, 
+H. Mahmoudi
+Highlights
+•
+A scenario-based robust stochastic optimization model for optimal truck–shovel allocation is developed.
+•
+The model selects the shortest path between origins and destinations to minimize the operational cycle and costs of trucks.
+•
+The model is applicable for trucks with different capacities and different paths between origins and destinations.
+•
+Compared with the current status of the studied mine, shovel output was increased and operational costs were decreased.
+Abstract
+We develop a scenario-based robust optimization (SBRO) approach to solve truck–shovel allocation (TSA) problem. To this end, we formulate the TSA problem in two phases by using the concepts of the SBRO approach, network analysis and the shortest path problem, and binary integer programming under uncertainties. We consider uncertainties in shovel output and crusher capacity from the first phase and number of available trucks from the second phase based on the SBRO approach. This TSA approach is applicable in all open-pit mines where trucks with different capacities are used, and different paths exist between loading and dumping points. We exemplify the applicability of the approach based on a copper mine data. We also compare the results of the SBRO approach with the current TSA of the studied mine. Then, we update the TSA formulation based on two new strategies of increasing shovel number and shovel capacity. Compared to the traditional strategy of the mine, the output of shovels increases to 6719, 10,000, and 12,500 tons/shift by the SBRO approach based on the strategies of the available equipment, increasing the number of shovels, and increasing the capacity of shovels, respectively. In addition, operational cost decreases to $1.1825, $0.8068, and $1.1238 per ton of ore based on the strategies, respectively.
+
+Deep Reinforcement Learning based real-time open-pit mining truck dispatching system
+Author links open overlay panel
+Roberto Noriega a
+, Yashar Pourrahimian , Hooman Askari-Nasab 
+Highlights
+•
+A Deep Reinforcement Learning (DRL) framework for truck dispatching decision-making in open-pit mining under equipment performance uncertainty is proposed.
+•
+Truck and loader performance uncertainty over each activity in the open-pit production cycle is incorporated in the DRL dispatcher training process.
+•
+Computational experiments using a Discrete Event Simulation (DES) model built with historical data from an operating mine showcase the reliably achieve mining quantity and quality targets.
+•
+This study showcases the potential opportunities of applying machine learning and artificial intelligence techniques in the mining industry.
+Abstract
+Open-pit mines are highly dynamic and uncertain environments with complex interactions between haulage and loading equipment on a shared road network. Truck fleet management systems play a crucial role in providing real-time assignments of trucks for bulk material transportation in mining operations to ensure the efficient utilization of the mine equipment assets and achieve different mining and ore processing targets. This research proposes developing a Deep Reinforcement Learning (DRL) based truck dispatching system for open-pit operations using a Double Deep Q-Learning algorithm. A discrete event simulation model of the open-pit truck and shovel environment is developed to capture uncertainties throughout the equipment operating cycle and train the DRL truck dispatching system to learn a Q-value, expected cumulative return, function to guide the dispatching decisions to meet proposed mining quantity and quality targets. A case study is presented in an iron ore deposit where the trained agent learns a robust dispatching policy to achieve the ore and waste mining targets and maintain the metal concentration of the ore feed to the processing plants within a desired range.
+
+
+Unmanned mining fleet Management: A Multi-Objective framework integrating deep reinforcement learning and Internet of Things
+
+Naser Badakhshan a
+, Ezzeddin Bakhtavar b
+, Kourosh Shahriar a
+, Hassan Khosravi c
+, 
+Sajjad Afraei a
+, 
+Eugene Ben-Awuah b
+Abstract
+Optimizing short-term production scheduling in open-pit mines using mining fleets is a complex yet essential task with a significant impact on productivity and cost reduction. This study addresses the growing need for intelligent fleet management systems to maximize the utilization of unmanned mining fleets for efficient production scheduling. A multi-objective production scheduling framework was developed, incorporating deep reinforcement learning and the Internet of Things (IoT) for real-time fleet management. The proposed model focuses on minimizing fleet idle time and transportation costs while maximizing total production through parallel control of multiple shovels and mining trucks. IoT-based travel time estimation was integrated to enhance fleet coordination and improve scheduling accuracy. The model was evaluated using both hypothetical (6 loading points, 2 unloading points, 6 shovels, and 40 trucks) and real-world cases (17 loading points, 3 unloading points, 17 shovels, and 117 trucks) from the Sarcheshmeh Copper Mine in Iran. The DQN-IoT model achieved a 19.2% reduction in truck idle time, outperforming Particle Swarm Optimization (PSO) (12.7%) and Non-dominated Sorting Genetic Algorithm II (NSGA-II) (9.2%). Fleet utilization improved by 4.4%, compared to 2.9% (PSO) and 2.1% (NSGA-II). Operational costs were reduced by 5.5%, surpassing the savings of PSO (1.8%) and NSGA-II (1.2%). These results highlight the superiority of the proposed model and the practical benefits of integrating DQN and IoT in real-time fleet scheduling.
+
+A Two-Stage Energy-Efficiency Optimization Approach for Conflict-Free Dispatching in Open-Pit Mines
+Zhichao Wang, Jue Yang, Yanbiao Feng, Yiting Kang, Yong Li
+ABSTRACT
+The objective of this paper is to present a novel energy-efficiency conflict-free dispatching algorithm for autonomous mining fleets. In lieu of halting or decelerating the trucks at intersections when conflicts arise, the algorithm facilitates conflict-free dispatching for trucks to operate with the optimal speed trajectory, thereby achieving minimum fuel consumption and mining cost. This work first develops reference speed trajectories for mining trucks, considering their drivetrain characteristics, load status and geographic information pertaining to the path. Second, the total production determination model is based on the MILP model, which determines the total production of each path while taking the travel time into account with the objective of maximizing fleet production. Next, in the fleet allocation model and conflict-free scheduling model, the objectives are to reduce the fleet make span and fleet queuing time, respectively. Finally, a fleet operation timetable is eventually derived. Therefore, all trucks can operate intact according to the speed trajectory, thus minimizing fleet energy consumption and maximizing production efficiency. To verify the advantages of the model in this work, we selected DISPATCH and a multi-objective dispatching model developed by other researchers for comparison on the basis of the historical production data from an open pit coal mine. The results indicated that the proposed model exhibited the capacity to decrease the fleet size by 22.2%, thereby attaining equivalent production levels to those of a real open-pit coal mining fleet. Moreover, the model proposed in this paper can improve the production by about 36.11% to 49.75% compared to DISPATCH under the optimal speed trajectory, whereas the multi-objective dispatching model's improvement is only 9.84% to 21.89%. It also has significant advantages in terms of fleet productivity and fleet profit.
+
+
+A dynamic truck scheduling framework for open-pit mine production under equipment fault uncertainty
+Yuning Shi, Xiaolei Ma, Peng Zhang, Huabo Lu*
+Abstract
+Open-pit mine production involves various types of equipment, and unexpected equipment failures can cause truck delays, idle shovels, and scheduling chaos. Traditional scheduling methods usually struggle to deal with these unexpected situations, impacting production continuity and efficiency. This paper proposes a dynamic truck scheduling framework to address the challenges of equipment failures in open-pit mine production systems, aiming to achieve production continuity and minimize the impact of failures. The framework consists of two phases: production scheduling and dynamic adjustment scheduling. In the production scheduling phase, a two-stage model is developed to optimize shovel-truck allocation and scheduling to generate a global scheduling plan. In the dynamic adjustment scheduling phase, based on real-time equipment status monitoring, a dynamic adjustment strategy and a dynamic adjustment model are proposed to enable the reassignment of transportation tasks. To solve the models efficiently, a joint heuristic framework that combines an improved multi-objective particle swarm optimization with a genetic algorithm. A case study of a coal mine in Inner Mongolia, China validates the proposed approach. Results show that, compared to traditional methods, the proposed approach significantly reduces fault response time by 55%, transportation cost by 12.6%, and truck waiting time by 30.4%. This paper provides theoretical guidance and technical support for open-pit mining operations to handle equipment failures and enhance the robustness of scheduling systems.
+
+An integrated optimization framework for low-carbon truck dispatching in open-pit mining
+Author links open overlay panel
+Huabo Lu
+, Xiaolei Ma
+, 
+Zhengke Liu
+, 
+Jing Bian
+, 
+Yuning Shi
+Highlights
+•
+Proposes a multi-stage framework for green truck dispatching in open-pit mines.
+•
+The framework includes truck flow allocation and route, speed, and refueling planning.
+•
+Digital platform-based dispatching effectively cuts costs and carbon emissions.
+•
+Validated framework via case studies, offering sustainable open-pit mining advice.
+Abstract
+The open-pit mining sector contributes significantly to global greenhouse gas emissions and faces increasing pressure to improve operational efficiency and environmental sustainability. Traditional dispatch systems, however, often lead to suboptimal performance by overlooking the combined effects of fuel consumption, tire wear, and emissions during transport and refueling operations. This study develops an integrated, digital multi-stage truck dispatch framework that integrates carbon emissions and refueling logistics into production planning. To address these challenges, the proposed framework incorporates truck flow allocation, green route and speed planning, and refueling location optimization. This multi-stage approach is supported by digital mining platforms that capture data on equipment operations, environmental conditions, and production planning and aims to holistically optimize transportation tasks and their corresponding routes, speeds, and refueling decisions. A case study based on an open-pit coal mine in Inner Mongolia, China, demonstrates the applicability and effectiveness of the proposed approach. Compared to conventional single-objective scheduling and traditional refueling strategies, the results show a 3.13% reduction in carbon emissions, a 73.24% decrease in operational costs, and a 24.77% reduction in maximum refueling distance. Further analysis investigates the relationship between truck transit time and shovel idle time, as well as the impacts of road speed limits and the number of refueling stations on sustainable mining operations, offering practical operational guidance. These findings highlight the framework’s potential to support low-carbon, efficient, and intelligent dispatch strategies in open-pit mining.
+
+
+Comprehensive overview: Fleet management drives green and climate-smart open pit mine
+Qian Wang 
+, Qinghua Gu 
+, 
+Xuexian Li 
+, Naixue Xiong 
+Highlights
+•
+The purpose of this work is to discuss the emission reduction potential of fleet management in open pit mines.
+•
+The current research on fleet management is reviewed from shortest path optimization, truck-shovel allocation, and real-time truck scheduling.
+•
+The latest green and climate-smart mine developments in industry and academia are analyzed.
+•
+The shortcomings and future directions on the green and climate-smart fleet management are outlined.
+Abstract
+Greenhouse gas emissions from open pit mining cannot be ignored in global climate governance, especially since the loading and hauling link is one of the major sources of Greenhouse gas emissions emissions. Efficient green and climate-smart fleet management patterns need to be developed urgently. Hence, the emission reduction potential of open pit mine fleet management is excavated and analyzed in this work to clarify the priority manner of quality and efficiency improvement in open pit mine production, which can further point the directions for proposing practical academic solutions in this area. Firstly, the current research progress on fleet management is reviewed from three aspects: shortest path optimization, truck-shovel allocation, and real-time truck scheduling. To explicitly explore the drivers of green fleet management, the latest green and climate-smart developments in industry and academia for open pit mines are then discussed. Finally, the shortcomings of existing research on green and climate-smart fleet management are summarized in this work. It is also indicated that research directions including mining equipment utilization, clean energy truck scheduling, waste management, and accurate carbon emission measurement methodology system may provide new breakthroughs for green mining management in the future. By identifying current research gaps in open pit mining, this work can provide a solid foundation for the implementation of energy saving and emission reduction in mining enterprises.
+
+
+Joint stochastic short-term production scheduling and fleet management optimization for mining complexes
+Christian Both & Roussos Dimitrakopoulos 
+Abstract
+This article presents a novel stochastic optimization model that simultaneously optimizes the short-term extraction sequence, shovel relocation, scheduling of a heterogeneous hauling fleet, and downstream allocation of extracted materials in open-pit mining complexes. The proposed stochastic optimization formulation considers geological uncertainty in addition to uncertainty related to equipment performances and truck cycle times. The method is applied at a real-world mining complex, stressing the benefits of optimizing the short-term production schedule and fleet management simultaneously. Compared to a conventional two-step approach, where the production schedule is optimized first before optimizing the allocation of the mining fleet, the costs generated by shovel movements are reduced by 56% and lost production due to shovel relocation is cut by 54%. Furthermore, the required number of trucks shows a more balanced profile, reducing total truck operational costs by 3.1% over an annual planning horizon, as well as the required haulage capacity in the most haulage-intense periods by 25%. A metaheuristic solution method is utilized to solve the large optimization problem in a reasonable timespan.
+
+
+Optimization-based dispatching policies for open-pit mining
+A Smith, J Linderoth, J Luedtke
+Optimization and Engineering, 2021•Springer
+Abstract
+We propose, implement, and test two approaches for dispatching trucks in an open-pit mining operation. The first approach relies on a nonlinear optimization model that incorporates queueing effects to set target average flow rates between mine locations. The second approach is based on a time-discretized mixed integer programming (MIP) model. The MIP model is difficult to solve exactly in real-time operations, so we present a heuristic that quickly produces high-quality feasible solutions. We test the dispatching policies by building a discrete-event simulation model of an open-pit mine. We present a full computational study of the two policies in which we perform output analysis on key metrics of the open-pit mine simulation. Results indicate that the MIP-based dispatching policy consistently outperforms the more commonly-used average flow rate dispatching policy on open-pit mines in a wide variety of operations settings.
+
+An optimization model for the real-time truck dispatching problem in open-pit mining operations: H. Mirzaei-Nasirabad et al.
+H Mirzaei-Nasirabad, M Mohtasham, H Askari-Nasab, B Alizadeh
+Optimization and Engineering, 2023•Springer
+Abstract
+This work is concerned with the real-time truck dispatching problem in open-pit mining operations. The proposed methodology is built on a multi-stage dispatching approach to optimize the truck-shovel material handling systems. The procedure consists of two main stages: allocation planning and dynamic allocation. At first, a scenario-based method is presented to estimate the optimal size of trucks in the mining operation. Then, a novel multi-objective mathematical model for solving the problem of dynamically allocating trucks is presented, aiming at minimizing fleet waiting times and deviations from the path production requirements established by the allocation planning. To evaluate the performance of the proposed model, three different heuristic methods, including criteria of minimizing shovel idle time, minimizing ratio variance, and minimizing the deviation from the allocation planning, are developed. Afterward, the dispatching methods are tested by building a discrete-event simulation of a copper ore mine case study to compare the results. The findings suggest that the multi-objective model developed in this paper has a great potential to meet the production requirements of the operation compared to the heuristic algorithms.
+
+
+Stochastic haul rate planning using two-stage stochastic programming and model predictive control: M. Chamanbaz et al.
+M Chamanbaz, KM Seiler, S Trpkovski
+Optimization and Engineering, 2025•Springer
+Abstract
+Optimising the scheduling of shovels and trucks is a critical task in open-pit mining, significantly impacting production efficiency and operational costs. Traditional models often assume ideal conditions without accounting for disturbances; however, in this paper, we address this gap by incorporating multiple uncertainties. These uncertainties are categorised into contingencies and variations. Contingencies are binary events that may or may not happen, such as shovel breakdowns. Variations are continuous factors such as fluctuations in mineral composition, truck travel time, maximum loading rate of shovels and maximum processing rate of crushers. We develop and test a robust mixed-integer programming (MILP) model for computing the optimal loading rate of shovels in open-pit mines. The problem is formulated as a two-stage stochastic optimisation problem which is then solved and executed in a receding horizon fashion. The proposed methodology is simulated for an open-pit mine in Australia’s Pilbara region and the results confirm the effectiveness of the proposed stochastic optimisation approach in minimising the effect of uncertainty on the operation.
+
+
+An integrated architecture for fixed truck assignment optimization in open-pit mines: Synergistic optimization, hybrid modeling, and multi-objective optimization
+H Xu, H Zhao, J Lu, H Zuo, W Zheng, P Guo, D Yang, B Zhang, Q Mei
+Applied Energy, 2026•Elsevier
+Fixed truck assignment (FTA) is a prevalent method of truck dispatching in open-pit mining. To improve equipment utilization and reduce energy consumption, this paper proposes an integrated architecture for optimizing FTA. The innovations of this architecture include three aspects:(1) The concept of synergistic optimization is introduced into FTA for the first time, with a proposed approach of “haul distance–transport grouping–fleet speed.” This approach establishes the relationship between equipment utilization, energy consumption, and their influencing factors.(2) A hybrid modeling method is designed, integrating Kernel Principal Component Analysis and Artificial Neural Network (KPCA-ANN) into the programming model to represent the NP-hard nature of the FTA optimization.(3) An adaptive reference point-based Nondominated Sorting Genetic Algorithm III (ARP-NSGA-III) is introduced, incorporating both letter and real-valued encoding to solve the 3× b-objective (∀ b∈ Z+) optimization problem across various route topologies. Finally, the integrated architecture is evaluated using historical data from a case mine. The results show that the optimal FTA solution reduces the shovel idle time (SIT) by 679 h, truck waiting time (TWT) by 1.65× 10 5 h, and truck fuel consumption (TFC) by 6.2× 10 6 L. The reduction in fuel consumption (FC) is equivalent to reducing 1.65× 10 4 tons of CO₂ emissions, accounting for 8.3% of the total CO₂ emissions from haul activities.
+
+
+Q-learning assisted multi-objective evolutionary optimization for low-carbon scheduling of open-pit mine trucks
+Y Huang, Y Guo, G Chen, H Wei, X Zhao, S Yang, S Ge
+Swarm and Evolutionary Computation, 2025•Elsevier
+Abstract
+Mine trucks, as the core equipment of discontinuous open-pit mining technology, account for high transportation costs and vast quantities of greenhouse gases. In order to improve transportation efficiency and decrease carbon emissions, rationally scheduling shovel-truck pairs is a necessary issue. Previous studies give less consideration on carbon emissions of trucks that varies with road and driving conditions. To overcome the shortage, a constraint bi-objective optimization model is built for low-carbon scheduling problem of open-pit mine trucks, in which minimizing both idle time and carbon emissions of trucks are taken as the objectives. More especially, the limits on working time, traffic volume and the number of trucks are modeled as the constraints. Carbon emissions is formulated by multistage nonlinear function that takes road condition, load and driving state of trucks into account. As the problem-solver, Q-learning assisted multi-objective evolutionary algorithm is put forward. Four evolution states are defined by analyzing the improvement on feasibility and convergence of the population, and four problem-specific evolution operators are designed to meet different demands of the evolution. Q-learning-based selection strategy is proposed to select the most appropriate operator, with the purpose of improving the evolution efficiency. Experimental results on the real-world instances expose that the proposed algorithm outperforms the other state-of-the-art algorithms significantly.
+
+A stochastic energy-efficient robust simulation-based truck dispatching optimization for simultaneous GHG mitigation and operational excellence in open-pit mines
+MK Ashtiani, AM Afrapoli, J Doucette, H Askari-Nasab
+Simulation Modelling Practice and Theory, 2025•Elsevier
+Abstract
+Almost all currently active large open-pit mines across the globe heavily rely on fleet of shovels and haul trucks for material handling. This material handling system has a significant contribution not only to the production cost of the mine (+50%), but also to its energy consumption (+41%) and greenhouse gas (GHG) emissions (+37%). However, traditionally, operation management in general and truck dispatching, in particular, focused primarily on production targets and operational efficiency, neglecting environmental considerations in open-pit mines. Nowadays, growing awareness of climate change and responsible resource extraction has shifted, however, the focus towards sustainable practices throughout the mining industry, open-pit mining not excluded. The significant contribution of this study lies in the development of an integrated simulation and optimization framework that simultaneously accounts for anthropogenic GHG emissions resulting from energy (fuel) consumption and enhances the operational efficiency of the material handling system, thus yielding direct economic and environmental benefits. The paper fulfills its goals with the aim of simultaneous achievement of four interdependent objectives: minimizing the deviations from target production rates set by strategic plans, minimizing the shovel idle time, minimizing the truck wait time, and minimizing the truck fuel consumption. The performance and the robustness of the proposed framework has been evaluated in a case study at Gol-E-Gohar mine in Iran, demonstrating a successful achievement of up to 6% reduction in fuel consumption per tonne of production leading to a significant overall decrease of up to 20,000 liters in fuel consumption, equivalent to 61,000 carbon dioxide (CO2) emissions, in a 10-day operation with 12 hours of operation per day.
+
+
+Hierarchical multiagent reinforcement learning for sustainable truck dispatching in open-pit mining
+K Zhao, Z Liu, W Du, H Lu, B Zhou, G Yu, X Ma
+Transportmetrica A: Transport Science, 2025•Taylor & Francis
+Efficient mining truck dispatching is vital for green mining, as trucks are major greenhouse gas (GHG) emission emitters in open-pit mining. Autonomous truck technology, already adopted in several mines, reduces human-related inefficiencies and enables centralised dispatching. However, real-time challenges – like intersection bottlenecks and operational disruptions – necessitate an advanced dispatch system. This study introduces a hierarchical multiagent reinforcement learning framework to optimise truck dispatching and routing under these constraints. To address congestion and uncertainties often overlooked by current methods, we incorporate first-in-first-out (FIFO) rules at intersections. A case study in a large-scale open-pit mine in Inner Mongolia, China, demonstrated the framework's effectiveness. Compared with benchmarks, the method achieved up to an 8.2% increase in production and a 4.2% reduction in GHG emissions. FIFO integration led to production gains of up to 15.1% and emission reductions of up to 9.5%. These findings underscore reinforcement learning’s potential for sustainable mining in real-world applications.
+
+Intelligent scheduling control for coordinated passing of multiple autonomous trucks at intersections in open-pit coal mines via enhanced multi-agent reinforcement …
+B Luan, Y Xiao, W Zhou, H Zhou, X Lu, Z Han
+Journal of Computational Design and Engineering, 2026•academic.oup.com
+Abstract
+The intelligent scheduling of autonomous trucks at intersections in open-pit coal mines poses a fundamental challenge due to nonlinear dynamics and complex multi-truck interactions under gradient–load coupling. Unlike existing intersection control studies that are mainly designed for flat urban roads and neglect mining-specific physical constraints, this study proposes a Gradient-Load Aware Multi-Agent Attention-Enhanced DDPG (GLA-MA-MADDPG) approach that explicitly embeds mining-domain physical laws into multi-agent reinforcement learning for intersection scheduling. A gradient–load dynamic coupling model is developed to inject physics fidelity into MARL-based intersection scheduling, capturing nonlinear and load-sensitive kinematics overlooked by flat-road assumptions in prior studies. To handle coordination under these constraints, we design a task-oriented multi-dimensional attention mechanism that jointly interprets physical heterogeneity, asymmetric dynamics, priorities, and collision risks. Additionally, a gradient-aware adaptive priority strategy redefines right-of-way as a physics-grounded, state-dependent process, ensuring safe and preferential passage for loaded and downhill trucks. In the simulated four-branch gradient intersection environment, the proposed GLA-MA-MADDPG method achieves substantial performance gains over traditional MADDPG across 20 independent runs. Specifically, it improves throughput by 23.5%, reduces average transit time by 8.3%, decreases waiting time by 31.2%, and lowers the collision rate from 3.47‰ to 1.32%, achieving efficiency gains of 39.2% in mixed uphill–downhill scenarios. Overall, this study contributes a first-of-its-kind integration of physics-informed gradient–load modeling with attention-driven MARL, providing a generalizable computational framework for intelligent intersection scheduling in open-pit mining and other large-scale, safety-critical engineering systems.
+
+
+Joint virtual-queue–based passing-sequence decision method for autonomous haul trucks at typical joint intersections in open-pit mines
+J Pan, Y Yuan, L Zhou, Y Liu, L Wang, H Chen, Q Lin, J Li
+International Journal of Coal Science & Technology, 2026•Springer
+Abstract
+Autonomous haul truck transportation in open-pit mines is gradually progressing from small-scale trials to large-scale deployment, and several large open-pit mines have already achieved regular unmanned haul truck operations. However, one of the key bottlenecks restricting further development is operational efficiency. Due to the limitations of current autonomous driving decision-making algorithms, conflicts between haul trucks frequently occur at critical intersections. Among them, joint intersections, as a typical complex intersection scenario, often experience severe congestion that requires manual remote intervention for resolution. To address this issue, this paper proposes a joint virtual-queue–based passing-sequence decision method for autonomous haul trucks at joint intersections. First, a joint virtual-queue–based passing-sequence generation algorithm is developed, which can stably generate conflict-free vehicle passing sequences across two adjacent intersections with computational efficiency suitable for real-time implementation. Second, a priority reallocation strategy that considers the load conditions of each entry lane is proposed to further enhance congestion mitigation capability under high-traffic conditions. Finally, a simulation test scenario of joint intersections is constructed using the SUMO software to verify the feasibility of the proposed method in achieving efficient and conflict-free vehicle passing in open-pit mine environments. The proposed approach provides an effective decision-making solution for alleviating congestion of autonomous haul trucks at joint intersections in open-pit mines.
+
+Cooperative Right-of-Way Assignment for Autonomous Mining Trucks at Multiple Open-Pit Mine Intersections: R. Sun et al.
+R Sun, G Yu, P Chen, H Ni, B Zhou
+Automotive Innovation, 2026•Springer
+Abstract
+This research presents a cooperative approach to assigning right-of-way to autonomous mining trucks, aiming to optimize passage order across multiple intersections and enhance transportation efficiency in open-pit mines. Unlike traditional methods that focus on managing a single or limited number of intersections, Multi-Agent Reinforcement Learning provides a robust framework capable of handling complex coordination across multiple intersections, thus improving collaborative management. MARL leverages its dynamic, decentralized control to provide significant advantages in mining operations. In contrast to urban road environments, open-pit mines face challenges such as complex spatial interdependencies between intersections and the need for synchronized actions among trucks. However, open-pit mines benefit from full observability and predictable traffic flows due to their closed nature and fixed haulage tasks. To address these challenges, this research proposes a globally aware and regionally cooperative strategy integrated within the Independent Advantage Actor-Critic framework. The Graph Convolutional Network captures the spatial relationships across all intersections, while a Spatial-Temporal Graph Attention Network analyzes the intricate interdependencies among intersections. Additionally, a spatial discount factor is developed to modulate rewards across neighboring intersections. Simulations and real-world applications at a large-scale mining site in Inner Mongolia, China validate the efficiency of the proposed cooperative right-of-way assignment method.
+
+
+A hybrid MARL clustering framework for real time open pit mine truck scheduling
+X Xiang, W Lin, D Li
+Scientific Reports, 2025•nature.com
+Abstract
+This paper proposes an innovative approach that combines a QMIX algorithm (a multi-agent deep reinforcement learning algorithm, MADRL) with a Gaussian Mixture Model (GMM) algorithm for optimizing intelligent path planning and scheduling of mining trucks in open-pit mining environments. The focus of this method is twofold. Firstly, it achieves collaborative cooperation among multiple mining trucks using the QMIX algorithm. Secondly, it integrates the GMM algorithm with QMIX for modeling, predicting, classifying and analyzing existing vehicle outcomes, to enhance the navigation capabilities of mining trucks within the environment. Through simulation experiments, the effectiveness of this combined algorithm was validated in improving vehicle operational efficiency, reducing non-working waiting time, and enhancing transportation efficiency. Moreover, this research compares the results of the algorithm with single-agent deep reinforcement learning algorithms, demonstrating the advantages of multi-agent algorithms in environments characterized with multi-agent collaboration. The QMIX-GMM mixed framework outperformed traditional approaches as complexity increased in the mining environments. The study provides new technological insights for intelligent planning of mining trucks and offers significant reference value for the automation of multi-agent collaboration in other environments. The limitation has been with regard to the maximum fleet size considered in the study being suitable to small or mid-scale mines.
+
+

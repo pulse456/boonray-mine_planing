@@ -138,10 +138,45 @@ def summarize_task_energy(task_energy: dict[str, list[dict[str, float]]]) -> lis
     return rows
 
 
-def process_full(max_files: int | None = None, max_tasks_per_file: int | None = None, progress_every: int = 200_000) -> dict[str, Any]:
+def resolve_gps_dirs(config: dict[str, Any], gps_dirs: list[str] | None) -> list[Path]:
+    raw_dirs = gps_dirs or config["raw_data"].get("gps_dirs") or [config["raw_data"]["gps_dir"]]
+    resolved = []
+    for raw in raw_dirs:
+        path = Path(raw)
+        if not path.is_absolute():
+            cwd_path = Path.cwd() / path
+            path = cwd_path if cwd_path.exists() else TASK_ROOT / path
+        resolved.append(path.resolve())
+    return resolved
+
+
+def output_path(outputs: dict[str, str], key: str, output_dir: Path | None) -> Path:
+    if output_dir is None:
+        return TASK_ROOT / outputs[key]
+    return output_dir / Path(outputs[key]).name
+
+
+def haversine_m(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
+    p1 = math.radians(lat1)
+    p2 = math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    h = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return 2.0 * 6_371_000.0 * math.asin(math.sqrt(h))
+
+
+def process_full(
+    max_files: int | None = None,
+    max_tasks_per_file: int | None = None,
+    progress_every: int = 200_000,
+    gps_dirs: list[str] | None = None,
+    output_dir: str | Path | None = None,
+) -> dict[str, Any]:
     config = load_json(TASK_ROOT / "configs" / "real_data_config.json")
-    gps_dir = (TASK_ROOT / config["raw_data"]["gps_dir"]).resolve()
+    resolved_gps_dirs = resolve_gps_dirs(config, gps_dirs)
+    resolved_output_dir = Path(output_dir).resolve() if output_dir is not None else None
     segments = load_json(TASK_ROOT / config["outputs"]["real_road_segments"])["segments"]
+    segment_by_id = {str(item["segment_id"]): item for item in segments}
     max_dist = float(config["map_matching"]["max_match_distance_m"])
     radius = float(config["map_matching"]["candidate_search_radius_m"])
     min_speed = float(config["map_matching"]["min_moving_speed_mps"])
@@ -157,22 +192,41 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
     task_energy: dict[str, list[dict[str, float]]] = defaultdict(list)
     file_reports = []
     qa_sample = []
+    unmatched_qa_sample = []
     counters = Counter()
     distance_bins = Counter()
-    gps_files = sorted(gps_dir.glob("*.json"))
+    unmatched_cells: dict[tuple[int, int], dict[str, Any]] = {}
+    unmatched_transition_counts: Counter = Counter()
+    transition_counts: Counter = Counter()
+    matched_segment_ids: set[str] = set()
+    matched_directed_segments: set[tuple[str, str]] = set()
+    seen_tasks: set[tuple[str, str]] = set()
+    gps_files = [
+        (gps_dir, path)
+        for gps_dir in resolved_gps_dirs
+        for path in sorted(gps_dir.glob("*.json"))
+    ]
     if max_files is not None:
         gps_files = gps_files[:max_files]
 
-    for file_idx, gps_file in enumerate(gps_files, 1):
+    for file_idx, (gps_dir, gps_file) in enumerate(gps_files, 1):
         file_counter = Counter()
         file_started = time.time()
         for task in iter_json_array(gps_file, limit=max_tasks_per_file):
+            task_key = (str(task.get("sn") or gps_file.stem), str(task.get("task_id")))
+            if task_key in seen_tasks:
+                counters["duplicate_tasks_skipped"] += 1
+                file_counter["duplicate_tasks_skipped"] += 1
+                continue
+            seen_tasks.add(task_key)
             counters["tasks"] += 1
             file_counter["tasks"] += 1
             energy = task_delta(task)
             if energy:
                 task_energy[energy["task_type_id"]].append(energy)
             prev_msg = None
+            prev_matched: tuple[str, str] | None = None
+            prev_unmatched_cell: tuple[int, int] | None = None
             for msg in task.get("rt_message") or []:
                 counters["points"] += 1
                 file_counter["points"] += 1
@@ -181,10 +235,14 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
                 lat = msg.get("latitude")
                 if not isinstance(speed, (int, float)) or not isinstance(lon, (int, float)) or not isinstance(lat, (int, float)):
                     prev_msg = msg
+                    prev_matched = None
+                    prev_unmatched_cell = None
                     counters["invalid_points"] += 1
                     continue
                 if speed < min_speed:
                     prev_msg = msg
+                    prev_matched = None
+                    prev_unmatched_cell = None
                     counters["low_speed_points"] += 1
                     file_counter["low_speed_points"] += 1
                     continue
@@ -194,15 +252,54 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
                 if not seg:
                     counters["unmatched_points"] += 1
                     file_counter["unmatched_points"] += 1
+                    cell_size_deg_lat = 30.0 / 111_320.0
+                    cell_size_deg_lon = 30.0 / (111_320.0 * max(0.1, math.cos(math.radians(lat))))
+                    cell_key = (math.floor(lon / cell_size_deg_lon), math.floor(lat / cell_size_deg_lat))
+                    cell = unmatched_cells.setdefault(
+                        cell_key,
+                        {
+                            "count": 0,
+                            "lon_sum": 0.0,
+                            "lat_sum": 0.0,
+                            "speed_mps_sum": 0.0,
+                            "task_type_counts": Counter(),
+                        },
+                    )
+                    cell["count"] += 1
+                    cell["lon_sum"] += lon
+                    cell["lat_sum"] += lat
+                    cell["speed_mps_sum"] += speed
+                    cell["task_type_counts"][str(task.get("task_type_id"))] += 1
+                    if prev_unmatched_cell is not None and prev_unmatched_cell != cell_key:
+                        unmatched_transition_counts[(prev_unmatched_cell, cell_key)] += 1
+                    prev_unmatched_cell = cell_key
+                    if len(unmatched_qa_sample) < 5000:
+                        unmatched_qa_sample.append({
+                            "sn": task.get("sn"),
+                            "task_id": task.get("task_id"),
+                            "task_type_id": task.get("task_type_id"),
+                            "received_at": msg.get("received_at"),
+                            "longitude": lon,
+                            "latitude": lat,
+                            "speed_mps": speed,
+                        })
                     prev_msg = msg
+                    prev_matched = None
                     continue
                 direction = direction_from_motion(prev_msg, msg, seg, index.ref_lat)
+                prev_unmatched_cell = None
                 grade = seg.grade_ab_pct if direction != "ba" else seg.grade_ba_pct
                 payload_state = payload_state_from_task(task.get("task_type_id"))
                 key = (seg.segment_id, str(seg.lane_uid), direction, str(task.get("task_type_id")), payload_state)
                 stats[key].add(speed * 3.6, grade, seg.distance_m, float(dist or 0.0))
                 counters["matched_points"] += 1
                 file_counter["matched_points"] += 1
+                matched_segment_ids.add(seg.segment_id)
+                matched_directed_segments.add((seg.segment_id, direction))
+                current_matched = (seg.segment_id, direction)
+                if prev_matched is not None and prev_matched != current_matched:
+                    transition_counts[(prev_matched[0], prev_matched[1], current_matched[0], current_matched[1])] += 1
+                prev_matched = current_matched
                 distance_bins[int(min(100, dist or 0))] += 1
                 if len(qa_sample) < 5000:
                     qa_sample.append({
@@ -230,6 +327,7 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
                     )
         file_reports.append({
             "file": gps_file.name,
+            "source_dir": str(gps_dir),
             "elapsed_sec": round(time.time() - file_started, 3),
             **dict(file_counter),
         })
@@ -244,7 +342,7 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
     table = {
         "metadata": {
             "generated_at_epoch": time.time(),
-            "source_gps_dir": str(gps_dir),
+            "source_gps_dirs": [str(path) for path in resolved_gps_dirs],
             "source_segments": outputs["real_road_segments"],
             "speed_unit_source": "mps",
             "speed_unit_output": "kmh",
@@ -254,6 +352,87 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
         "rows": rows,
         "task_energy_summary": summarize_task_energy(task_energy),
     }
+    transition_rows = []
+    for (from_sid, from_direction, to_sid, to_direction), count in transition_counts.items():
+        from_seg = segment_by_id[from_sid]
+        to_seg = segment_by_id[to_sid]
+        from_xy = (
+            (float(from_seg["x2"]), float(from_seg["y2"]))
+            if from_direction == "ab"
+            else (float(from_seg["x1"]), float(from_seg["y1"]))
+        )
+        to_xy = (
+            (float(to_seg["x1"]), float(to_seg["y1"]))
+            if to_direction == "ab"
+            else (float(to_seg["x2"]), float(to_seg["y2"]))
+        )
+        transition_rows.append({
+            "from_segment_id": from_sid,
+            "from_direction": from_direction,
+            "from_lane_uid": str(from_seg.get("lane_uid")),
+            "to_segment_id": to_sid,
+            "to_direction": to_direction,
+            "to_lane_uid": str(to_seg.get("lane_uid")),
+            "count": count,
+            "endpoint_gap_m": round(haversine_m(from_xy[0], from_xy[1], to_xy[0], to_xy[1]), 3),
+        })
+    transition_rows.sort(key=lambda item: item["count"], reverse=True)
+    unmatched_clusters = []
+    unmatched_centroids: dict[tuple[int, int], tuple[float, float]] = {}
+    for cell_key, cell in unmatched_cells.items():
+        count = int(cell["count"])
+        longitude = cell["lon_sum"] / count
+        latitude = cell["lat_sum"] / count
+        unmatched_centroids[cell_key] = (longitude, latitude)
+        unmatched_clusters.append({
+            "count": count,
+            "longitude": round(longitude, 7),
+            "latitude": round(latitude, 7),
+            "speed_mps_mean": round(cell["speed_mps_sum"] / count, 3),
+            "task_type_counts": dict(cell["task_type_counts"]),
+        })
+    unmatched_clusters.sort(key=lambda item: item["count"], reverse=True)
+    unmatched_corridor_edges = []
+    for (from_cell, to_cell), count in unmatched_transition_counts.items():
+        from_xy = unmatched_centroids.get(from_cell)
+        to_xy = unmatched_centroids.get(to_cell)
+        if not from_xy or not to_xy:
+            continue
+        distance = haversine_m(from_xy[0], from_xy[1], to_xy[0], to_xy[1])
+        if count < 20 or distance > 90.0:
+            continue
+        unmatched_corridor_edges.append({
+            "count": count,
+            "from_longitude": round(from_xy[0], 7),
+            "from_latitude": round(from_xy[1], 7),
+            "to_longitude": round(to_xy[0], 7),
+            "to_latitude": round(to_xy[1], 7),
+            "distance_m": round(distance, 3),
+        })
+    unmatched_corridor_edges.sort(key=lambda item: item["count"], reverse=True)
+    topology = {
+        "metadata": {
+            "generated_at_epoch": time.time(),
+            "source_gps_dirs": [str(path) for path in resolved_gps_dirs],
+            "static_segment_count": len(segments),
+            "matched_segment_count": len(matched_segment_ids),
+            "matched_segment_coverage": round(len(matched_segment_ids) / max(1, len(segments)), 6),
+            "matched_directed_segment_count": len(matched_directed_segments),
+            "transition_count": len(transition_rows),
+            "candidate_cross_lane_connector_rule": "count>=20 and 18m<endpoint_gap_m<=60m",
+            "unmatched_corridor_rule": "consecutive unmatched 30m cells, count>=20 and edge distance<=90m",
+        },
+        "observed_transitions": transition_rows,
+        "candidate_cross_lane_connectors": [
+            item
+            for item in transition_rows
+            if item["count"] >= 20
+            and item["from_lane_uid"] != item["to_lane_uid"]
+            and 18.0 < item["endpoint_gap_m"] <= 60.0
+        ],
+        "unmatched_clusters_top5000": unmatched_clusters[:5000],
+        "unmatched_corridor_edges": unmatched_corridor_edges,
+    }
     summary = {
         "elapsed_sec": round(time.time() - started, 3),
         "files": file_reports,
@@ -262,11 +441,26 @@ def process_full(max_files: int | None = None, max_tasks_per_file: int | None = 
         "matched_rate_over_all_points": round(counters["matched_points"] / counters["points"], 6) if counters["points"] else None,
         "aggregated_keys": len(stats),
         "output_rows_after_min_samples": len(rows),
+        "matched_segment_count": len(matched_segment_ids),
+        "matched_segment_coverage": round(len(matched_segment_ids) / max(1, len(segments)), 6),
+        "matched_directed_segment_count": len(matched_directed_segments),
+        "observed_transition_count": len(transition_rows),
+        "candidate_cross_lane_connector_count": len(topology["candidate_cross_lane_connectors"]),
+        "unmatched_corridor_edge_count": len(unmatched_corridor_edges),
         "match_distance_histogram_m_floor": dict(sorted(distance_bins.items())),
     }
-    write_json(TASK_ROOT / outputs["energy_speed_table_full"], table)
-    write_json(TASK_ROOT / outputs["full_match_summary"], summary)
-    write_json(TASK_ROOT / outputs["matched_gps_full_sample"], {"matches": qa_sample})
+    write_json(output_path(outputs, "energy_speed_table_full", resolved_output_dir), table)
+    write_json(output_path(outputs, "full_match_summary", resolved_output_dir), summary)
+    write_json(output_path(outputs, "matched_gps_full_sample", resolved_output_dir), {
+        "matches": qa_sample,
+        "unmatched": unmatched_qa_sample,
+    })
+    topology_path = (
+        TASK_ROOT / "outputs" / "gps_observed_topology.json"
+        if resolved_output_dir is None
+        else resolved_output_dir / "gps_observed_topology.json"
+    )
+    write_json(topology_path, topology)
     return summary
 
 
@@ -275,8 +469,25 @@ def main() -> None:
     parser.add_argument("--max-files", type=int, default=None)
     parser.add_argument("--max-tasks-per-file", type=int, default=None)
     parser.add_argument("--progress-every", type=int, default=200_000)
+    parser.add_argument(
+        "--gps-dir",
+        action="append",
+        default=None,
+        help="GPS directory; repeat to combine multiple periods with task-id deduplication.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Optional versioned output directory. Defaults to the active outputs directory.",
+    )
     args = parser.parse_args()
-    summary = process_full(args.max_files, args.max_tasks_per_file, args.progress_every)
+    summary = process_full(
+        args.max_files,
+        args.max_tasks_per_file,
+        args.progress_every,
+        gps_dirs=args.gps_dir,
+        output_dir=args.output_dir,
+    )
     print(json.dumps(summary["counters"], ensure_ascii=False, indent=2))
     print(f"elapsed_sec={summary['elapsed_sec']}, output_rows={summary['output_rows_after_min_samples']}")
 

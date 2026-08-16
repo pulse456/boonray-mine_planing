@@ -343,16 +343,38 @@ def infer_label(type_id: str, summary: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_report(max_files: int | None, max_tasks_per_file: int | None, buffer_m: float, slow_stride: int) -> dict[str, Any]:
+def resolve_gps_dirs(config: dict[str, Any], gps_dirs: list[str] | None) -> list[Path]:
+    raw_dirs = gps_dirs or config["raw_data"].get("gps_dirs") or [config["raw_data"]["gps_dir"]]
+    resolved = []
+    for raw in raw_dirs:
+        path = Path(raw)
+        if not path.is_absolute():
+            cwd_path = Path.cwd() / path
+            path = cwd_path if cwd_path.exists() else TASK_ROOT / path
+        resolved.append(path.resolve())
+    return resolved
+
+
+def build_report(
+    max_files: int | None,
+    max_tasks_per_file: int | None,
+    buffer_m: float,
+    slow_stride: int,
+    gps_dirs: list[str] | None = None,
+) -> dict[str, Any]:
     config = load_json(TASK_ROOT / "configs" / "real_data_config.json")
-    gps_dir = (TASK_ROOT / config["raw_data"]["gps_dir"]).resolve()
+    resolved_gps_dirs = resolve_gps_dirs(config, gps_dirs)
     resource_data = load_json(TASK_ROOT / config["outputs"]["real_facilities"])
     segments = load_json(TASK_ROOT / config["outputs"]["real_road_segments"])["segments"]
     ref_lat = sum(float(seg["y1"]) + float(seg["y2"]) for seg in segments) / max(1, len(segments) * 2)
     resources = (resource_data.get("facilities") or []) + (resource_data.get("regions") or [])
     locator = ResourceSpatialIndex(resources, ref_lat=ref_lat, grid_size_m=max(40.0, buffer_m), pad_m=buffer_m)
 
-    gps_files = sorted(gps_dir.glob("*.json"))
+    gps_files = [
+        (gps_dir, path)
+        for gps_dir in resolved_gps_dirs
+        for path in sorted(gps_dir.glob("*.json"))
+    ]
     if max_files is not None:
         gps_files = gps_files[:max_files]
 
@@ -360,20 +382,48 @@ def build_report(max_files: int | None, max_tasks_per_file: int | None, buffer_m
     by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
     transitions: Counter = Counter()
     file_reports = []
+    seen_tasks: set[tuple[str, str]] = set()
+    previous_type_by_sn: dict[str, str] = {}
+    global_start: str | None = None
+    global_end: str | None = None
+    duplicate_tasks = 0
 
-    for gps_file in gps_files:
+    for gps_dir, gps_file in gps_files:
         file_counter = Counter()
-        previous_type = None
+        file_start: str | None = None
+        file_end: str | None = None
         for task in iter_json_array(gps_file, limit=max_tasks_per_file):
+            task_key = (str(task.get("sn") or gps_file.stem), str(task.get("task_id")))
+            if task_key in seen_tasks:
+                file_counter["duplicate_tasks_skipped"] += 1
+                duplicate_tasks += 1
+                continue
+            seen_tasks.add(task_key)
+            start_value = task.get("actual_start_time")
+            end_value = task.get("actual_end_time")
+            if isinstance(start_value, str):
+                file_start = start_value if file_start is None else min(file_start, start_value)
+                global_start = start_value if global_start is None else min(global_start, start_value)
+            if isinstance(end_value, str):
+                file_end = end_value if file_end is None else max(file_end, end_value)
+                global_end = end_value if global_end is None else max(global_end, end_value)
             metrics = task_metrics(task, locator, buffer_m=buffer_m, slow_stride=slow_stride)
             if not metrics:
                 continue
             by_type[metrics["task_type_id"]].append(metrics)
             file_counter[metrics["task_type_id"]] += 1
+            sn = str(metrics.get("sn") or gps_file.stem)
+            previous_type = previous_type_by_sn.get(sn)
             if previous_type is not None:
                 transitions[f"{previous_type}->{metrics['task_type_id']}"] += 1
-            previous_type = metrics["task_type_id"]
-        file_reports.append({"file": gps_file.name, "task_type_counts": dict(file_counter)})
+            previous_type_by_sn[sn] = metrics["task_type_id"]
+        file_reports.append({
+            "file": gps_file.name,
+            "source_dir": str(gps_dir),
+            "start_time_min": file_start,
+            "end_time_max": file_end,
+            "task_type_counts": dict(file_counter),
+        })
 
     summaries = {}
     for type_id, items in sorted(by_type.items()):
@@ -413,6 +463,11 @@ def build_report(max_files: int | None, max_tasks_per_file: int | None, buffer_m
             "generated_at_epoch": time.time(),
             "elapsed_sec": round(time.time() - started, 3),
             "gps_files_processed": len(gps_files),
+            "source_gps_dirs": [str(path) for path in resolved_gps_dirs],
+            "task_count_unique": len(seen_tasks),
+            "duplicate_tasks_skipped": duplicate_tasks,
+            "start_time_min": global_start,
+            "end_time_max": global_end,
             "max_tasks_per_file": max_tasks_per_file,
             "resource_buffer_m": buffer_m,
             "slow_point_stride": slow_stride,
@@ -431,9 +486,19 @@ def main() -> None:
     parser.add_argument("--max-tasks-per-file", type=int, default=None)
     parser.add_argument("--buffer-m", type=float, default=60.0)
     parser.add_argument("--slow-stride", type=int, default=10)
+    parser.add_argument("--gps-dir", action="append", default=None)
+    parser.add_argument("--output", default="outputs/task_type_inference.json")
     args = parser.parse_args()
-    report = build_report(args.max_files, args.max_tasks_per_file, args.buffer_m, args.slow_stride)
-    output = TASK_ROOT / "outputs" / "task_type_inference.json"
+    report = build_report(
+        args.max_files,
+        args.max_tasks_per_file,
+        args.buffer_m,
+        args.slow_stride,
+        gps_dirs=args.gps_dir,
+    )
+    output = Path(args.output)
+    if not output.is_absolute():
+        output = TASK_ROOT / output
     write_json(output, report)
     print(json.dumps(report["inferred_task_type_mapping"], ensure_ascii=False, indent=2))
     print(f"wrote {output}; elapsed_sec={report['metadata']['elapsed_sec']}")

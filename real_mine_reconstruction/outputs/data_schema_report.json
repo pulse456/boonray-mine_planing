@@ -1,9 +1,13 @@
 {
-  "gps_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+  "gps_dirs": [
+    "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+    "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8"
+  ],
   "resource_file": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\资源文件.json",
   "gps_files": [
     {
       "file": "TLE00860CR1450020_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 177.31,
       "sampled_tasks": 5,
       "task_keys": [
@@ -68,6 +72,7 @@
     },
     {
       "file": "TLE00860ER1450011_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 188.84,
       "sampled_tasks": 5,
       "task_keys": [
@@ -132,6 +137,7 @@
     },
     {
       "file": "TLE00860HR1450010_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 191.8,
       "sampled_tasks": 5,
       "task_keys": [
@@ -196,6 +202,7 @@
     },
     {
       "file": "TLE00860VR1450004_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 174.17,
       "sampled_tasks": 5,
       "task_keys": [
@@ -260,6 +267,7 @@
     },
     {
       "file": "TLE00860VR1450018_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 192.98,
       "sampled_tasks": 5,
       "task_keys": [
@@ -325,6 +333,7 @@
     },
     {
       "file": "TLE00900AR1450049_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 188.3,
       "sampled_tasks": 5,
       "task_keys": [
@@ -388,6 +397,7 @@
     },
     {
       "file": "TLE00900AR1450052_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 175.13,
       "sampled_tasks": 5,
       "task_keys": [
@@ -451,6 +461,7 @@
     },
     {
       "file": "TLE00900CR1450050_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 185.64,
       "sampled_tasks": 5,
       "task_keys": [
@@ -514,6 +525,7 @@
     },
     {
       "file": "TLE00900JR1450046_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 180.07,
       "sampled_tasks": 5,
       "task_keys": [
@@ -577,6 +589,7 @@
     },
     {
       "file": "TLE00900VR1450048_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
       "size_mb": 197.04,
       "sampled_tasks": 5,
       "task_keys": [
@@ -635,6 +648,620 @@
           "actual_end_time": "2026-06-08 00:55:59.969275",
           "sn": "TLE00900VR1450048",
           "points": 1392
+        }
+      ]
+    },
+    {
+      "file": "TLE00860CR1450020_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 580.06,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 2,
+        "102": 2,
+        "104": 1
+      },
+      "lon_range_sample": [
+        89.2466577,
+        89.29532434
+      ],
+      "lat_range_sample": [
+        44.83394329,
+        44.84809309
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.9305000000000003,
+        "max": 9.253
+      },
+      "examples": [
+        {
+          "task_id": 8071051602051329,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:01:10.290837",
+          "actual_end_time": "2026-06-15 00:20:33.631416",
+          "sn": "TLE00860CR1450020",
+          "points": 1161
+        },
+        {
+          "task_id": 8071070662230273,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:20:33.631451",
+          "actual_end_time": "2026-06-15 00:35:51.299006",
+          "sn": "TLE00860CR1450020",
+          "points": 918
+        }
+      ]
+    },
+    {
+      "file": "TLE00860ER1450011_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 580.48,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 3,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.24645295,
+        89.28273192
+      ],
+      "lat_range_sample": [
+        44.83371395,
+        44.84126506
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.6745,
+        "max": 9.605
+      },
+      "examples": [
+        {
+          "task_id": 8071073350140161,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:23:17.688054",
+          "actual_end_time": "2026-06-15 00:40:16.296783",
+          "sn": "TLE00860ER1450011",
+          "points": 1020
+        },
+        {
+          "task_id": 8071090039013633,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:40:16.296831",
+          "actual_end_time": "2026-06-15 00:56:23.988146",
+          "sn": "TLE00860ER1450011",
+          "points": 965
+        }
+      ]
+    },
+    {
+      "file": "TLE00860HR1450010_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 582.75,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.24691909,
+        89.27778232
+      ],
+      "lat_range_sample": [
+        44.83064994,
+        44.84104166
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.9495,
+        "max": 8.299
+      },
+      "examples": [
+        {
+          "task_id": 8071081476145409,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:31:33.660697",
+          "actual_end_time": "2026-06-15 00:55:47.223419",
+          "sn": "TLE00860HR1450010",
+          "points": 1452
+        },
+        {
+          "task_id": 8071105291321601,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:55:47.223523",
+          "actual_end_time": "2026-06-15 01:14:09.918254",
+          "sn": "TLE00860HR1450010",
+          "points": 1102
+        }
+      ]
+    },
+    {
+      "file": "TLE00860VR1450004_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 556.97,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.24662464,
+        89.27778036
+      ],
+      "lat_range_sample": [
+        44.83064648,
+        44.84104085
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.0,
+        "median": 3.981,
+        "max": 9.387
+      },
+      "examples": [
+        {
+          "task_id": 8071085388022017,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:35:32.422902",
+          "actual_end_time": "2026-06-15 00:58:27.351635",
+          "sn": "TLE00860VR1450004",
+          "points": 1376
+        },
+        {
+          "task_id": 8071107914858753,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:58:27.351733",
+          "actual_end_time": "2026-06-15 01:21:29.802937",
+          "sn": "TLE00860VR1450004",
+          "points": 1382
+        }
+      ]
+    },
+    {
+      "file": "TLE00860VR1450018_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 564.46,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "104": 1,
+        "101": 2,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.24647781,
+        89.29598772
+      ],
+      "lat_range_sample": [
+        44.83370948,
+        44.84860156
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.0,
+        "median": 2.373,
+        "max": 9.379
+      },
+      "examples": [
+        {
+          "task_id": 8071061683470593,
+          "task_type_id": 104,
+          "actual_start_time": "2026-06-15 00:11:25.611057",
+          "actual_end_time": "2026-06-15 01:11:16.880291",
+          "sn": "TLE00860VR1450018",
+          "points": 3592
+        },
+        {
+          "task_id": 8071120719429889,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 01:11:28.880571",
+          "actual_end_time": "2026-06-15 01:30:07.795568",
+          "sn": "TLE00860VR1450018",
+          "points": 1117
+        }
+      ]
+    },
+    {
+      "file": "TLE00900AR1450049_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 590.5,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.24673006,
+        89.27778412
+      ],
+      "lat_range_sample": [
+        44.83064082,
+        44.84104344
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.841,
+        "max": 9.022
+      },
+      "examples": [
+        {
+          "task_id": 8071060653129985,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:10:22.724840",
+          "actual_end_time": "2026-06-15 00:28:43.983735",
+          "sn": "TLE00900AR1450049",
+          "points": 1097
+        },
+        {
+          "task_id": 8071078696157441,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:28:43.983832",
+          "actual_end_time": "2026-06-15 00:48:37.182425",
+          "sn": "TLE00900AR1450049",
+          "points": 1193
+        }
+      ]
+    },
+    {
+      "file": "TLE00900AR1450052_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 577.27,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 2,
+        "104": 1,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.24645764,
+        89.29593865
+      ],
+      "lat_range_sample": [
+        44.83380525,
+        44.84860135
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 1.826,
+        "max": 8.993
+      },
+      "examples": [
+        {
+          "task_id": 8071051084087553,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:00:38.676024",
+          "actual_end_time": "2026-06-15 00:17:27.898513",
+          "sn": "TLE00900AR1450052",
+          "points": 1002
+        },
+        {
+          "task_id": 8071067619180801,
+          "task_type_id": 104,
+          "actual_start_time": "2026-06-15 00:17:27.898621",
+          "actual_end_time": "2026-06-15 01:21:13.799353",
+          "sn": "TLE00900AR1450052",
+          "points": 3825
+        }
+      ]
+    },
+    {
+      "file": "TLE00900CR1450050_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 584.44,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 3,
+        "101": 2
+      },
+      "lon_range_sample": [
+        89.24634847,
+        89.28093306
+      ],
+      "lat_range_sample": [
+        44.83382144,
+        44.84104376
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 3.801,
+        "max": 9.01
+      },
+      "examples": [
+        {
+          "task_id": 8071104641417473,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:55:07.556809",
+          "actual_end_time": "2026-06-15 01:11:44.167849",
+          "sn": "TLE00900CR1450050",
+          "points": 998
+        },
+        {
+          "task_id": 8071120969892097,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 01:11:44.167941",
+          "actual_end_time": "2026-06-15 01:33:48.369002",
+          "sn": "TLE00900CR1450050",
+          "points": 1323
+        }
+      ]
+    },
+    {
+      "file": "TLE00900JR1450046_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 566.72,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "101": 3,
+        "102": 2
+      },
+      "lon_range_sample": [
+        89.24712824,
+        89.29532973
+      ],
+      "lat_range_sample": [
+        44.83378991,
+        44.84809328
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 2.8875,
+        "max": 9.143
+      },
+      "examples": [
+        {
+          "task_id": 8071073276756225,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:23:13.209245",
+          "actual_end_time": "2026-06-15 00:39:33.929828",
+          "sn": "TLE00900JR1450046",
+          "points": 978
+        },
+        {
+          "task_id": 8071089344872705,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:39:33.929892",
+          "actual_end_time": "2026-06-15 00:57:51.341668",
+          "sn": "TLE00900JR1450046",
+          "points": 1098
+        }
+      ]
+    },
+    {
+      "file": "TLE00900VR1450048_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "size_mb": 591.86,
+      "sampled_tasks": 5,
+      "task_keys": [
+        "actual_end_time",
+        "actual_start_time",
+        "rt_message",
+        "sn",
+        "task_id",
+        "task_type_id",
+        "transport_device_id"
+      ],
+      "point_keys": [
+        "altitude",
+        "latitude",
+        "longitude",
+        "odometer",
+        "pitch",
+        "received_at",
+        "soc",
+        "speed"
+      ],
+      "task_type_counts": {
+        "102": 2,
+        "101": 2,
+        "104": 1
+      },
+      "lon_range_sample": [
+        89.24635383,
+        89.29599029
+      ],
+      "lat_range_sample": [
+        44.83064637,
+        44.84860126
+      ],
+      "alt_range_sample": null,
+      "speed_sample": {
+        "min": 0.001,
+        "median": 2.5825,
+        "max": 9.034
+      },
+      "examples": [
+        {
+          "task_id": 8071059313393921,
+          "task_type_id": 102,
+          "actual_start_time": "2026-06-15 00:09:00.953925",
+          "actual_end_time": "2026-06-15 00:32:44.740895",
+          "sn": "TLE00900VR1450048",
+          "points": 1424
+        },
+        {
+          "task_id": 8071082640736513,
+          "task_type_id": 101,
+          "actual_start_time": "2026-06-15 00:32:44.741118",
+          "actual_end_time": "2026-06-15 00:52:52.408830",
+          "sn": "TLE00900VR1450048",
+          "points": 1208
         }
       ]
     }

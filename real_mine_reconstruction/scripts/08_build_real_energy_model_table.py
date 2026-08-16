@@ -14,6 +14,7 @@ matched segment row and marks that energy confidence accordingly.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -117,9 +118,9 @@ def convert_row(row: dict[str, Any], energy_by_type: dict[str, dict[str, Any]]) 
     return output_rows
 
 
-def build_table() -> dict[str, Any]:
-    speed_table = load_json(TASK_ROOT / "outputs" / "energy_speed_table_full.json")
-    inference = load_json(TASK_ROOT / "outputs" / "task_type_inference.json")
+def build_table(speed_table_path: Path, inference_path: Path) -> dict[str, Any]:
+    speed_table = load_json(speed_table_path)
+    inference = load_json(inference_path)
     energy_by_type = task_energy_by_type(inference)
     rows = []
     by_key: dict[tuple[str, str, str, str], dict[str, Any]] = {}
@@ -137,8 +138,8 @@ def build_table() -> dict[str, Any]:
     return {
         "metadata": {
             "generated_at_epoch": time.time(),
-            "source_speed_table": "outputs/energy_speed_table_full.json",
-            "source_task_inference": "outputs/task_type_inference.json",
+            "source_speed_table": str(speed_table_path),
+            "source_task_inference": str(inference_path),
             "row_count_by_task_type": len(rows),
             "lookup_row_count_best_by_payload": len(lookup_rows),
             "speed_granularity": "segment_id + direction + task_type_id",
@@ -153,8 +154,21 @@ def build_table() -> dict[str, Any]:
 
 
 def main() -> None:
-    table = build_table()
-    output = TASK_ROOT / "outputs" / "real_energy_model_table.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--speed-table", default="outputs/energy_speed_table_full.json")
+    parser.add_argument("--task-inference", default="outputs/task_type_inference.json")
+    parser.add_argument("--output", default="outputs/real_energy_model_table.json")
+    args = parser.parse_args()
+    speed_table = Path(args.speed_table)
+    inference = Path(args.task_inference)
+    output = Path(args.output)
+    if not speed_table.is_absolute():
+        speed_table = TASK_ROOT / speed_table
+    if not inference.is_absolute():
+        inference = TASK_ROOT / inference
+    if not output.is_absolute():
+        output = TASK_ROOT / output
+    table = build_table(speed_table, inference)
     write_json(output, table)
     print(json.dumps(table["metadata"], ensure_ascii=False, indent=2))
 

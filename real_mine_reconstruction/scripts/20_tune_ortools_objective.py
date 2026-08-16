@@ -7,7 +7,6 @@ case as the screening scenario, then validates the best candidates on both
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import sys
 import time
@@ -15,21 +14,16 @@ from pathlib import Path
 from typing import Any
 
 TASK_ROOT = Path(__file__).resolve().parents[1]
-ASSIGNMENT_SCRIPT = TASK_ROOT / "scripts" / "19_centralized_auction_assignment.py"
 sys.path.insert(0, str(TASK_ROOT))
 
 from src.stream_json import load_json, write_json
+from src import centralized_dispatcher
 
 
 def load_assignment_module(tag: str):
-    module_name = f"layer7_assignment_{tag}"
-    spec = importlib.util.spec_from_file_location(module_name, ASSIGNMENT_SCRIPT)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"cannot import {ASSIGNMENT_SCRIPT}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = module
-    spec.loader.exec_module(module)
-    return module
+    """Compatibility accessor; configurations are injected into each run."""
+    del tag
+    return centralized_dispatcher
 
 
 def candidate_configs() -> list[dict[str, Any]]:
@@ -78,38 +72,6 @@ def candidate_configs() -> list[dict[str, Any]]:
     return configs
 
 
-def apply_config(module, config: dict[str, Any]) -> None:
-    mapping = {
-        "batch_window_min": "BATCH_WINDOW_MIN",
-        "max_batch_size": "MAX_BATCH_SIZE",
-        "top_k_transport": "TOP_K_TRANSPORT",
-        "top_k_swap": "TOP_K_SWAP",
-        "load_wait_weight": "LOAD_WAIT_WEIGHT",
-        "dump_wait_weight": "DUMP_WAIT_WEIGHT",
-        "shovel_balance_weight": "SHOVEL_BALANCE_WEIGHT",
-        "dump_balance_weight": "DUMP_BALANCE_WEIGHT",
-        "duplicate_penalty_weight": "DUPLICATE_PENALTY_WEIGHT",
-        "soc_reward_weight": "SOC_REWARD_WEIGHT",
-        "payload_reward_weight": "PAYLOAD_REWARD_WEIGHT",
-        "swap_wait_weight": "SWAP_WAIT_WEIGHT",
-        "station_balance_weight": "STATION_BALANCE_WEIGHT",
-        "preventive_swap_soc": "PREVENTIVE_SWAP_SOC",
-        "force_swap_soc": "FORCE_SWAP_SOC",
-        "safety_soc": "SAFETY_SOC",
-    }
-    for key, attr in mapping.items():
-        if key in config:
-            setattr(module, attr, config[key])
-    optional_mapping = {
-        "swap_arrival_safety_soc": "SWAP_ARRIVAL_SAFETY_SOC",
-        "swap_safety_penalty_weight": "SWAP_SAFETY_PENALTY_WEIGHT",
-    }
-    for key, attr in optional_mapping.items():
-        if key in config:
-            setattr(module, attr, config[key])
-    module.PARALLEL_CASES = False
-
-
 def run_config(
     config: dict[str, Any],
     truck_count: int,
@@ -119,7 +81,6 @@ def run_config(
     route_network: Any | None = None,
 ) -> dict[str, Any]:
     module = load_assignment_module(tag)
-    apply_config(module, config)
     policy_mod = module.load_policy_module()
     started = time.perf_counter()
     case = module.run_case(
@@ -128,6 +89,7 @@ def run_config(
         seed=seed,
         scenario=scenario,
         route_network=route_network,
+        config=config,
     )
     elapsed = time.perf_counter() - started
     return {

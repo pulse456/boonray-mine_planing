@@ -1,0 +1,63 @@
+﻿Supplementary Materials
+An Oracle Benchmark of Adaptive Micro-Batch Clearing and Assignment Repair in a Configured Battery-Electric Mine-Haulage Scenario
+S1. Scenario and implementation configuration
+The main manuscript retains only the parameters needed to understand the scientific comparison. This supplement records the detailed configured values used by the archived implementation. They are scenario settings rather than field-certified operating limits.
+Table S1. Detailed scenario and implementation settings.
+[TBL] Item || Configured setting
+[TBL] Shift and fleet || 1,260 min; 60 trucks rated at 100 t and 40 trucks rated at 60 t
+[TBL] Initial SOC || Repeating 94.0%, 95.5%, 97.0%, and 98.5% pattern
+[TBL] Shovels || 10 single-server units; nominal loading times retained in the archived configuration
+[TBL] Dumps || Material-specific parallel-service dumps
+[TBL] Swapping stations || Five single-bay stations; five full packs initially available per station
+[TBL] Swap and recharge || 9-min swap; discharged pack available after 60 min
+[TBL] SOC rules || Preventive swapping below 50%; forced swapping below 31.264%; swap-arrival threshold 19%; direct-return threshold 21.581%
+[TBL] Stochastic input || Loading time only; triangular 0.9/1.0/1.1 × nominal
+[TBL] MCF backend || OR-Tools SimpleMinCostFlow; integer-scaled costs
+[TBL] Graph limits || Request chunks and retained top-k candidate arcs; full graph evaluated in sensitivity
+
+S2. Experimental protocol and inference boundary
+Table S2. Experimental protocol and inference boundaries.
+[TBL] Item || Setting || Status
+[TBL] Fleet and shift || 100 trucks; 1,260 min || Scenario setting
+[TBL] Road input || 5,710 anonymized field-derived segments || Field-derived geometry
+[TBL] Travel and SOC || Frozen 45,680-row lookup table || Mixed calibration/inference/fallback
+[TBL] Loading time || Triangular 0.9/1.0/1.1 × baseline || Only nominal stochastic factor
+[TBL] Fixed-horizon screen || 15 settings from 0 to 2.10 min || 0.050 min selected on development seeds
+[TBL] Confirmation || 20 paired seeds; three MCF timing policies || Locked internally; no further tuning
+[TBL] Inference || Two marginal paired t intervals; Holm across two tests || One configured scenario
+[TBL] Serialized-log replay || Truck, resource, battery inventory, and event closure || Internal consistency, not field validation
+[TBL] Excluded claims || Deployment, global optimality, field failure rates, road congestion propagation || Outside scope
+
+S3. Exploratory mechanism metrics
+Table S3. Viewed-holdout mechanism metrics.
+[TBL] Metric || Fixed 2.1 min || Adaptive || Selected 0.050 min || Post-hoc 0.464 min
+[TBL] Realized window (min) || 1.687 || 0.462 || 0.003 || 0.186
+[TBL] Batch size (requests) || 6.227 || 2.934 || 1.150 || 2.195
+[TBL] Median assignment (ms) || 2.255 || 0.974 || 0.288 || 0.532
+[TBL] P95 assignment (ms) || 4.451 || 2.406 || 0.650 || 1.236
+
+S4. Confirmation repair and replay audit
+Table S4. Confirmation replacement and consistency replay by policy.
+[TBL] Policy || Rechecks || Replacements || Rate || Transitions || Replay passed
+[TBL] Fixed 0.050 min || 61,749 || 5 || 0.0081% || T→R 4; S→S 1 || 20/20
+[TBL] Zero-wait || 61,745 || 0 || 0.0000% || None || 20/20
+[TBL] Adaptive || 61,639 || 115 || 0.1866% || T→R 111; T→S 1; S→R 2; S→S 1 || 20/20
+
+S5. Component ablation
+Table S5. Descriptive component ablation; intervals are nominal and unadjusted.
+[TBL] Variant || Mean tonnage || Δ tonnage [95% CI] || Δ hold [95% CI] || Internally checked
+[TBL] Full adaptive || 214,864 || Reference || Reference || 20/20
+[TBL] No SOC urgency || 214,669 || −195 [−575, 185] || 127.7 [118.2, 137.1] || 20/20
+[TBL] No resource pressure || 214,909 || 45 [−411, 501] || −158.3 [−167.5, −149.1] || 20/20
+[TBL] No endgame shrink || 214,863 || −1 [−42, 40] || 10.5 [9.2, 11.8] || 20/20
+[TBL] Fixed-window timing || 213,670 || −1,194 [−1,580, −808] || 1,991.2 [1,977.5, 2,004.9] || 20/20
+
+S6. Extended stress-test summary
+Table S6. Stress-test mean tonnage and retention relative to each policy's nominal mean.
+[TBL] Regime || Rolling || Fixed 2.1 min || Adaptive || Rolling retention || Fixed retention || Adaptive retention
+[TBL] Nominal || 203,967 || 214,135 || 215,329 || 100.00% || 100.00% || 100.00%
+[TBL] Mild disruption || 203,445 || 213,652 || 214,568 || 99.74% || 99.77% || 99.65%
+[TBL] Moderate disruption || 201,843 || 211,304 || 212,711 || 98.96% || 98.68% || 98.78%
+[TBL] Compound stress || 179,300 || 177,132 || 181,086 || 87.91% || 82.72% || 84.10%
+
+The paired compound-stress contrast was +3,954 t for adaptive minus fixed 2.1-min MCF (95% CI: 1,886 to 6,022 t) and +1,786 t for adaptive minus Rolling (95% CI: 655 to 2,917 t). All 240 runs completed without a reported low-SOC event, hard-constraint violation, or unreturned truck. Exact event manifests and seed-wise outputs should accompany the archived experiment package.

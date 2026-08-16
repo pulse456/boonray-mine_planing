@@ -1,0 +1,321 @@
+================================================================================
+《Learning-Enhanced Safety-Shielded Adaptive Micro-Batch Clearing for
+ Battery-Electric Mine Haulage》（小论文_1_801.docx）语句表达修改建议
+================================================================================
+审阅基准：仅依据论文正文文本；写作规范参照 paper/final/ 目录下 md 评审记录所
+采用的标准（避免过度表述；句子级可读性；美式学术英语习惯；前后用词一致；
+参考文献完整规范）。
+
+说明：本文件只给出“原文 → 问题 → 建议修改”，不生成修改后的 doc 文件。
+严重程度：A=语法/规范错误（必改）  B=过度精确/数据呈现（建议改）
+          C=非母语痕迹/搭配（建议改） D=长句/可读性（建议改）
+          E=表述一致性/过度表述（建议改） F=参考文献（必改）
+
+--------------------------------------------------------------------------------
+一、语法与规范错误（A 级，建议全部修改）
+--------------------------------------------------------------------------------
+A1. 图引用缺复数
+    原文：Figure 1 and 2 summarize the framework.
+    问题：两个图应写 Figures。
+    建议：Figures 1 and 2 summarize the framework.
+
+A2. “in ascending SOC” 成分残缺
+    原文：After solving, assigned trucks are processed in ascending SOC,
+          committed-completion time, and truck identifier.
+    问题：in ascending 后缺少 order of，且并列三项语法不平。
+    建议：After solving, assigned trucks are processed in ascending order of
+          SOC, committed-completion time, and truck identifier.
+
+A3. 搭配 “inherent to”
+    原文：Their sole purpose is to expose low-SOC behavior inherent to the rule
+          itself before the shared repair layer intervenes.
+    问题：标准搭配是 inherent in（内在属性）；inherent to 少见且生硬。
+    建议：Their purpose is solely to expose low-SOC behavior inherent in the
+          rule itself before the shared repair layer intervenes.
+         （同时把 “sole purpose ... is to” 改为更正式的说法。）
+
+A4. “represented by” 介词
+    原文：The service-time increase is equivalently represented by an efficiency
+          multiplier of 0.926.
+    问题：倍增系数是“用…表示”，介词用 as 更自然。
+    建议：The service-time increase is equivalently represented as an
+          efficiency multiplier of 0.926.
+
+A5. “rather than by individual truck trip” 残缺
+    原文：Pairing is therefore defined at the seeded-scenario level rather than
+          by individual truck trip.
+    建议：Pairing is therefore defined at the level of seeded scenarios rather
+          than at the level of individual truck trips.
+
+A6. “evaluated from truck count alone” 介词
+    原文：fleet expansion should be coordinated with swapping inventory and
+          service capacity rather than evaluated from truck count alone.
+    建议：…rather than evaluated on truck count alone.
+
+--------------------------------------------------------------------------------
+二、过度精确 / 数字呈现（B 级，建议统一舍入）
+--------------------------------------------------------------------------------
+B1. 6 位小数的时间窗口（正文两次出现）
+    原文1：learned SS-AMBC uses a learned contextual boundary within a
+           0.430226-min maximum window.
+    原文2：The retained maximum window is 0.430226 min, approximately 25.8 s.
+    问题：0.430226 min 是调参输出原样照抄，多位小数在正文中不专业；
+          “approximately 25.8 s”与 6 位小数并存更显不一致。
+    建议：…within a 0.43-min (approximately 26 s) maximum window.
+          The retained maximum window is 0.43 min (≈ 26 s).
+
+B2. SOC 阈值 4–5 位小数
+    原文1：A direct return must reach parking before shift end with at least
+           21.581% SOC.
+    原文2：Preventive and forced swapping begin below 50% and 31.264% SOC,
+           respectively.
+    问题：阈值为保留配置值，正文应显示为可读的舍入值（后文已有“reproduce the
+          retained configuration”作免责声明，不影响精度）。
+    建议：21.6% SOC；31.3% SOC。
+
+B3. 消融置信区间写 “approximately”
+    原文：Removing it reduces production by 533 t (95% CI: approximately -967 to
+          -99 t) … Removing batch underfill reduces production by 288 t
+          (95% CI: approximately -562 to -14 t).
+    问题：统计量给出“approximately”的区间不合规范；其余章节均为精确值，
+          前后不一致。
+    建议：给出精确上下界（若确为近似拟合区间，则改为 [-967, -99] t 并注明
+          bootstrap/近似方法）。
+
+B4. “about” 与多位小数混用
+    原文：…increases dispatch hold by about 73.4 truck-min.
+    问题：约数与 3 位有效数字矛盾。
+    建议：…by approximately 73 truck-min。（全文统一用 approximately。）
+
+--------------------------------------------------------------------------------
+三、非母语痕迹 / 搭配与用词（C 级，建议修改）
+--------------------------------------------------------------------------------
+C1. “links” 搭配
+    原文：Haulage links extraction, loading, dumping, and energy replenishment
+          in an open-pit mine.
+    建议：Haulage connects extraction, loading, dumping, and energy
+          replenishment in an open-pit mine.（或 …ties together…）
+
+C2. “exact real-time solution becomes difficult” 残缺
+    原文：As fleet size and planning resolution increase, however, exact
+          real-time solution becomes difficult, …
+    建议：…obtaining an exact real-time solution becomes difficult, …
+
+C3. “high-definition map resources”
+    原文：The mine road network is reconstructed from high-definition map
+          resources and divided into 5,710 directed road segments of
+          approximately 30 m.
+    建议1：…reconstructed from high-definition map data…
+    建议2：…of approximately 30 m each.（补上 each，避免“30 m”悬空。）
+
+C4. “through limited bays” 介词
+    原文：Battery swapping also creates discrete service commitments through
+          limited bays, battery inventories, charging capacity, and future
+          arrivals.
+    建议：…creates discrete service commitments arising from limited bays,
+          battery inventories, charging capacity, and future arrivals.
+
+C5. “Direction and grade remain”
+    原文：Facility names and geographic axes are suppressed. Direction and grade
+          remain because opposite directions on the same geometric segment can
+          have different travel and energy characteristics.
+    建议：…Direction and grade are retained because…
+
+C6. “through fixed operating zones … relationships”
+    原文：The Basic rule assigns trucks through fixed operating zones and
+          designated swapping-station relationships, followed by local
+          rule-based actions.
+    问题：through 与 relationships 搭配生硬。
+    建议：The Basic rule assigns trucks within fixed operating zones and to
+          designated swapping stations, followed by local rule-based actions.
+
+C7. “real-data-driven” 复合定语生硬
+    原文：This study addresses that decision in a real-data-driven simulation of
+          100 heterogeneous autonomous battery-electric haul trucks…
+    建议：…in a field-data-driven simulation of…（或 a simulation driven by real
+          field records）。
+
+C8. “exposes … contribution”
+    原文：…and exposes the limited but measurable contribution of clearing
+          timing after the assignment algorithm is held constant.
+    建议：…and quantifies the limited but measurable contribution of clearing
+          timing after the assignment algorithm is held constant.
+
+C9. “leaves a gap between …”
+    原文：Taken together, the existing research leaves a gap between detailed
+          road-level control and system-level electric-fleet coordination.
+    建议：Taken together, prior work has largely treated detailed road-level
+          control and system-level electric-fleet coordination separately.
+
+C10. “under each source category”
+    原文：The study therefore audits data support by the distance actually
+          traveled under each source category rather than by the number of
+          populated lookup records.
+    建议：…by distance actually traveled for each source category…
+
+C11. “across 2,800 segments”
+    原文：…yielding calibrated groups across 2,800 segments.
+    建议：…yielding calibrated groups on 2,800 segments.
+
+C12. “regenerative gains”
+    原文：A nonnegative floor is imposed because regenerative gains are outside
+          the present model scope.
+    建议：…because regenerative braking is outside the present model scope.
+
+C13. “limits request chunks … to control runtime”
+    原文：The retained graph limits request chunks and candidate arcs to control
+          runtime.
+    建议：The retained graph caps request-chunk size and the number of candidate
+          arcs to control runtime.
+
+C14. “without a resolved production effect”
+    原文：Resource pressure mainly regulates clearing frequency: removing it adds
+          about 86 epochs without a resolved production effect.
+    建议：…without a statistically detectable production effect.
+
+C15. “intervals cross zero”
+    原文：Arrival gap, marginal holding cost, and remaining shift time change
+          clearing behavior, but their production intervals cross zero.
+    建议：…but their production intervals include zero.
+
+--------------------------------------------------------------------------------
+四、长句 / 可读性（D 级，建议拆分）
+--------------------------------------------------------------------------------
+D1. 双 “rather than” 长句
+    原文：Because the event frequencies, durations, and degradation factors are
+          controlled stress-test settings rather than estimates from a field
+          reliability database, the experiment evaluates the operational
+          robustness of the shared guarded MCF framework and analytical SS-AMBC
+          under controlled disruptions rather than field failure risk.
+    问题：约 50 词，一句内两个 rather than，信息过载。
+    建议：Because the event frequencies, durations, and degradation factors are
+          controlled stress-test settings rather than field reliability
+          estimates, the experiment evaluates the operational robustness of the
+          shared guarded MCF framework and analytical SS-AMBC under controlled
+          disruptions. It does not estimate field failure risk.
+
+D2. snapshot 长句
+    原文：The dispatcher reads an immutable snapshot containing vehicle
+          locations, SOC values, facility states, route estimates, committed
+          services, and the remaining shift time, and returns one action for
+          each requesting truck: transport, swap, return, or hold.
+    建议：The dispatcher reads an immutable snapshot—vehicle locations, SOC
+          values, facility states, route estimates, committed services, and
+          remaining shift time—and returns one action for each requesting
+          truck: transport, swap, return, or hold.（用破折号隔离枚举，
+          避免句首一长串主语后接两个 and。）
+
+D3. Basic 规则判定长句
+    原文：Trucks below 30% SOC are sent to swap; trucks between 30% and 40% use
+          preventive swapping when the predicted designated-station queue is no
+          more than two trucks, or complete one additional haul only when the
+          projected post-cycle SOC remains above 15%.
+    建议：拆为两句：Trucks below 30% SOC are sent to swap. Trucks between 30%
+          and 40% use preventive swapping when the predicted designated-station
+          queue holds no more than two trucks; otherwise they complete one
+          additional haul only when the projected post-cycle SOC remains above
+          15%.
+
+D4. dummy 兜底顺序含糊（对应 md 评审记录中“ambiguous otherwise”同款问题）
+    原文：If a dummy is selected, the realized policy recomputes the cheapest
+          feasible swap across stations, then tests direct return, and otherwise
+          records safe-stop hold.
+    问题：otherwise 指代不清。
+    建议：If a dummy is selected, the realized policy recomputes the cheapest
+          feasible swap across stations; if none is feasible, it tests a direct
+          return; if return is also infeasible, it records a safe-stop hold.
+
+--------------------------------------------------------------------------------
+五、一致性 / 过度表述（E 级，建议修改）
+--------------------------------------------------------------------------------
+E1. 摘要与结论动词重复
+    原文（摘要）：…demonstrating the system-level value of centralized joint
+          assignment.
+    原文（结论）：…demonstrating the contribution of centralized joint MCF
+          assignment.
+    建议：后文换用 revealing / establishing，避免同一动词反复。
+
+E2. “statistically unresolved”
+    原文（摘要）：…its differences from fixed 0.050-min MCF and zero-wait MCF
+          were small and statistically unresolved: -283 t … and -163 t …
+    问题：正文其余部分用 “not statistically distinguishable from zero”，
+          摘要术语不一致。
+    建议：…were small and not statistically distinguishable from zero: -283 t …
+          and -163 t …
+
+E3. “for a Basic rule”
+    原文（摘要）：Two non-MCF references produced mean shift tonnages of
+          189,679 t for a Basic rule and 203,898 t for Greedy dispatch.
+    建议：…for the Basic rule…（正文一律用 the Basic rule）。
+
+E4. 标题是否过度承诺（写作层面提示）
+    现状：标题 “Learning-Enhanced …” 把学习组件放在最前，但正文显示 learned
+          SS-AMBC 相对调优后的固定窗口在产量上无显著差异，主要优势是批次更大、
+          清库次数减少 34%。
+    建议：确认标题与结论口径一致。若想保守，可改为 “Safety-Shielded Adaptive
+          Micro-Batch Clearing with a Learned Timing Layer for Battery-Electric
+          Mine Haulage” 一类更平实的表述；至少确保审稿人不觉得标题夸大。
+
+E5. 术语统一
+    现象：clearing epochs 与 MCF calls 混用（如 “1,824 clearing epochs,
+          34% fewer MCF calls than…”）；micro-batch 与标题 Micro-Batch 大小写
+          不一；retained 一词在全文高频出现（retained configuration / graph /
+          values / window）。
+    建议：选定一套术语（如统一用 clearing epochs），全文统一；micro-batch 与
+          Micro-Batch 取一；retained 可部分换用 configured / chosen。
+
+E6. “is itself a central part”
+    原文：This joint assignment mechanism is itself a central part of the
+          proposed framework.
+    建议：This joint assignment mechanism is central to the proposed framework.
+
+--------------------------------------------------------------------------------
+六、参考文献（F 级，必改）
+--------------------------------------------------------------------------------
+F1. 标题被作者名污染（四条约占位符风格错误）
+    [6]  Optimization and Engineering, 2023,24(4): 2449-2473.
+         —— 标题后多出 “: H. Mirzaei-Nasirabad et al.”
+    [9]  Optimization and Engineering, 2020,21(4): 1717-1743.
+         —— 标题后多出 “: C. Both, R. Dimitrakopoulos”
+    [10] Optimization and Engineering, 2025: 1-26.
+         —— 标题后多出 “: M. Chamanbaz et al.”
+    [16] Automotive Innovation, 2026: 1-15.
+         —— 标题后多出 “: R. Sun et al.”
+    问题：像是从文献管理软件导出时把“作者”字段并进了标题。
+    建议：删除冒号后的作者串，仅保留真实标题。
+
+F2. [25] 括号损坏
+    原文：Minerals, 2021,11(6}, ARTICLE-NUMBER = {587).
+    建议：Minerals, 2021,11(6): 587.
+
+F3. [20] 文献类别与著录格式错误
+    原文：[Z] Elsevier, 2025: 138, 103026.
+    建议：该文是期刊论文（Simulation Modelling Practice and Theory），应改为
+          [J]. Simulation Modelling Practice and Theory, 2025,138: 103026.
+
+F4. [15] LaTeX 转义残留
+    原文：International Journal of Coal Science \& Technology
+    建议：删除反斜杠，改为 &（或 &amp; 视期刊风格）。
+
+F5. 整体著录风格为 GB/T 7714（[J]/[Z]、作者姓全大写、et al.）
+    问题：若投英文期刊（IEEE/Elsevier/Springer），须转换为目标期刊风格；
+          且多数条目缺 DOI、个别缺卷期页（如 [29] 仅有 “European Journal of
+          Operational Research, 2025.”，可补 328(3): 749-761, 2026）。
+    建议：投稿前按目标期刊格式统一重排全部 29 条，并补全卷、期、页码与 DOI。
+
+--------------------------------------------------------------------------------
+七、正文缺失的规范性内容（投稿前建议补充，不属于改稿范围）
+--------------------------------------------------------------------------------
+M1. 无 Data Availability / Code Availability 声明；无 Funding / Acknowledgment
+    （IEEE/多数期刊必需）。
+M2. 摘要约 290 词，多数英文期刊限 250 词以内，建议压缩。
+M3. 未说明 0.050-min 固定窗口的选取依据（是否在开发种子集上调优），审稿人会问。
+M4. 论文以“计算开销”为动机之一，但未报告任何求解时间/运行时对比（可补一张
+    runtime 表）。
+M5. 未见编号的贡献清单（bullet list），建议在引言末尾列出 3–4 条清晰贡献。
+
+================================================================================
+以上为按“原文 → 问题 → 建议”整理的全部语句级修改建议。
+如需，我可以：① 生成一份纯英文改写文本；② 直接在 docx 中批量替换生成修改稿；
+③ 把建议按严重程度排序导出为表格。
+================================================================================

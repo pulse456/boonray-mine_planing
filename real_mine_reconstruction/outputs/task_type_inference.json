@@ -1,8 +1,16 @@
 {
   "metadata": {
-    "generated_at_epoch": 1783064641.3333464,
-    "elapsed_sec": 88.461,
-    "gps_files_processed": 10,
+    "generated_at_epoch": 1784555247.0080476,
+    "elapsed_sec": 471.859,
+    "gps_files_processed": 20,
+    "source_gps_dirs": [
+      "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8"
+    ],
+    "task_count_unique": 13998,
+    "duplicate_tasks_skipped": 0,
+    "start_time_min": "2026-06-08 00:01:03.553213",
+    "end_time_max": "2026-07-07 23:53:28.588708",
     "max_tasks_per_file": null,
     "resource_buffer_m": 80.0,
     "slow_point_stride": 10,
@@ -11,6 +19,9 @@
   "file_reports": [
     {
       "file": "TLE00860CR1450020_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 13:07:59.963310",
+      "end_time_max": "2026-06-14 23:36:17.643842",
       "task_type_counts": {
         "101": 115,
         "102": 141,
@@ -20,6 +31,9 @@
     },
     {
       "file": "TLE00860ER1450011_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:09:21.483245",
+      "end_time_max": "2026-06-14 23:57:15.679184",
       "task_type_counts": {
         "102": 144,
         "104": 36,
@@ -29,6 +43,9 @@
     },
     {
       "file": "TLE00860HR1450010_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:02:29.196504",
+      "end_time_max": "2026-06-14 23:43:04.628884",
       "task_type_counts": {
         "101": 156,
         "102": 151,
@@ -38,6 +55,9 @@
     },
     {
       "file": "TLE00860VR1450004_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:12:15.317691",
+      "end_time_max": "2026-06-14 21:30:36.707741",
       "task_type_counts": {
         "101": 133,
         "102": 131,
@@ -47,6 +67,9 @@
     },
     {
       "file": "TLE00860VR1450018_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:01:03.553213",
+      "end_time_max": "2026-06-14 23:48:10.003460",
       "task_type_counts": {
         "102": 154,
         "103": 18,
@@ -56,6 +79,9 @@
     },
     {
       "file": "TLE00900AR1450049_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:09:34.910840",
+      "end_time_max": "2026-06-14 23:48:20.486149",
       "task_type_counts": {
         "101": 122,
         "102": 147,
@@ -65,6 +91,9 @@
     },
     {
       "file": "TLE00900AR1450052_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:21:24.288701",
+      "end_time_max": "2026-06-14 23:42:17.440915",
       "task_type_counts": {
         "102": 134,
         "101": 132,
@@ -74,6 +103,9 @@
     },
     {
       "file": "TLE00900CR1450050_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:21:29.305279",
+      "end_time_max": "2026-06-14 23:39:49.533373",
       "task_type_counts": {
         "101": 126,
         "102": 145,
@@ -83,6 +115,9 @@
     },
     {
       "file": "TLE00900JR1450046_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:16:12.187194",
+      "end_time_max": "2026-06-14 23:12:57.241491",
       "task_type_counts": {
         "101": 113,
         "102": 138,
@@ -92,65 +127,203 @@
     },
     {
       "file": "TLE00900VR1450048_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\gps_data",
+      "start_time_min": "2026-06-08 00:13:16.579607",
+      "end_time_max": "2026-06-14 23:47:18.572177",
       "task_type_counts": {
         "102": 151,
         "101": 149,
         "104": 33,
         "103": 16
       }
+    },
+    {
+      "file": "TLE00860CR1450020_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:01:10.290837",
+      "end_time_max": "2026-07-07 23:31:50.725181",
+      "task_type_counts": {
+        "101": 450,
+        "102": 456,
+        "104": 104,
+        "103": 49
+      }
+    },
+    {
+      "file": "TLE00860ER1450011_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:23:17.688054",
+      "end_time_max": "2026-07-07 23:33:27.124483",
+      "task_type_counts": {
+        "101": 465,
+        "102": 460,
+        "104": 111,
+        "103": 56
+      }
+    },
+    {
+      "file": "TLE00860HR1450010_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:31:33.660697",
+      "end_time_max": "2026-07-07 23:50:30.718408",
+      "task_type_counts": {
+        "102": 451,
+        "101": 456,
+        "104": 101,
+        "103": 58
+      }
+    },
+    {
+      "file": "TLE00860VR1450004_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:35:32.422902",
+      "end_time_max": "2026-07-07 23:53:28.588708",
+      "task_type_counts": {
+        "102": 451,
+        "101": 453,
+        "104": 105,
+        "103": 50
+      }
+    },
+    {
+      "file": "TLE00860VR1450018_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:11:25.611057",
+      "end_time_max": "2026-07-07 23:47:44.551677",
+      "task_type_counts": {
+        "104": 97,
+        "101": 454,
+        "102": 440,
+        "103": 49
+      }
+    },
+    {
+      "file": "TLE00900AR1450049_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:10:22.724840",
+      "end_time_max": "2026-07-07 23:51:31.053024",
+      "task_type_counts": {
+        "102": 467,
+        "101": 460,
+        "104": 102,
+        "103": 49
+      }
+    },
+    {
+      "file": "TLE00900AR1450052_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:00:38.676024",
+      "end_time_max": "2026-07-07 23:29:09.388600",
+      "task_type_counts": {
+        "102": 460,
+        "104": 108,
+        "101": 471,
+        "103": 52
+      }
+    },
+    {
+      "file": "TLE00900CR1450050_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:55:07.556809",
+      "end_time_max": "2026-07-07 15:35:08.081464",
+      "task_type_counts": {
+        "102": 463,
+        "101": 461,
+        "104": 108,
+        "103": 51
+      }
+    },
+    {
+      "file": "TLE00900JR1450046_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:23:13.209245",
+      "end_time_max": "2026-07-07 23:46:04.883499",
+      "task_type_counts": {
+        "101": 452,
+        "102": 458,
+        "104": 106,
+        "103": 46
+      }
+    },
+    {
+      "file": "TLE00900VR1450048_data.json",
+      "source_dir": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\gps_data(1)\\批量下载-车辆数据6.14-7.8等10个文件\\车辆数据6.14-7.8",
+      "start_time_min": "2026-06-15 00:09:00.953925",
+      "end_time_max": "2026-07-07 23:38:11.475523",
+      "task_type_counts": {
+        "102": 472,
+        "101": 465,
+        "104": 105,
+        "103": 50
+      }
     }
   ],
   "task_type_summary": {
     "101": {
-      "task_count": 1351,
-      "duration_min_mean": 30.365,
-      "duration_min_p50": 24.8822,
-      "duration_min_p85": 39.0015,
-      "odometer_delta_mean": 3.6901,
-      "odometer_delta_p50": 3.5,
-      "soc_drop_pct_mean": 1.925,
-      "soc_drop_pct_per_km_mean": 0.5409,
-      "soc_drop_pct_per_km_p50": 0.4364,
-      "altitude_delta_m_mean": -126.8777,
-      "altitude_delta_m_p50": -147.1205,
-      "moving_speed_kmh_mean": 17.8754,
+      "task_count": 5938,
+      "duration_min_mean": 31.7619,
+      "duration_min_p50": 25.7592,
+      "duration_min_p85": 39.3848,
+      "odometer_delta_mean": 12.4491,
+      "odometer_delta_p50": 2.25,
+      "soc_drop_pct_mean": 1.6219,
+      "soc_drop_pct_per_km_mean": 0.7457,
+      "soc_drop_pct_per_km_p50": 0.4571,
+      "altitude_delta_m_mean": -68.5245,
+      "altitude_delta_m_p50": -76.31,
+      "moving_speed_kmh_mean": 16.66,
       "start_category_counts": {
-        "dump_site": 761,
-        "battery_swap_position": 276,
-        "dump_work_area": 225,
-        "parking_lot": 59,
-        "loading_area": 21,
+        "dump_site": 2037,
+        "loading_area": 1993,
+        "mine_boundary": 699,
+        "battery_swap_position": 583,
+        "dump_work_area": 226,
+        "loading_work_area": 156,
+        "parking_lot": 131,
+        "unloading_spot": 98,
         "speed_limit_region": 7,
-        "mine_boundary": 1,
-        "loading_work_area": 1
+        "loading_spot": 5,
+        "battery_station": 2,
+        "road_or_unknown": 1
       },
       "end_category_counts": {
-        "loading_area": 1264,
-        "loading_work_area": 84,
-        "mine_boundary": 1,
-        "loading_spot": 1,
-        "parking_lot": 1
+        "loading_area": 4502,
+        "mine_boundary": 677,
+        "loading_work_area": 469,
+        "dump_site": 229,
+        "loading_spot": 18,
+        "battery_swap_position": 17,
+        "parking_lot": 12,
+        "unloading_spot": 12,
+        "battery_station": 1,
+        "dump_work_area": 1
       },
       "route_counts": {
-        "dump_site->loading_area": 699,
-        "battery_swap_position->loading_area": 255,
-        "dump_work_area->loading_area": 224,
-        "dump_site->loading_work_area": 60,
-        "parking_lot->loading_area": 57,
-        "loading_area->loading_area": 20,
-        "battery_swap_position->loading_work_area": 20,
-        "speed_limit_region->loading_area": 7,
-        "parking_lot->loading_work_area": 2,
-        "mine_boundary->loading_area": 1,
-        "dump_work_area->loading_work_area": 1,
-        "dump_site->mine_boundary": 1
+        "dump_site->loading_area": 1720,
+        "loading_area->loading_area": 1515,
+        "battery_swap_position->loading_area": 493,
+        "mine_boundary->mine_boundary": 316,
+        "mine_boundary->loading_area": 310,
+        "loading_area->mine_boundary": 283,
+        "dump_work_area->loading_area": 225,
+        "dump_site->loading_work_area": 194,
+        "loading_area->dump_site": 117,
+        "parking_lot->loading_area": 114,
+        "dump_site->dump_site": 79,
+        "battery_swap_position->loading_work_area": 69
       },
       "dominant_slow_category_counts": {
-        "loading_area": 1202,
-        "loading_work_area": 93,
-        "mine_boundary": 41,
-        "battery_swap_position": 12,
-        "dump_site": 3
+        "loading_area": 5205,
+        "loading_work_area": 462,
+        "mine_boundary": 151,
+        "dump_site": 57,
+        "battery_swap_position": 39,
+        "loading_spot": 13,
+        "parking_lot": 5,
+        "none": 2,
+        "unloading_spot": 2,
+        "battery_station": 1,
+        "road_or_unknown": 1
       },
       "examples": [
         {
@@ -271,55 +444,65 @@
       ]
     },
     "102": {
-      "task_count": 1436,
-      "duration_min_mean": 22.9986,
-      "duration_min_p50": 20.4512,
-      "duration_min_p85": 24.1274,
-      "odometer_delta_mean": 4.3837,
-      "odometer_delta_p50": 4.25,
-      "soc_drop_pct_mean": 14.9947,
-      "soc_drop_pct_per_km_mean": 3.6753,
-      "soc_drop_pct_per_km_p50": 3.8762,
-      "altitude_delta_m_mean": 140.673,
-      "altitude_delta_m_p50": 150.5129,
-      "moving_speed_kmh_mean": 14.0752,
+      "task_count": 6014,
+      "duration_min_mean": 21.2687,
+      "duration_min_p50": 19.7071,
+      "duration_min_p85": 23.6387,
+      "odometer_delta_mean": 2.2535,
+      "odometer_delta_p50": 3.125,
+      "soc_drop_pct_mean": 14.1107,
+      "soc_drop_pct_per_km_mean": 3.7369,
+      "soc_drop_pct_per_km_p50": 3.84,
+      "altitude_delta_m_mean": 87.05,
+      "altitude_delta_m_p50": 122.9433,
+      "moving_speed_kmh_mean": 13.6682,
       "start_category_counts": {
-        "loading_area": 1240,
-        "dump_site": 85,
-        "loading_work_area": 81,
-        "battery_swap_position": 24,
+        "loading_area": 3783,
+        "mine_boundary": 1125,
+        "dump_site": 697,
+        "loading_work_area": 330,
+        "battery_swap_position": 31,
+        "unloading_spot": 26,
+        "loading_spot": 16,
         "parking_lot": 4,
-        "dump_work_area": 1,
-        "loading_spot": 1
+        "dump_work_area": 2
       },
       "end_category_counts": {
-        "dump_site": 1119,
-        "dump_work_area": 302,
+        "dump_site": 3500,
+        "mine_boundary": 1101,
+        "loading_area": 901,
+        "dump_work_area": 304,
+        "unloading_spot": 160,
+        "loading_work_area": 32,
         "speed_limit_region": 10,
         "parking_lot": 4,
-        "mine_boundary": 1
+        "loading_spot": 2
       },
       "route_counts": {
-        "loading_area->dump_site": 924,
-        "loading_area->dump_work_area": 301,
-        "dump_site->dump_site": 85,
-        "loading_work_area->dump_site": 81,
-        "battery_swap_position->dump_site": 24,
-        "loading_area->speed_limit_region": 10,
-        "loading_area->parking_lot": 4,
-        "parking_lot->dump_site": 4,
-        "dump_work_area->dump_work_area": 1,
-        "loading_area->mine_boundary": 1,
-        "loading_spot->dump_site": 1
+        "loading_area->dump_site": 2767,
+        "mine_boundary->mine_boundary": 917,
+        "loading_area->loading_area": 486,
+        "dump_site->dump_site": 406,
+        "loading_area->dump_work_area": 302,
+        "loading_work_area->dump_site": 246,
+        "dump_site->loading_area": 225,
+        "mine_boundary->loading_area": 166,
+        "loading_area->mine_boundary": 104,
+        "loading_area->unloading_spot": 96,
+        "dump_site->mine_boundary": 59,
+        "loading_work_area->unloading_spot": 50
       },
       "dominant_slow_category_counts": {
-        "dump_site": 946,
-        "dump_work_area": 258,
-        "loading_area": 151,
-        "loading_work_area": 32,
-        "unloading_spot": 25,
-        "mine_boundary": 12,
-        "speed_limit_region": 12
+        "dump_site": 4868,
+        "loading_area": 441,
+        "unloading_spot": 281,
+        "dump_work_area": 259,
+        "loading_work_area": 66,
+        "mine_boundary": 52,
+        "none": 33,
+        "speed_limit_region": 12,
+        "loading_spot": 1,
+        "battery_swap_position": 1
       },
       "examples": [
         {
@@ -440,47 +623,65 @@
       ]
     },
     "103": {
-      "task_count": 164,
-      "duration_min_mean": 20.5902,
-      "duration_min_p50": 12.6913,
-      "duration_min_p85": 26.2713,
-      "odometer_delta_mean": 3.2256,
-      "odometer_delta_p50": 3.0,
-      "soc_drop_pct_mean": 2.4711,
-      "soc_drop_pct_per_km_mean": 0.7621,
-      "soc_drop_pct_per_km_p50": 0.6788,
-      "altitude_delta_m_mean": -84.431,
-      "altitude_delta_m_p50": -103.538,
-      "moving_speed_kmh_mean": 16.8655,
+      "task_count": 674,
+      "duration_min_mean": 19.3888,
+      "duration_min_p50": 13.3184,
+      "duration_min_p85": 24.3782,
+      "odometer_delta_mean": 1.8429,
+      "odometer_delta_p50": 2.875,
+      "soc_drop_pct_mean": 1.4294,
+      "soc_drop_pct_per_km_mean": 0.7591,
+      "soc_drop_pct_per_km_p50": 0.5333,
+      "altitude_delta_m_mean": -54.5794,
+      "altitude_delta_m_p50": -92.0336,
+      "moving_speed_kmh_mean": 16.1104,
       "start_category_counts": {
-        "dump_site": 110,
+        "dump_site": 330,
+        "mine_boundary": 144,
+        "battery_swap_position": 61,
+        "parking_lot": 58,
+        "loading_area": 38,
         "dump_work_area": 25,
-        "battery_swap_position": 20,
-        "parking_lot": 6,
-        "loading_area": 2,
-        "loading_work_area": 1
+        "unloading_spot": 14,
+        "loading_work_area": 2,
+        "battery_station": 2
       },
       "end_category_counts": {
-        "parking_lot": 162,
-        "mine_boundary": 2
+        "parking_lot": 440,
+        "mine_boundary": 142,
+        "dump_site": 44,
+        "loading_area": 36,
+        "battery_swap_position": 6,
+        "road_or_unknown": 2,
+        "unloading_spot": 2,
+        "battery_station": 1,
+        "loading_work_area": 1
       },
       "route_counts": {
-        "dump_site->parking_lot": 110,
+        "dump_site->parking_lot": 292,
+        "mine_boundary->mine_boundary": 107,
+        "battery_swap_position->parking_lot": 50,
+        "parking_lot->parking_lot": 34,
+        "dump_site->dump_site": 29,
         "dump_work_area->parking_lot": 25,
-        "battery_swap_position->parking_lot": 19,
-        "parking_lot->parking_lot": 5,
-        "loading_area->parking_lot": 2,
-        "battery_swap_position->mine_boundary": 1,
-        "parking_lot->mine_boundary": 1,
-        "loading_work_area->parking_lot": 1
+        "loading_area->loading_area": 23,
+        "parking_lot->mine_boundary": 18,
+        "mine_boundary->parking_lot": 15,
+        "unloading_spot->parking_lot": 14,
+        "mine_boundary->dump_site": 13,
+        "loading_area->parking_lot": 8
       },
       "dominant_slow_category_counts": {
-        "dump_site": 82,
-        "mine_boundary": 35,
+        "dump_site": 296,
+        "mine_boundary": 146,
+        "parking_lot": 102,
+        "loading_area": 62,
+        "battery_swap_position": 27,
         "dump_work_area": 18,
-        "parking_lot": 12,
-        "loading_area": 11,
-        "battery_swap_position": 6
+        "unloading_spot": 18,
+        "battery_station": 3,
+        "road_or_unknown": 1,
+        "loading_work_area": 1
       },
       "examples": [
         {
@@ -604,48 +805,60 @@
       ]
     },
     "104": {
-      "task_count": 325,
-      "duration_min_mean": 47.0358,
-      "duration_min_p50": 45.8932,
-      "duration_min_p85": 64.9275,
-      "odometer_delta_mean": 3.6488,
-      "odometer_delta_p50": 4.375,
-      "soc_drop_pct_mean": 1.4891,
-      "soc_drop_pct_per_km_mean": 0.5345,
-      "soc_drop_pct_per_km_p50": 0.3368,
-      "altitude_delta_m_mean": -51.4549,
-      "altitude_delta_m_p50": -77.9524,
-      "moving_speed_kmh_mean": 15.1609,
+      "task_count": 1372,
+      "duration_min_mean": 43.3049,
+      "duration_min_p50": 38.7901,
+      "duration_min_p85": 60.112,
+      "odometer_delta_mean": 1.6002,
+      "odometer_delta_p50": 1.375,
+      "soc_drop_pct_mean": 1.2667,
+      "soc_drop_pct_per_km_mean": 0.6163,
+      "soc_drop_pct_per_km_p50": 0.3636,
+      "altitude_delta_m_mean": -27.5837,
+      "altitude_delta_m_p50": -0.1599,
+      "moving_speed_kmh_mean": 14.8059,
       "start_category_counts": {
-        "dump_site": 162,
-        "parking_lot": 103,
+        "mine_boundary": 392,
+        "dump_site": 382,
+        "parking_lot": 220,
+        "battery_swap_position": 182,
+        "battery_station": 96,
         "dump_work_area": 51,
-        "loading_area": 4,
-        "speed_limit_region": 3,
-        "mine_boundary": 1,
-        "battery_swap_position": 1
+        "loading_area": 31,
+        "unloading_spot": 15,
+        "speed_limit_region": 3
       },
       "end_category_counts": {
-        "battery_swap_position": 323,
-        "parking_lot": 2
+        "battery_swap_position": 797,
+        "mine_boundary": 396,
+        "battery_station": 96,
+        "dump_site": 44,
+        "loading_area": 28,
+        "parking_lot": 10,
+        "unloading_spot": 1
       },
       "route_counts": {
-        "dump_site->battery_swap_position": 161,
-        "parking_lot->battery_swap_position": 102,
+        "dump_site->battery_swap_position": 282,
+        "parking_lot->battery_swap_position": 203,
+        "mine_boundary->mine_boundary": 201,
+        "mine_boundary->battery_swap_position": 137,
+        "battery_swap_position->battery_swap_position": 79,
+        "battery_swap_position->mine_boundary": 78,
+        "dump_site->mine_boundary": 63,
         "dump_work_area->battery_swap_position": 51,
-        "loading_area->battery_swap_position": 4,
-        "speed_limit_region->battery_swap_position": 3,
-        "parking_lot->parking_lot": 1,
-        "mine_boundary->battery_swap_position": 1,
-        "battery_swap_position->battery_swap_position": 1,
-        "dump_site->parking_lot": 1
+        "battery_station->mine_boundary": 39,
+        "battery_station->battery_station": 34,
+        "dump_site->battery_station": 24,
+        "mine_boundary->dump_site": 24
       },
       "dominant_slow_category_counts": {
-        "mine_boundary": 207,
-        "battery_swap_position": 107,
-        "battery_station": 9,
-        "dump_site": 1,
-        "loading_area": 1
+        "mine_boundary": 642,
+        "battery_swap_position": 612,
+        "battery_station": 101,
+        "dump_site": 11,
+        "loading_area": 4,
+        "none": 1,
+        "unloading_spot": 1
       },
       "examples": [
         {
@@ -773,22 +986,22 @@
     }
   },
   "transition_counts": {
-    "101->102": 1317,
-    "102->101": 992,
-    "104->101": 278,
-    "102->104": 218,
-    "102->103": 135,
-    "103->104": 101,
-    "102->102": 87,
-    "103->101": 51,
-    "101->101": 24,
-    "104->102": 24,
-    "104->103": 20,
-    "103->103": 6,
-    "101->104": 4,
-    "103->102": 4,
-    "101->103": 3,
-    "104->104": 2
+    "101->102": 5809,
+    "102->101": 4393,
+    "104->101": 1214,
+    "102->104": 919,
+    "102->103": 546,
+    "103->104": 436,
+    "103->101": 216,
+    "102->102": 153,
+    "101->101": 109,
+    "104->103": 104,
+    "104->102": 43,
+    "103->103": 17,
+    "101->104": 10,
+    "104->104": 7,
+    "101->103": 7,
+    "103->102": 5
   },
   "inferred_task_type_mapping": [
     {
@@ -838,7 +1051,7 @@
       "inferred_label": "battery_service_or_access",
       "confidence": "medium",
       "top_route": "dump_site->battery_swap_position",
-      "top_start_category": "dump_site",
+      "top_start_category": "mine_boundary",
       "top_end_category": "battery_swap_position",
       "top_slow_category": "mine_boundary",
       "evidence": [

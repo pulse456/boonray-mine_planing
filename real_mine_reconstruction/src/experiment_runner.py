@@ -15,6 +15,8 @@ from typing import Any, Iterable, Mapping, Sequence
 from src.centralized_dispatcher import (
     CentralizedDispatchConfig,
     CentralizedMinCostFlowDispatcher,
+    LearnedAdaptiveBatchDispatcher,
+    LearnedBatchConfig,
     OpportunityCostAdaptiveBatchDispatcher,
     OpportunityCostBatchConfig,
 )
@@ -38,9 +40,11 @@ RULE_POLICIES = {
 }
 CENTRALIZED_POLICIES = {
     "centralized_min_cost_flow",
+    "fixed_0p050",
     "layer11_refined",
     "layer12",
     "layer12_adaptive",
+    "layer12_learned",
 }
 
 
@@ -70,6 +74,10 @@ class ScenarioConfig:
     require_shift_end_return: bool = True
     swap_arrival_safety_soc_pct: float = 19.0
     endgame_direct_return_horizon_min: float = 90.0
+    battery_packs_per_station: int = 5
+    road_congestion_enabled: bool = False
+    road_congestion_max_delay_pct: float = 0.0
+    road_congestion_scale: float = 3.0
 
     def as_payload(self) -> dict[str, Any]:
         return asdict(self)
@@ -121,6 +129,7 @@ class ExperimentRunner:
         scenario: ScenarioConfig | Mapping[str, Any],
         dispatch_config: Mapping[str, Any] | None = None,
         include_events: bool = False,
+        include_audit_log: bool = False,
     ) -> dict[str, Any]:
         scenario_payload = (
             scenario.as_payload()
@@ -137,12 +146,24 @@ class ExperimentRunner:
                 scenario=scenario_payload,
                 truck_count=truck_count,
             )
+            engine = simulator
+            initial_trucks = {
+                truck_id: {
+                    "truck_type": truck.truck_type,
+                    "location_id": truck.loc_id,
+                    "soc_pct": float(truck.soc),
+                }
+                for truck_id, truck in simulator.trucks.items()
+            }
             kpi = simulator.run()
             event_pool = simulator.event_pool
             config_payload: dict[str, Any] = {"name": policy}
         elif policy in CENTRALIZED_POLICIES:
             config_payload = dict(dispatch_config or {})
-            if policy in {"layer12", "layer12_adaptive"}:
+            if policy == "layer12_learned":
+                config = LearnedBatchConfig.from_mapping(config_payload)
+                dispatcher_cls = LearnedAdaptiveBatchDispatcher
+            elif policy in {"layer12", "layer12_adaptive"}:
                 config = OpportunityCostBatchConfig.from_mapping(config_payload)
                 dispatcher_cls = OpportunityCostAdaptiveBatchDispatcher
             else:
@@ -157,6 +178,15 @@ class ExperimentRunner:
                 truck_count=truck_count,
                 config=config,
             )
+            engine = simulator.base
+            initial_trucks = {
+                truck_id: {
+                    "truck_type": truck.truck_type,
+                    "location_id": truck.loc_id,
+                    "soc_pct": float(truck.soc),
+                }
+                for truck_id, truck in engine.trucks.items()
+            }
             kpi = simulator.run()
             event_pool = simulator.base.event_pool
             config_payload = asdict(config)
@@ -180,6 +210,41 @@ class ExperimentRunner:
         }
         if include_events:
             result["events"] = event_pool.as_dicts()
+        if include_audit_log:
+            trace_keys = (
+                "truck_id", "truck_type", "start", "end", "from", "to",
+                "state", "target_id", "segment_ids", "base_travel_time_min",
+                "road_delay_min", "road_overlap_equivalent",
+                "road_congestion_factor",
+            )
+            result["audit_log"] = {
+                "shift_min": float(engine.shift_min),
+                "scenario": scenario_payload,
+                "initial_trucks": initial_trucks,
+                "final_trucks": {
+                    truck_id: {
+                        "truck_type": truck.truck_type,
+                        "location_id": truck.loc_id,
+                        "soc_pct": float(truck.soc),
+                        "state": truck.state,
+                    }
+                    for truck_id, truck in engine.trucks.items()
+                },
+                "trace_segments": [
+                    {key: segment.get(key) for key in trace_keys}
+                    for segment in engine.trace_segments
+                ],
+                "reservations": [dict(item) for item in engine.reservations],
+                "road_travel_reservations": [
+                    dict(item) for item in engine.road_travel_reservations
+                ],
+                "production_events": [dict(item) for item in engine.production_events],
+                "swap_events": [dict(item) for item in engine.swap_events],
+                "return_events": [dict(item) for item in engine.return_events],
+                "hard_constraint_events": [
+                    dict(item) for item in engine.hard_constraint_events
+                ],
+            }
         return result
 
     def run_protocol(

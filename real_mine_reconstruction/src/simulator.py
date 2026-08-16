@@ -16,7 +16,7 @@ import statistics
 import sys
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -347,8 +347,26 @@ class SmallScaleSimulator:
             "require_shift_end_return": False,
             "swap_arrival_safety_soc_pct": 19.0,
             "endgame_direct_return_horizon_min": 90.0,
+            "battery_packs_per_station": 5,
+            "road_congestion_enabled": False,
+            "road_congestion_max_delay_pct": 0.0,
+            "road_congestion_scale": 3.0,
             **(scenario or {}),
         }
+        if int(self.scenario["battery_packs_per_station"]) <= 0:
+            raise ValueError("battery_packs_per_station must be positive")
+        if float(self.scenario["road_congestion_max_delay_pct"]) < 0.0:
+            raise ValueError("road_congestion_max_delay_pct must be nonnegative")
+        if float(self.scenario["road_congestion_scale"]) <= 0.0:
+            raise ValueError("road_congestion_scale must be positive")
+        self.risk_events = self._normalize_risk_events(
+            self.scenario.get("risk_events", [])
+        )
+        self.scenario["risk_events"] = [dict(item) for item in self.risk_events]
+        self.applied_truck_risk_events: set[str] = set()
+        self.realized_risk_event_ids: set[str] = set()
+        self.risk_event_impacts: list[dict[str, Any]] = []
+        self.facility_outage_delay_min = 0.0
         self.task_summary = task_summary
         self.route_network = route_network
         self.resource_nodes = self.route_network.bind_resources(RESOURCE_LAYOUT)
@@ -367,6 +385,16 @@ class SmallScaleSimulator:
         self.event_seq = 0
         self.event_pool = EventPool()
         self.reservations: list[dict[str, Any]] = []
+        self.road_travel_reservations: list[dict[str, Any]] = []
+        self.road_reservations_by_sequence: dict[int, dict[str, Any]] = {}
+        self.road_reservation_time_buckets: dict[int, list[int]] = {}
+        self.road_reservation_bucket_min = 5.0
+        self.road_congestion_preview_cache: dict[tuple[Any, ...], Route] = {}
+        self.road_route_segment_sets: dict[tuple[str, ...], frozenset[str]] = {}
+        self.road_route_overlap_fraction_cache: dict[
+            tuple[tuple[str, ...], tuple[str, ...]], float
+        ] = {}
+        self.road_reservation_seq = 0
         self.route_source_distance_m: dict[str, float] = {}
         self.hard_constraint_events: list[dict[str, Any]] = []
         self.return_events: list[dict[str, Any]] = []
@@ -394,6 +422,10 @@ class SmallScaleSimulator:
             "hard_constraint_violations": 0,
             "candidate_action_count": 0,
             "feasible_action_count": 0,
+            "road_travel_count": 0,
+            "road_delayed_travel_count": 0,
+            "road_congestion_delay_min": 0.0,
+            "road_peak_overlap_equivalent": 0.0,
         }
         self.trace_segments: list[dict[str, Any]] = []
         self.production_events: list[dict[str, Any]] = []
@@ -444,7 +476,150 @@ class SmallScaleSimulator:
         return shovels
 
     def make_stations(self) -> list[Station]:
-        return [Station(station_id=f"BS{idx+1}", travel_factor=0.85 + idx * 0.09) for idx in range(5)]
+        pack_count = int(self.scenario["battery_packs_per_station"])
+        return [
+            Station(
+                station_id=f"BS{idx+1}",
+                travel_factor=0.85 + idx * 0.09,
+                full_battery_ready=[0.0] * pack_count,
+            )
+            for idx in range(5)
+        ]
+
+    def _normalize_risk_events(self, raw_events: Any) -> list[dict[str, Any]]:
+        """Validate and normalize exogenous events shared by paired policies."""
+        allowed = {"truck_breakdown", "shovel_outage", "station_outage"}
+        events: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for idx, raw in enumerate(raw_events or []):
+            item = dict(raw)
+            event_type = str(item.get("type", ""))
+            if event_type not in allowed:
+                raise ValueError(f"unsupported risk event type: {event_type}")
+            event_id = str(item.get("event_id") or f"risk-{idx + 1:03d}")
+            if event_id in seen:
+                raise ValueError(f"duplicate risk event id: {event_id}")
+            seen.add(event_id)
+            start_min = float(item.get("start_min", 0.0))
+            duration_min = float(item.get("duration_min", 0.0))
+            resource_id = str(item.get("resource_id", ""))
+            if start_min < 0.0 or duration_min <= 0.0 or not resource_id:
+                raise ValueError(f"invalid risk event: {item}")
+            events.append(
+                {
+                    "event_id": event_id,
+                    "type": event_type,
+                    "resource_id": resource_id,
+                    "start_min": round(start_min, 6),
+                    "duration_min": round(duration_min, 6),
+                    "end_min": round(start_min + duration_min, 6),
+                }
+            )
+        return sorted(events, key=lambda item: (item["start_min"], item["event_id"]))
+
+    def _record_risk_impact(
+        self,
+        event: dict[str, Any],
+        delay_min: float,
+        *,
+        entity_id: str,
+        realized_at: float,
+    ) -> None:
+        self.realized_risk_event_ids.add(str(event["event_id"]))
+        self.risk_event_impacts.append(
+            {
+                "event_id": event["event_id"],
+                "type": event["type"],
+                "resource_id": event["resource_id"],
+                "entity_id": entity_id,
+                "realized_at": round(realized_at, 6),
+                "delay_min": round(max(0.0, delay_min), 6),
+            }
+        )
+
+    def resource_service_start(
+        self,
+        resource_id: str,
+        ready_at: float,
+        service_duration: float,
+        *,
+        record: bool = False,
+        entity_id: str = "",
+    ) -> float:
+        """Shift a service interval past any overlapping facility outage."""
+        candidate = float(ready_at)
+        duration = max(0.0, float(service_duration))
+        matching = [
+            event
+            for event in self.risk_events
+            if event["resource_id"] == resource_id
+            and event["type"] in {"shovel_outage", "station_outage"}
+        ]
+        for event in matching:
+            event_start = float(event["start_min"])
+            event_end = float(event["end_min"])
+            if candidate < event_end and candidate + duration > event_start:
+                before = candidate
+                candidate = event_end
+                if record and candidate > before:
+                    delay = candidate - before
+                    self.facility_outage_delay_min += delay
+                    self._record_risk_impact(
+                        event,
+                        delay,
+                        entity_id=entity_id,
+                        realized_at=before,
+                    )
+        return candidate
+
+    def apply_pending_truck_risk_event(self, truck: Truck, now: float) -> float:
+        """Apply a trigger-based truck failure at its next dispatch epoch."""
+        for event in self.risk_events:
+            if event["type"] != "truck_breakdown":
+                continue
+            if event["resource_id"] != truck.truck_id:
+                continue
+            event_id = str(event["event_id"])
+            if event_id in self.applied_truck_risk_events:
+                continue
+            if now + 1e-9 < float(event["start_min"]):
+                continue
+            self.applied_truck_risk_events.add(event_id)
+            finish = now + float(event["duration_min"])
+            self.add_trace(
+                truck,
+                now,
+                finish,
+                truck.loc_id,
+                truck.loc_id,
+                "risk_delay",
+                None,
+                truck.loc_id,
+            )
+            truck.active_until = finish
+            truck.state = "risk_delay"
+            self._record_risk_impact(
+                event,
+                float(event["duration_min"]),
+                entity_id=truck.truck_id,
+                realized_at=now,
+            )
+            self.event_pool.add(
+                time_min=now,
+                event_type="truck_breakdown",
+                entity_type="truck",
+                entity_id=truck.truck_id,
+                from_state=TruckState.WAITING_DISPATCH.value,
+                to_state="risk_delay",
+                data={
+                    "event_id": event_id,
+                    "duration_min": float(event["duration_min"]),
+                },
+            )
+            if finish <= self.shift_min:
+                self.push(finish, truck.truck_id)
+            return finish
+        return now
 
     @property
     def empty_time_base(self) -> float:
@@ -480,17 +655,159 @@ class SmallScaleSimulator:
 
     def route(self, from_id: str, to_id: str, truck_type: str, payload_state: str) -> Route:
         route = self.route_network.shortest_route(from_id, to_id, truck_type, payload_state)
+        base_time = route.travel_time_min * float(self.scenario["travel_time_factor"])
         return Route(
             from_id=route.from_id,
             to_id=route.to_id,
             truck_type=route.truck_type,
             payload_state=route.payload_state,
-            travel_time_min=route.travel_time_min * float(self.scenario["travel_time_factor"]),
+            travel_time_min=base_time,
             soc_delta_pct=route.soc_delta_pct * float(self.scenario["energy_factor"]),
             distance_m=route.distance_m,
             points=route.points,
             segment_ids=route.segment_ids,
             source_distance_m=dict(route.source_distance_m),
+            base_travel_time_min=base_time,
+        )
+
+    def apply_road_congestion(
+        self,
+        route: Route,
+        start: float,
+        *,
+        commit: bool = False,
+        truck_id: str | None = None,
+    ) -> Route:
+        """Apply bounded delay from active trips that share route segments.
+
+        Equivalent occupancy sums the fraction of the candidate route shared
+        with each active committed trip. Energy use is unchanged because this
+        first experiment isolates the travel-time effect.
+        """
+
+        cache_key = (
+            self.road_reservation_seq,
+            route.from_id,
+            route.to_id,
+            route.truck_type,
+            route.payload_state,
+            round(float(start), 9),
+        )
+        if not commit and cache_key in self.road_congestion_preview_cache:
+            return self.road_congestion_preview_cache[cache_key]
+
+        base_time = float(
+            route.base_travel_time_min
+            if route.base_travel_time_min is not None
+            else route.travel_time_min
+        )
+        enabled = bool(self.scenario.get("road_congestion_enabled", False))
+        max_delay = float(self.scenario.get("road_congestion_max_delay_pct", 0.0))
+        route_segments = frozenset(route.segment_ids)
+        route_signature = (
+            route.from_id,
+            route.to_id,
+            route.truck_type,
+            route.payload_state,
+        )
+        self.road_route_segment_sets.setdefault(route_signature, route_segments)
+        overlap = 0.0
+        if enabled and max_delay > 0.0 and route_segments:
+            bucket = math.floor(start / self.road_reservation_bucket_min)
+            candidate_sequences = self.road_reservation_time_buckets.get(bucket, ())
+            for sequence in candidate_sequences:
+                item = self.road_reservations_by_sequence[sequence]
+                if float(item["start"]) <= start < float(item["end"]):
+                    item_signature = (
+                        str(item["from"]),
+                        str(item["to"]),
+                        str(item["truck_type"]),
+                        str(item["payload_state"]),
+                    )
+                    pair = (route_signature, item_signature)
+                    shared_fraction = self.road_route_overlap_fraction_cache.get(pair)
+                    if shared_fraction is None:
+                        shared_fraction = len(
+                            route_segments.intersection(
+                                self.road_route_segment_sets[item_signature]
+                            )
+                        ) / len(route_segments)
+                        self.road_route_overlap_fraction_cache[pair] = shared_fraction
+                    overlap += shared_fraction
+        scale = float(self.scenario.get("road_congestion_scale", 3.0))
+        delay_fraction = (
+            max_delay * (1.0 - math.exp(-overlap / scale))
+            if enabled and overlap > 0.0
+            else 0.0
+        )
+        delay = base_time * delay_fraction
+        adjusted = replace(
+            route,
+            travel_time_min=base_time + delay,
+            base_travel_time_min=base_time,
+            road_delay_min=delay,
+            road_overlap_equivalent=overlap,
+            road_congestion_factor=1.0 + delay_fraction,
+        )
+        if commit:
+            self.road_reservation_seq += 1
+            item = {
+                "sequence": self.road_reservation_seq,
+                "truck_id": truck_id,
+                "start": float(start),
+                "end": float(start + adjusted.travel_time_min),
+                "from": route.from_id,
+                "to": route.to_id,
+                "truck_type": route.truck_type,
+                "payload_state": route.payload_state,
+                "segment_ids": sorted(route_segments),
+                "base_travel_time_min": base_time,
+                "road_delay_min": delay,
+                "overlap_equivalent": overlap,
+                "congestion_factor": 1.0 + delay_fraction,
+            }
+            self.road_travel_reservations.append(item)
+            self.road_reservations_by_sequence[self.road_reservation_seq] = item
+            first_bucket = math.floor(float(item["start"]) / self.road_reservation_bucket_min)
+            last_bucket = math.floor(
+                max(float(item["start"]), float(item["end"]) - 1e-12)
+                / self.road_reservation_bucket_min
+            )
+            for bucket in range(first_bucket, last_bucket + 1):
+                self.road_reservation_time_buckets.setdefault(bucket, []).append(
+                    self.road_reservation_seq
+                )
+            self.road_congestion_preview_cache.clear()
+            self.kpi["road_travel_count"] += 1
+            if delay > 1e-12:
+                self.kpi["road_delayed_travel_count"] += 1
+            self.kpi["road_congestion_delay_min"] += delay
+            self.kpi["road_peak_overlap_equivalent"] = max(
+                float(self.kpi["road_peak_overlap_equivalent"]), overlap
+            )
+        else:
+            self.road_congestion_preview_cache[cache_key] = adjusted
+        return adjusted
+
+    def road_congestion_upper_bound(self, route: Route) -> Route:
+        """Return the configured worst-case time for hard return guards."""
+
+        base_time = float(
+            route.base_travel_time_min
+            if route.base_travel_time_min is not None
+            else route.travel_time_min
+        )
+        enabled = bool(self.scenario.get("road_congestion_enabled", False))
+        max_delay = (
+            float(self.scenario.get("road_congestion_max_delay_pct", 0.0))
+            if enabled else 0.0
+        )
+        return replace(
+            route,
+            travel_time_min=base_time * (1.0 + max_delay),
+            base_travel_time_min=base_time,
+            road_delay_min=base_time * max_delay,
+            road_congestion_factor=1.0 + max_delay,
         )
 
     def add_trace(
@@ -533,6 +850,23 @@ class SmallScaleSimulator:
             "target_id": target_id or end_id,
             "distance_m": round(distance_m, 3),
             "points": points,
+            "segment_ids": list(route.segment_ids) if route is not None else [],
+            "base_travel_time_min": (
+                round(float(route.base_travel_time_min), 6)
+                if route is not None and route.base_travel_time_min is not None
+                else None
+            ),
+            "road_delay_min": (
+                round(float(route.road_delay_min), 6) if route is not None else 0.0
+            ),
+            "road_overlap_equivalent": (
+                round(float(route.road_overlap_equivalent), 6)
+                if route is not None else 0.0
+            ),
+            "road_congestion_factor": (
+                round(float(route.road_congestion_factor), 6)
+                if route is not None else 1.0
+            ),
         })
         trace = self.trace_segments[-1]
         self.event_pool.record_interval(
@@ -706,13 +1040,26 @@ class SmallScaleSimulator:
         route = self.route(shovel.shovel_id, dump_id, truck.truck_type, "loaded")
         return route.travel_time_min, route.soc_delta_pct
 
-    def route_to_station(self, truck: Truck, station: Station) -> tuple[float, float]:
+    def route_to_station(
+        self,
+        truck: Truck,
+        station: Station,
+        now: float | None = None,
+    ) -> tuple[float, float]:
         route = self.route(truck.loc_id, station.station_id, truck.truck_type, "empty")
+        if now is not None:
+            route = self.apply_road_congestion(route, now)
         return route.travel_time_min, route.soc_delta_pct
 
     def predicted_station_wait(self, station: Station, arrival: float) -> float:
         ready = min(station.full_battery_ready)
-        return max(0.0, max(station.service_available_at, ready) - arrival)
+        base_start = max(arrival, station.service_available_at, ready)
+        start = self.resource_service_start(
+            station.station_id,
+            base_start,
+            self.swap_service_time,
+        )
+        return max(0.0, start - arrival)
 
     def expected_cycle_soc(self, truck: Truck, shovel: Shovel) -> float:
         return self.route_from_loc_to_loader(truck, shovel)[1] + self.loaded_route_to_dump(truck, shovel)[1]
@@ -733,7 +1080,9 @@ class SmallScaleSimulator:
         start: float,
         safety_soc: float,
     ) -> dict[str, Any] | None:
-        route = self.route(from_id, "PARK", truck_type, "empty")
+        route = self.road_congestion_upper_bound(
+            self.route(from_id, "PARK", truck_type, "empty")
+        )
         arrival_soc = soc - route.soc_delta_pct
         finish = start + route.travel_time_min
         if arrival_soc + 1e-9 < safety_soc:
@@ -767,14 +1116,18 @@ class SmallScaleSimulator:
         swap_safety = float(self.scenario["swap_arrival_safety_soc_pct"])
         candidates: list[dict[str, Any]] = []
         for station in self.stations:
-            to_station = self.route(from_id, station.station_id, truck_type, "empty")
+            to_station = self.road_congestion_upper_bound(
+                self.route(from_id, station.station_id, truck_type, "empty")
+            )
             station_soc = soc - to_station.soc_delta_pct
             if station_soc + 1e-9 < swap_safety:
                 continue
             arrival = start + to_station.travel_time_min
             wait = self.predicted_station_wait(station, arrival)
             swap_finish = arrival + wait + self.swap_service_time
-            to_park = self.route(station.station_id, "PARK", truck_type, "empty")
+            to_park = self.road_congestion_upper_bound(
+                self.route(station.station_id, "PARK", truck_type, "empty")
+            )
             finish = swap_finish + to_park.travel_time_min
             if 100.0 - to_park.soc_delta_pct + 1e-9 < safety_soc:
                 continue
@@ -805,11 +1158,14 @@ class SmallScaleSimulator:
             if safety_soc is None
             else float(safety_soc)
         )
-        route = self.route(
-            truck.loc_id,
-            station.station_id,
-            truck.truck_type,
-            "empty",
+        route = self.apply_road_congestion(
+            self.route(
+                truck.loc_id,
+                station.station_id,
+                truck.truck_type,
+                "empty",
+            ),
+            now,
         )
         if truck.soc - route.soc_delta_pct + 1e-9 < reserve:
             return False
@@ -818,11 +1174,13 @@ class SmallScaleSimulator:
         arrival = now + route.travel_time_min
         wait = self.predicted_station_wait(station, arrival)
         finish = arrival + wait + self.swap_service_time
-        to_park = self.route(
-            station.station_id,
-            "PARK",
-            truck.truck_type,
-            "empty",
+        to_park = self.road_congestion_upper_bound(
+            self.route(
+                station.station_id,
+                "PARK",
+                truck.truck_type,
+                "empty",
+            )
         )
         return finish + to_park.travel_time_min <= self.shift_min + 1e-9
 
@@ -861,7 +1219,7 @@ class SmallScaleSimulator:
         scored = []
         avg_services = statistics.mean([s.service_count for s in self.stations])
         for station in self.stations:
-            travel, _soc = self.route_to_station(truck, station)
+            travel, _soc = self.route_to_station(truck, station, now)
             wait = self.predicted_station_wait(station, now + travel)
             balance_penalty = max(0.0, station.service_count - avg_services) * 0.9
             scored.append((travel + wait * 1.4 + balance_penalty, station))
@@ -873,7 +1231,7 @@ class SmallScaleSimulator:
         wait_weight = float(self.params.get("station_wait_price", 1.9))
         balance_weight = float(self.params.get("station_balance_price", 1.8))
         for station in self.stations:
-            travel, _soc = self.route_to_station(truck, station)
+            travel, _soc = self.route_to_station(truck, station, now)
             wait = self.predicted_station_wait(station, now + travel)
             station_price = max(0.0, station.service_count - avg_services) * balance_weight
             wait_price = wait * wait_weight
@@ -917,17 +1275,28 @@ class SmallScaleSimulator:
         safety_soc: float = 15.0,
     ) -> dict[str, float] | None:
         dump_id = "COAL_DUMP" if shovel.material == "coal" else "SPOIL_DUMP"
-        empty_route = self.route(from_id, shovel.shovel_id, truck_type, "empty")
-        loaded_route = self.route(shovel.shovel_id, dump_id, truck_type, "loaded")
+        empty_route = self.apply_road_congestion(
+            self.route(from_id, shovel.shovel_id, truck_type, "empty"),
+            now,
+        )
         arrival_load = now + empty_route.travel_time_min
-        load_wait = max(0.0, shovel.available_at - arrival_load)
         loading_estimate = shovel.loading_min
         if self.hard_constraints_enabled and self.return_required:
             loading_estimate *= 1.0 + max(
                 0.0,
                 float(self.scenario.get("loading_time_variation_pct", 0.0)),
             )
+        start_load = self.resource_service_start(
+            shovel.shovel_id,
+            max(arrival_load, shovel.available_at),
+            loading_estimate,
+        )
+        load_wait = max(0.0, start_load - arrival_load)
         finish_load = arrival_load + load_wait + loading_estimate
+        loaded_route = self.apply_road_congestion(
+            self.route(shovel.shovel_id, dump_id, truck_type, "loaded"),
+            finish_load,
+        )
         arrival_dump = finish_load + loaded_route.travel_time_min
         dump_wait = 0.0
         finish = arrival_dump + dump_wait + self.unload_time(shovel.material)
@@ -1134,7 +1503,7 @@ class SmallScaleSimulator:
             return True, "no_transport"
         next_soc = self.expected_cycle_soc(truck, best)
         station = self.choose_station_policy(truck, now)
-        travel, _ = self.route_to_station(truck, station)
+        travel, _ = self.route_to_station(truck, station, now)
         station_wait = self.predicted_station_wait(station, now + travel)
         buffer = float(self.params.get("swap_buffer", 22.0))
         if truck.soc - next_soc < buffer:
@@ -1146,6 +1515,8 @@ class SmallScaleSimulator:
 
     def dispatch_truck(self, truck: Truck, now: float) -> None:
         if now >= self.shift_min:
+            return
+        if self.apply_pending_truck_risk_event(truck, now) > now:
             return
         truck.state = TruckState.WAITING_DISPATCH.value
         self.build_dispatch_snapshot(now)
@@ -1227,15 +1598,31 @@ class SmallScaleSimulator:
         origin_id = truck.loc_id
         shovel_id = shovel.shovel_id
         dump_id = "COAL_DUMP" if shovel.material == "coal" else "SPOIL_DUMP"
-        empty_route = self.route(origin_id, shovel_id, truck.truck_type, "empty")
-        loaded_route = self.route(shovel_id, dump_id, truck.truck_type, "loaded")
+        empty_route = self.apply_road_congestion(
+            self.route(origin_id, shovel_id, truck.truck_type, "empty"),
+            now,
+            commit=True,
+            truck_id=truck.truck_id,
+        )
         empty_time, empty_soc = empty_route.travel_time_min, empty_route.soc_delta_pct
-        loaded_time, loaded_soc = loaded_route.travel_time_min, loaded_route.soc_delta_pct
         arrival_load = now + empty_time
-        start_load = max(arrival_load, shovel.available_at)
-        load_wait = start_load - arrival_load
         loading_duration = self.sample_loading_time(shovel)
+        start_load = self.resource_service_start(
+            shovel_id,
+            max(arrival_load, shovel.available_at),
+            loading_duration,
+            record=True,
+            entity_id=truck.truck_id,
+        )
+        load_wait = start_load - arrival_load
         finish_load = start_load + loading_duration
+        loaded_route = self.apply_road_congestion(
+            self.route(shovel_id, dump_id, truck.truck_type, "loaded"),
+            finish_load,
+            commit=True,
+            truck_id=truck.truck_id,
+        )
+        loaded_time, loaded_soc = loaded_route.travel_time_min, loaded_route.soc_delta_pct
 
         self.add_trace(truck, now, arrival_load, origin_id, shovel_id, "to_loader", shovel.material, shovel_id, empty_route)
         self.add_trace(truck, arrival_load, start_load, shovel_id, shovel_id, "queue_load", shovel.material, shovel_id)
@@ -1302,12 +1689,23 @@ class SmallScaleSimulator:
     def schedule_swap(self, truck: Truck, now: float, station: Station, reason: str) -> None:
         origin_id = truck.loc_id
         station_id = station.station_id
-        swap_route = self.route(origin_id, station_id, truck.truck_type, "empty")
+        swap_route = self.apply_road_congestion(
+            self.route(origin_id, station_id, truck.truck_type, "empty"),
+            now,
+            commit=True,
+            truck_id=truck.truck_id,
+        )
         travel, soc = swap_route.travel_time_min, swap_route.soc_delta_pct
         arrival = now + travel
         ready_time = min(station.full_battery_ready)
         battery_idx = station.full_battery_ready.index(ready_time)
-        start = max(arrival, station.service_available_at, ready_time)
+        start = self.resource_service_start(
+            station_id,
+            max(arrival, station.service_available_at, ready_time),
+            self.swap_service_time,
+            record=True,
+            entity_id=truck.truck_id,
+        )
         wait = start - arrival
         finish = start + self.swap_service_time
 
@@ -1361,13 +1759,21 @@ class SmallScaleSimulator:
             truck.loc = "parking"
             truck.active_until = now
             return
-        route = self.route(truck.loc_id, "PARK", truck.truck_type, "empty")
+        base_route = self.route(truck.loc_id, "PARK", truck.truck_type, "empty")
+        route = self.apply_road_congestion(base_route, now)
         arrival_soc = truck.soc - route.soc_delta_pct
         safety_soc = float(self.scenario.get("swap_arrival_safety_soc_pct", 19.0))
         finish = now + route.travel_time_min
         if arrival_soc + 1e-9 < safety_soc or finish > self.shift_min + 1e-9:
             self.record_hard_constraint_violation(truck, now, "unsafe_or_late_return")
             return
+        route = self.apply_road_congestion(
+            base_route,
+            now,
+            commit=True,
+            truck_id=truck.truck_id,
+        )
+        finish = now + route.travel_time_min
         origin_id = truck.loc_id
         self.add_trace(
             truck,
@@ -1525,6 +1931,7 @@ class SmallScaleSimulator:
         truck_queue = sum(state.get(name, 0.0) for name in queue_states)
         dispatch_hold = state.get("dispatch_hold", 0.0)
         return_travel = state.get("returning", 0.0)
+        risk_delay = state.get("risk_delay", 0.0)
         fleet_capacity = float(accounting["fleet_capacity_min"])
         shovel_busy = {
             shovel.shovel_id: sum(
@@ -1597,6 +2004,12 @@ class SmallScaleSimulator:
             "truck_productive_utilization_pct": round(truck_productive / fleet_capacity * 100.0, 2),
             "truck_queue_pct": round(truck_queue / fleet_capacity * 100.0, 2),
             "dispatch_hold_pct": round(dispatch_hold / fleet_capacity * 100.0, 2),
+            "risk_delay_min": round(risk_delay, 3),
+            "facility_outage_delay_min": round(self.facility_outage_delay_min, 3),
+            "scheduled_risk_event_count": len(self.risk_events),
+            "realized_risk_event_count": len(self.realized_risk_event_ids),
+            "realized_risk_event_ids": sorted(self.realized_risk_event_ids),
+            "risk_event_impacts": [dict(item) for item in self.risk_event_impacts],
             "return_travel_min": round(return_travel, 3),
             "truck_idle_unaccounted_min": round(accounting["idle_unaccounted_min"], 3),
             "truck_idle_unaccounted_pct": round(accounting["idle_unaccounted_min"] / fleet_capacity * 100.0, 2),
@@ -1607,6 +2020,7 @@ class SmallScaleSimulator:
                 - truck_queue
                 - dispatch_hold
                 - return_travel
+                - risk_delay
                 - accounting["idle_unaccounted_min"],
                 6,
             ),
@@ -1641,6 +2055,17 @@ class SmallScaleSimulator:
             else 0.0,
             "decision_time_p50_ms": round(decision_pct(0.50), 6),
             "decision_time_p95_ms": round(decision_pct(0.95), 6),
+            "road_congestion_delay_min": round(
+                float(self.kpi["road_congestion_delay_min"]), 6
+            ),
+            "road_mean_delay_min_per_travel": round(
+                float(self.kpi["road_congestion_delay_min"])
+                / max(1, int(self.kpi["road_travel_count"])),
+                6,
+            ),
+            "road_peak_overlap_equivalent": round(
+                float(self.kpi["road_peak_overlap_equivalent"]), 6
+            ),
             "_schema_version": "simulation-result.v2",
             "run_id": self.run_id,
         })

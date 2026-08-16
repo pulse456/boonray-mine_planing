@@ -1,0 +1,594 @@
+============================================================================
+《Learning-Enhanced Safety-Shielded Adaptive Micro-Batch Clearing for
+ Battery-Electric Mine Haulage》（小论文_1_801.docx）语句表达修改建议
+生成日期：2026-08-01
+============================================================================
+审阅基准：仅依据论文正文文本。写作规范遵循投稿工作流既定的标准：避免过度
+表述；句子级可读性；美式学术英语习惯；前后用词一致；参考文献完整规范；
+数字精度与证据相称。
+
+说明：本文件只给出"原文 → 问题 → 建议修改"，不生成修改后的 doc 文件。
+严重程度：A=语法/规范错误（必改）  B=过度精确/数字呈现（建议改）
+          C=非母语痕迹/搭配（建议改） D=长句/可读性（建议改）
+          E=表述一致性/过度表述（建议改） F=参考文献（必改）
+          G=成稿完整性（需在 Word 中人工核对）
+所有"原文"均逐字摘自稿件。
+
+--------------------------------------------------------------------------------
+一、语法与规范错误（A 级，建议全部修改）
+--------------------------------------------------------------------------------
+A1. 图引用缺复数
+    原文：Figure 1 and 2 summarize the framework.
+    问题：两个图作复数主语，应为 Figures。
+    建议：Figures 1 and 2 summarize the framework.
+
+A2. "in ascending SOC" 成分残缺
+    原文：After solving, assigned trucks are processed in ascending SOC,
+          committed-completion time, and truck identifier.
+    问题：in ascending 后缺 order of；且并列三项在语法上不平衡，
+          committed-completion time 连字符堆叠。
+    建议：After solving, assigned trucks are processed in ascending order of
+          SOC, committed completion time, and truck identifier.
+
+A3. "rather than by individual truck trip" 残缺
+    原文：Pairing is therefore defined at the seeded-scenario level rather
+          than by individual truck trip.
+    问题：介词结构不对等；trip 应用复数。
+    建议：Pairing is therefore defined at the level of seeded scenarios
+          rather than at the level of individual truck trips.
+
+A4. "This is 34% fewer MCF calls" 缺谓语搭配
+    原文：This is 34% fewer MCF calls than fixed 0.050-min MCF, while avoiding
+          the much longer average window of analytical SS-AMBC.
+    问题："This is fewer calls" 表达生硬；另外 clearing epochs 与 MCF calls
+          在同一句混用（见 E9）。
+    建议：This corresponds to 34% fewer MCF calls than fixed 0.050-min MCF,
+          while avoiding the longer average clearing window of analytical
+          SS-AMBC.
+
+A5. "represented by" 介词
+    原文：The service-time increase is equivalently represented by an
+          efficiency multiplier of 0.926.
+    问题：倍增系数是"用…表示"，介词用 as 更自然。
+    建议：The service-time increase is equivalently represented as an
+          efficiency multiplier of 0.926.
+
+A6. "paired Student's  intervals" 缺字与信息不全
+    原文：Results are reported as seed means and paired Student's  intervals
+          with 19 degrees of freedom.
+    问题：Student's 与 intervals 之间的 "t" 是公式对象（提取时丢失）；且
+          未说明置信水平。
+    建议：Results are reported as seed-level means and paired 95% Student's
+          t confidence intervals with 19 degrees of freedom.
+          （需在 Word 中确认 "t" 渲染为斜体小写 t，而不是缺字或乱码。）
+
+A7. 引文前后空格错误（多处）
+    原文：Simulation-based fleet-sizing frameworks[4] , multiple-objective
+          transportation models[5], and real-time allocation methods[6]have
+          been developed…
+    问题：[4] 后多空格、[6] 与 have 之间缺空格；全文类似位置还有
+          "assignment [16]"（方括号前多空格）。
+    建议：framework [4], … methods [6] have …；全文统一"引文编号前一个空格、
+          后紧跟标点"的规则，投稿前用查找替换检查。
+
+--------------------------------------------------------------------------------
+二、过度精确 / 数字呈现（B 级，建议统一舍入）
+--------------------------------------------------------------------------------
+B1. 6 位小数的时间窗口（正文两次出现）
+    原文1：learned SS-AMBC uses a learned contextual boundary within a
+           0.430226-min maximum window.
+    原文2：The retained maximum window is 0.430226 min, approximately 25.8 s.
+    问题：0.430226 是调参输出原样照抄，多位小数在正文中不专业；与
+          "approximately 25.8 s" 并存更显不一致。
+    建议：…within a 0.43-min (approximately 26 s) maximum window.
+          The retained maximum window is 0.43 min (approximately 26 s).
+          （若刻意保留 6 位，须注明该值是优化输出而非测量精度。）
+
+B2. SOC 阈值 3–5 位小数
+    原文1：A direct return must reach parking before shift end with at least
+           21.581% SOC.
+    原文2：Preventive and forced swapping begin below 50% and 31.264% SOC,
+           respectively.
+    问题：阈值为保留的冻结配置值，正文应显示可读的舍入值（稿件已有
+          "reproduce the retained configuration" 免责说明，不影响精度）。
+    建议：21.6% SOC；31.3% SOC。
+
+B3. 平均最低 SOC 4 位小数
+    原文：…a mean minimum SOC of 11.855%. …had a mean minimum SOC of 18.482%.
+    问题：20 个种子统计出的均值报 4 位小数，超出可解释精度。
+    建议：11.9%；18.5%。
+
+B4. 平均实现窗口与表 5 不一致
+    原文：its mean realized window is 0.1058 min (6.35 s)
+    问题：正文 0.1058 与表 5 中 Learned 的 0.107 三位有效数字不一致；且
+          0.1058 本身精度过度。
+    建议：统一为 0.11 min (6.3 s)，并核对正文与表 5 取同一舍入口径。
+
+B5. 置信区间写 "approximately"
+    原文：Removing it reduces production by 533 t (95% CI: approximately -967
+          to -99 t) and increases dispatch hold by about 73.4 truck-min.
+          Removing batch underfill reduces production by 288 t (95% CI:
+          approximately -562 to -14 t).
+    问题：统计量给出"approximately"区间不合规范，且全文其余区间均为精确值，
+          前后不一致；"about 73.4"把约数与 3 位有效数字混用。
+    建议：给出精确上下界（若为近似拟合区间，则改为 [-967, -99] t 并注明
+          bootstrap/近似方法）；"by approximately 73 truck-min"。
+
+B6. "about 86 epochs" 约数与整数
+    原文：…removing it adds about 86 epochs without a resolved production
+          effect.
+    问题：约数 + 未指明单位（epoch 前缺 clearing）。
+    建议：…adds approximately 86 clearing epochs without a statistically
+          detectable production effect.（后者同时修 C14。）
+
+--------------------------------------------------------------------------------
+三、非母语痕迹 / 搭配与用词（C 级，建议修改）
+--------------------------------------------------------------------------------
+C1. "links … in a mine" 搭配
+    原文：Haulage links extraction, loading, dumping, and energy replenishment
+          in an open-pit mine.
+    建议：Haulage connects extraction, loading, dumping, and energy
+          replenishment across an open-pit mining operation.
+
+C2. "exact real-time solution becomes difficult" 搭配
+    原文：As fleet size and planning resolution increase, however, exact
+          real-time solution becomes difficult, which has encouraged the use
+          of heuristics, decomposition, and repeated short-horizon
+          optimization.
+    建议：…exact real-time optimization becomes increasingly difficult,
+          motivating the use of heuristics, decomposition, and repeated
+          short-horizon solution methods.
+
+C3. "through limited bays" 介词
+    原文：Battery swapping also creates discrete service commitments through
+          limited bays, battery inventories, charging capacity, and future
+          arrivals.
+    建议：…creates discrete service commitments arising from limited bays,
+          battery inventories, charging capacity, and future arrivals.
+
+C4. "Direction and grade remain" 残缺
+    原文：Facility names and geographic axes are suppressed. Direction and
+          grade remain because opposite directions…
+    建议：…Direction and grade are retained because…
+
+C5. "through … relationships" 搭配
+    原文：The Basic rule assigns trucks through fixed operating zones and
+          designated swapping-station relationships, followed by local
+          rule-based actions.
+    建议：The Basic rule assigns trucks within fixed operating zones and to
+          designated swapping stations, followed by local rule-based actions.
+
+C6. "sole purpose … is to expose" 拟人化 + "inherent to"
+    原文：Their sole purpose is to expose low-SOC behavior inherent to the
+          rule itself before the shared repair layer intervenes.
+    问题：策略拟人化；inherent 的标准搭配是 in。
+    建议：The purpose of these runs is solely to expose the low-SOC behavior
+          inherent in the rule itself before the shared repair layer
+          intervenes.
+
+C7. "is itself a central part" 冗余
+    原文：This joint assignment mechanism is itself a central part of the
+          proposed framework.
+    建议：This joint assignment mechanism is central to the proposed
+          framework.
+
+C8. "leaves a gap between …" 含义偏题
+    原文：Taken together, the existing research leaves a gap between detailed
+          road-level control and system-level electric-fleet coordination.
+    问题："在两者之间留下缝隙"语义含混，读者会先问 gap 是指什么；
+          研究缺口应直接陈述"两者被分开处理"。
+    建议：Taken together, prior work has largely treated detailed road-level
+          control and system-level electric-fleet coordination separately.
+
+C9. "regenerative gains" 用词
+    原文：A nonnegative floor is imposed because regenerative gains are
+          outside the present model scope.
+    建议：…because regenerative braking is outside the present model scope.
+
+C10. "archived builder" 开发术语
+    原文：The archived builder implements this order exactly.
+    问题：archived builder 是内部开发称呼，不适合作为论文方法说明。
+    建议：The implementation applies these transformations in the stated
+          order.
+
+C11. "5,710 by 2 by 2 by 2 combinations" 数学记法
+    原文：All 5,710 by 2 by 2 by 2 combinations are populated, producing
+          45,680 rows.
+    建议：All 5,710 × 2 × 2 × 2 segment-direction-truck-payload combinations
+          are populated, yielding 45,680 query rows.
+
+C12. "limits request chunks" 搭配
+    原文：The retained graph limits request chunks and candidate arcs to
+          control runtime.
+    建议：The retained graph caps request-chunk size and the number of
+          candidate arcs to control runtime.
+
+C13. "evaluated from truck count alone" 介词
+    原文：fleet expansion should be coordinated with swapping inventory and
+          service capacity rather than evaluated from truck count alone.
+    建议：…rather than evaluated on truck count alone.
+
+C14. "without a resolved production effect" 含混
+    原文：…without a resolved production effect.
+    建议：…without a statistically detectable production effect.
+
+C15. "Hard feasibility is applied" 搭配
+    原文：Hard feasibility is applied before cost evaluation, so a retained
+          physical arc is not made feasible by a penalty term.
+    建议：Physical feasibility is enforced before cost evaluation; therefore,
+          a penalty term cannot render an otherwise infeasible arc admissible.
+
+C16. "it changes only when …" 指代含混
+    原文：The learned component does not construct or score truck-task arcs;
+          it changes only when the shared MCF model is called.
+    问题："it changes" 读作"它发生变化"，应为"它决定何时"。
+    建议：The learned component does not construct or score truck-task arcs;
+          it determines only when the shared MCF model is called.
+
+C17. "which gives them oracle information" 悬垂修饰
+    原文：Positive-window policies can inspect completion times already
+          committed to the event calendar, which gives them oracle information
+          about future eligibility events.
+    建议：…can inspect completion times already committed to the event
+          calendar, providing them with oracle information about future
+          eligibility events.
+
+C18. "real-data-driven simulation" 复合定语（全文统一）
+    原文：This study addresses that decision in a real-data-driven simulation
+          of 100 heterogeneous…；The term real-data-driven is used in this
+          qualified sense.
+    问题：约一半路段为公式补全、设施容量与多项规则为场景假设，
+          "real-data-driven" 称谓偏强。
+    建议：…in a field-data-informed simulation…；Accordingly, we describe the
+          simulation as field-data-informed rather than fully field-calibrated.
+
+C19. "The final method" 开发口吻
+    原文：The final method replaces the analytical boundary with a learned
+          linear wait/clear score.
+    建议：The learned variant replaces the analytical boundary with a linear
+          wait/clear score estimated from simulation data.
+
+C20. "high-definition map resources" 搭配
+    原文：The mine road network is reconstructed from high-definition map
+          resources and divided into 5,710 directed road segments of
+          approximately 30 m.
+    建议：…reconstructed from high-definition map data and divided into 5,710
+          directed road segments of approximately 30 m each.
+
+C21. "hand-specified rule" 用词
+    原文：…showing that the learned boundary recovered part of the production
+          loss associated with the hand-specified rule.
+    建议：…indicating that, in the tested scenarios, the learned boundary
+          partially offset the lower production observed with the analytically
+          specified baseline rule.
+
+--------------------------------------------------------------------------------
+四、长句 / 可读性（D 级，建议拆分）
+--------------------------------------------------------------------------------
+D1. 双 "rather than" 长句
+    原文：Because the event frequencies, durations, and degradation factors
+          are controlled stress-test settings rather than estimates from a
+          field reliability database, the experiment evaluates the operational
+          robustness of the shared guarded MCF framework and analytical
+          SS-AMBC under controlled disruptions rather than field failure risk.
+    问题：约 50 词、一句内两个 rather than，信息过载。
+    建议：Because the event frequencies, durations, and degradation factors
+          are controlled stress-test settings rather than field reliability
+          estimates, the experiment evaluates the operational robustness of
+          the shared guarded MCF framework and analytical SS-AMBC under
+          controlled disruptions. It does not estimate field failure risk.
+
+D2. snapshot 长句
+    原文：The dispatcher reads an immutable snapshot containing vehicle
+          locations, SOC values, facility states, route estimates, committed
+          services, and the remaining shift time, and returns one action for
+          each requesting truck: transport, swap, return, or hold.
+    问题：句首一长串主语后接两个 and，动宾关系易读错。
+    建议：The dispatcher reads an immutable snapshot—vehicle locations, SOC
+          values, facility states, route estimates, committed services, and
+          remaining shift time—and returns one action for each requesting
+          truck: transport, swap, return, or hold.
+
+D3. Basic 规则判定长句
+    原文：Trucks below 30% SOC are sent to swap; trucks between 30% and 40%
+          use preventive swapping when the predicted designated-station queue
+          is no more than two trucks, or complete one additional haul only
+          when the projected post-cycle SOC remains above 15%.
+    问题："or" 的分支归属不清（是"不做预防换电时"还是"任意时刻"补一趟）。
+    建议：Trucks below 30% SOC are sent to swap. Trucks between 30% and 40%
+          use preventive swapping when the predicted designated-station queue
+          holds no more than two trucks; otherwise they complete one
+          additional haul only when the projected post-cycle SOC remains
+          above 15%.
+
+D4. "distinguishes X versus Y from X versus Z" 结构缠绕
+    原文：The planned hierarchy distinguishes learned SS-AMBC versus the two
+          non-MCF references from learned SS-AMBC versus the three shared-MCF
+          controls.
+    建议：The prespecified hierarchy contrasts learned SS-AMBC against the two
+          non-MCF references on one hand and the three shared-MCF controls on
+          the other.
+
+D5. "dummy" 兜底顺序含糊
+    原文：If a dummy is selected, the realized policy recomputes the cheapest
+          feasible swap across stations, then tests direct return, and
+          otherwise records safe-stop hold.
+    问题：otherwise 指代不清。
+    建议：If a dummy is selected, the realized policy recomputes the cheapest
+          feasible swap across stations; if none is feasible, it tests a
+          direct return; if return is also infeasible, it records a
+          safe-stop hold.
+
+D6. 摘要信息密度过高
+    原文：摘要约 240 词，堆叠 5 组数值与 5 个置信区间（25,779 t … 11,560 t …
+          595 t … -283 t … -163 t）。
+    问题：接近多数期刊 250 词上限，可读性下降，核心信息被数字淹没。
+    建议：压缩至约 200 词；把 learned 相对 fixed 0.050-min 与 zero-wait 的两
+          个 CI 细节移至 Table 4 或正文，摘要只保留"差异小、区间含零"。
+
+--------------------------------------------------------------------------------
+五、一致性 / 过度表述（E 级，建议修改）
+--------------------------------------------------------------------------------
+E1. "demonstrating" 强断言（摘要与结论重复出现）
+    原文（摘要）：…demonstrating the system-level value of centralized joint
+          assignment.
+    原文（结论）：…demonstrating the contribution of centralized joint MCF
+          assignment.
+    问题：learned−Greedy 同时改变 assignment 与 clearing timing，不能把全部
+          差异单独归因于集中式指派；且结论用词与摘要重复。
+    建议（摘要）：…indicating the combined system-level benefit of the
+          proposed centralized framework rather than the isolated effect of
+          learned clearing.
+    建议（结论）：…this contrast indicates the combined benefit of the
+          proposed centralized framework.
+
+E2. "statistically unresolved" 口径不一
+    原文（摘要）：…its differences from fixed 0.050-min MCF and zero-wait MCF
+          were small and statistically unresolved: -283 t … and -163 t …
+    问题：正文其余部分用 "not statistically distinguishable from zero"，
+          摘要术语不一致且为非标准表达。
+    建议：…were small, and both 95% confidence intervals included zero:
+          -283 t … and -163 t …
+
+E3. "for a Basic rule" 冠词与称谓
+    原文（摘要）：Two non-MCF references produced mean shift tonnages of
+          189,679 t for a Basic rule and 203,898 t for Greedy dispatch.
+    问题："references" 生硬；Basic 全文用 the Basic rule。
+    建议：The Basic and Greedy benchmark policies achieved mean shift tonnages
+          of 189,679 t and 203,898 t, respectively.
+
+E4. "safety is enforced by deterministic layers" 过度表述
+    原文：This separation is important: safety is enforced by deterministic
+          layers, while learning is confined to the timing of joint
+          optimization.
+    问题：论文无形式化安全证明，且方法允许在复核失败后记录 hard-constraint
+          failure 并进入 safe stop；"safety is enforced" 会读成一般性保证。
+    建议：This separation is important: safety-related feasibility is handled
+          by deterministic screening, rechecking, and repair layers, while
+          learning is confined to the timing of joint optimization.
+
+E5. "most influential learned feature" 超范围
+    原文：Figure 6 shows that SOC margin is the most influential learned
+          feature.
+    问题：单一消融指标 + 20 个种子 + 描述性区间，不支持"最有影响力"的全局判断。
+    建议：Among the tested one-feature removals, excluding SOC margin produced
+          the largest observed decrease in mean production.
+
+E6. "practical reference / planning range" 行动性过强
+    原文：The fleet-battery matrix provides a practical reference for matching
+          fleet size with full-pack inventory at each swapping station. …
+          These results provide an initial planning range for station inventory
+          under the modeled service and recharge assumptions.
+    问题：正文未展示完整矩阵、种子数、可行率与不确定性。
+    建议：The fleet-battery matrix provides an exploratory, scenario-specific
+          view of how fleet size interacts with full-pack inventory at each
+          swapping station. These results identify a tested planning range
+          under the modeled service and recharge assumptions but should not be
+          interpreted as a field-certified capacity recommendation.
+
+E7. "remained feasible" 超出试验范围
+    原文：The stress test shows that the guarded MCF architecture remained
+          feasible under temporary vehicle and facility outages.
+    问题：只覆盖 analytical（非 learned）SS-AMBC，且扰动为人为设定。
+    建议：Across the tested disruption scenarios, all planned guarded-MCF runs
+          completed without an observed low-SOC event, hard-constraint
+          violation, unreturned truck, or timeline overlap.
+
+E8. "exposes … contribution" 搭配
+    原文：…and exposes the limited but measurable contribution of clearing
+          timing after the assignment algorithm is held constant.
+    建议：…and quantifies the limited but measurable contribution of clearing
+          timing after the assignment algorithm is held constant.
+
+E9. 术语不统一（全文）
+    现象：clearing epochs（摘要、表 5）与 MCF calls（"34% fewer MCF calls"）
+          指同一量；Micro-Batch（标题/摘要大写）与 micro-batch（正文小写）；
+          shovel 与 loader 混用（"10 single-server shovels" 对 "the truck can
+          reach the loader"、表 2 "loaders"）；dump / dumping facility /
+          dumping point / material-specific dumps 混用；battery-swapping
+          stations / swapping stations / swap station 混用；endgame
+          contraction（正文）与 Endgame shrink（表 7）混用；表 5 列名
+          Fixed/Zero/Analytical/Learned 未定义。
+    建议：选定一套术语全文统一（如统一用 clearing epochs、micro-batch、
+          shovel、dumping facility、swapping station、endgame contraction），
+          在表 5 题注或首见处给出列名定义（Fixed 0.050-min / Zero-wait /
+          Analytical SS-AMBC / Learned SS-AMBC）。
+
+E10. "cleaner operational estimate" 归因偏强
+    原文：Because Greedy is a feasible immediate per-truck dispatcher, the
+          latter contrast provides the cleaner operational estimate of the
+          value added by centralized, feasibility-aware MCF coordination.
+    问题：该对照同时改变 assignment 与 release timing，不是 MCF 的纯净估计。
+    建议：…this contrast provides a more direct estimate of the combined
+          benefit of centralized assignment and learned release timing
+          relative to local dispatch.
+
+E11. "recovered part of the production loss" 因果偏强
+    原文：…showing that the learned boundary recovered part of the production
+          loss associated with the hand-specified rule.
+    建议：…indicating that, in the tested scenarios, the learned boundary
+          partially offset the lower production observed with the
+          hand-specified rule.
+
+E12. "The safety results further distinguish feasible and diagnostic
+     comparisons." 表达含混
+    原文（结论）：The safety results further distinguish feasible and
+          diagnostic comparisons.
+    问题："distinguish feasible and diagnostic comparisons" 读不通，应为
+          "把可行比较与诊断参考区分开"。
+    建议：The safety results further separate feasible comparators from the
+          diagnostic reference policy.
+
+E13. "Several limitations remain." 无先行词
+    原文：Several limitations remain.
+    问题："remain" 暗示此前已列过限制，但本句是首次提出；语义悬空。
+    建议：The study has several limitations. / Several limitations should be
+          noted.
+
+E14. 标题与结论口径
+    现象：标题把 "Learning-Enhanced … Adaptive Micro-Batch Clearing" 放首位，
+          而结论明言主要贡献是 centralized MCF coordination、学习层是
+          "smaller incremental contribution"。
+    建议：确认标题与结论口径一致。若保留现标题，务必在摘要/结论中把学习层的
+          价值表述为"以更少优化调用接近强基线产量 + 相对分析式基线的改进"；
+          若想更稳，可把主贡献前置（见《三审稿评分与投稿建议》第 12 条）。
+
+--------------------------------------------------------------------------------
+六、参考文献（F 级，必改）
+--------------------------------------------------------------------------------
+F1. [25] 括号损坏 + BibTeX 泄漏
+    原文：Minerals, 2021,11(6}, 随后一行 ARTICLE-NUMBER = {587).
+    建议：Minerals, 2021, 11(6): 587.（需核对真实卷期页码）
+
+F2. [6][9][10][16] 标题被作者名污染
+    原文：
+      [6]  …Optimization and Engineering, 2023,24(4): 2449-2473.
+           （标题后多出 ": H. Mirzaei-Nasirabad et al."）
+      [9]  …Optimization and Engineering, 2020,21(4): 1717-1743.
+           （标题后多出 ": C. Both, R. Dimitrakopoulos"）
+      [10] …Optimization and Engineering, 2025: 1-26.
+           （标题后多出 ": M. Chamanbaz et al."）
+      [16] …Automotive Innovation, 2026: 1-15.
+           （标题后多出 ": R. Sun et al."）
+    问题：像从文献管理软件导出时把作者字段并进了标题。
+    建议：删除冒号后的作者串，仅保留真实标题，并按目标期刊风格重排。
+
+F3. [20] 文献类别与著录格式错误
+    原文：[Z] Elsevier, 2025: 138, 103026.
+    建议：该文是期刊论文，应改为 [J] 并补全期刊名（如 Simulation Modelling
+          Practice and Theory, 2025, 138: 103026，须核对真实出处）。
+
+F4. [15] LaTeX 转义残留
+    原文：International Journal of Coal Science \& Technology
+    建议：删除反斜杠，改为 &。
+
+F5. [29]（及 [10][11][28]）卷期页码不全
+    原文：European Journal of Operational Research, 2025.
+    问题：无卷、期、页码或文章号。
+    建议：从文献库核对后补全；不得凭空编造。
+
+F6. 整体著录风格为 GB/T 7714（[J]/[Z]、作者姓全大写、et al.）
+    问题：正文明显为 IEEE 期刊体例（Index Terms、IEEE 式摘要），参考文献风格
+          不匹配，且多数条目缺 DOI。
+    建议：投稿前按目标期刊格式统一重排全部 29 条，补全卷、期、页码与 DOI。
+
+--------------------------------------------------------------------------------
+七、成稿完整性检查项（G 级，需在 Word 中人工核对，文本提取无法确认）
+--------------------------------------------------------------------------------
+G1. 域代码：当前 docx 含 50 处 MERGEFORMAT 相关域（SEQ MTEqn / SEQ Table /
+    SEQ Figure / REF / MACROBUTTON MTPlaceRef）。需在 Word 中"更新全部域"后
+    确认：公式编号、表图编号显示为正常数字而非域代码；确认无可见的
+    "* MERGEFORMAT ()" 之类残留。旧版曾出现的中文域代码 "公式章 1 节 1"
+    在本版文本中已不存在，但请再整体搜索一次确认。
+G2. MathType 公式：第 2.2、3.2、3.3、4.1–4.3 节公式均为 OLE 对象，正文不可
+    提取。请逐条核对公式符号是否损坏（历史版本曾在第 4.3 节特征向量与权重
+    符号出现损坏字符），并核对变量粗体/上下标/转置与编号引用。
+G3. 表 8 表头：列名 "A - F0.050" 过于简写（已确认存在于 docx），且 "Adaptive"
+    列名与 learned/analytical SS-AMBC 的关系需在题注中说明（该列实际是
+    analytical SS-AMBC）。建议改为 "Analytical SS-AMBC" 与
+    "Analytical − Fixed 0.050 (95% CI)"。
+G4. 图件标签：正文文本中已无 "Layer12"；旧版 SVG 中残留的 "Layer12 adaptive"
+    标签为过期文件，当前 docx 内嵌 PNG 使用 SS-AMBC 系列命名。请逐图核对
+    图 4、图 5 的图例与正文方法名一致（避免出现单独的 "Adaptive" 或
+    "Analytical Layer12"）。
+G5. 表格题注标点：Table 1 无句点（"Table 1 Data coverage…"），Table 2/3 有
+    句点（"Table 2."），需统一。
+G6. 末页空白页：核对全文最后一页是否为空白（历史版本存在），检查分节符/
+    分页符/末段落设置。
+G7. 摘要中 "paired Student's t intervals" 的斜体 "t"：确认在 Word 中渲染正常
+    （本提取中显示为空格是公式对象所致）。
+
+--------------------------------------------------------------------------------
+八、正文缺失的规范性内容（投稿前建议补充，不属于改稿范围）
+--------------------------------------------------------------------------------
+M1. 无 Data Availability / Code Availability 声明；无 Funding / Conflict of
+    Interest / Acknowledgments（多数期刊必需，尤其本稿使用 2,286 万条 GPS
+    私有数据）。
+M2. 摘要约 240 词，多数英文期刊限 250 词以内，建议压缩至约 200 词。
+M3. 未说明 fixed 0.050-min 固定窗口的选取依据（是否在开发种子集上调优）。
+M4. 论文以"计算开销"为动机之一，但全文无任何求解时间/运行时对比。
+M5. 未说明 20 个评估种子与训练/选择种子是否独立。
+M6. 未披露学习系数、交叉熵搜索超参数、MCF 成本权重、图剪枝参数与装车时间
+    分布（复现性关键，建议以附录形式补入）。
+M7. 声称按行驶里程审计数据来源，但未报告任何里程加权结果（建议补一张
+    "各来源类别的吨·公里占比"表）。
+M8. 容量矩阵只有定性叙述，无 (fleet size × packs) 的量化表/图与每格种子数。
+
+--------------------------------------------------------------------------------
+九、全文统一替换表（原文 → 建议）
+--------------------------------------------------------------------------------
+non-MCF references            → non-MCF benchmark policies
+statistically unresolved      → both 95% confidence intervals included zero
+demonstrating（用于混合对比） → indicating / quantifying
+real-data-driven simulation   → field-data-informed simulation
+safety is enforced by … layers→ safety-related feasibility is handled by
+                                deterministic screening, rechecking, and
+                                repair layers
+the final method              → the learned variant
+most influential learned feature → the feature whose removal produced the
+                                largest observed change among the tested
+                                ablations
+practical reference / planning range（容量矩阵）→ scenario-specific
+                                exploratory evidence
+remained feasible（有限仿真）  → completed without observed violations in
+                                the tested scenarios
+recovered part of the production loss → partially offset the lower
+                                production observed in the tested scenarios
+cleaner operational estimate   → more direct estimate（并注明 combined
+                                benefit）
+34% fewer MCF calls（暗示计算成本）→ 34% fewer MCF calls; this does not
+                                necessarily imply a proportional reduction in
+                                computation time
+intervals cross zero           → intervals include zero
+regenerative gains             → regenerative braking
+endgame contraction / Endgame shrink → 统一取一
+dump / dumping point / dumping facility / material-specific dumps → 统一为
+                                dumping facility（若模型对象为设施）
+shovel / loader               → 统一为 shovel（若模型对象确为 shovel）
+battery-swapping stations / swapping stations / swap station → 统一为
+                                swapping station
+Figure 1 and 2                → Figures 1 and 2
+All 5,710 by 2 by 2 by 2 combinations → All 5,710 × 2 × 2 × 2
+                                segment-direction-truck-payload combinations
+0.430226 min                  → 0.43 min (approximately 26 s)
+21.581% SOC / 31.264% SOC     → 21.6% SOC / 31.3% SOC
+11.855% / 18.482%             → 11.9% / 18.5%
+0.1058 min (6.35 s)           → 0.11 min (6.3 s)（并与表 5 一致）
+
+--------------------------------------------------------------------------------
+不能凭空编造的内容（凡需实验/代码/文献库确认者，必须核对后再写入）
+--------------------------------------------------------------------------------
+1. learned SS-AMBC 的最终学习系数、特征缩放与交叉熵搜索超参数。
+2. train/selection/test 种子数量、编号及其是否完全独立。
+3. MCF 成本权重、图剪枝/分块上限、dummy 与 repair 统计。
+4. 墙钟时间、P95/P99 延迟、每次图规模与 CPU 负载。
+5. 容量矩阵未展示组合的结果、可行率与不确定性。
+6. held-out 道路速度/SOC 预测误差与因果到达预测性能。
+7. 参考文献缺失的卷号、页码、文章号、DOI 或出版状态。
+
+================================================================================
+以上为按"原文 → 问题 → 建议"整理的语句级修改建议（本次独立复核版）。
+如需，我可以：① 生成一份纯英文改写文本；② 按严重程度排序导出为表格；
+③ 在 docx 中批量替换生成修改稿（注意：当前只按要求生成了本 txt 文件，
+未生成修改后的 doc 文件）。
+================================================================================

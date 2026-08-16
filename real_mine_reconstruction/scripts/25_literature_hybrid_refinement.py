@@ -255,7 +255,7 @@ def write_report(result: dict[str, Any]) -> None:
         "硬安全奖励仍然保持：",
         "",
         "```text",
-        "reward = total_tons - 1000000 * low_soc_events - 0.03 * truck_queue_min - 0.06 * swap_queue_min",
+        "候选先按硬约束可行性筛选，再按总运量、总排队、换电排队做字典序选择；标量奖励仅用于代理模型拟合。",
         "```",
         "",
         "## 最佳结果",
@@ -327,13 +327,21 @@ def main() -> None:
     ranked = sorted(
         observations,
         key=lambda item: (
-            item["kpi"]["low_soc_events"],
+            item["kpi"].get("hard_constraint_violations", 0)
+            + item["kpi"]["low_soc_events"]
+            + item["kpi"].get("unreturned_trucks", 0),
             -item["kpi"]["total_tons"],
             item["kpi"]["truck_queue_min"],
             item["kpi"]["swap_queue_min"],
         ),
     )
-    zero = [item for item in ranked if item["kpi"]["low_soc_events"] == 0]
+    zero = [
+        item
+        for item in ranked
+        if item["kpi"]["low_soc_events"] == 0
+        and item["kpi"].get("hard_constraint_violations", 0) == 0
+        and item["kpi"].get("unreturned_trucks", 0) == 0
+    ]
     best_zero = max(
         zero,
         key=lambda item: (
@@ -342,7 +350,7 @@ def main() -> None:
             -item["kpi"]["swap_queue_min"],
         ),
     ) if zero else None
-    best_hard = max(observations, key=lambda item: item["hard_reward"])
+    best_hard = ranked[0]
     result = {
         "metadata": {
             "generated_at_epoch": time.time(),

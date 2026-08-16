@@ -117,18 +117,30 @@ def predict_reward(model: np.ndarray, vectors: np.ndarray) -> np.ndarray:
 
 
 def hard_reward(kpi: dict[str, Any]) -> float:
+    violations = (
+        float(kpi.get("hard_constraint_violations", 0))
+        + float(kpi.get("low_soc_events", 0))
+        + float(kpi.get("unreturned_trucks", 0))
+    )
+    if violations > 0:
+        return -1_000_000_000.0 - violations
     return (
         float(kpi["total_tons"])
-        - 1_000_000.0 * float(kpi["low_soc_events"])
         - 0.03 * float(kpi["truck_queue_min"])
         - 0.06 * float(kpi["swap_queue_min"])
     )
 
 
 def production_reward(kpi: dict[str, Any]) -> float:
+    if (
+        float(kpi.get("hard_constraint_violations", 0))
+        + float(kpi.get("low_soc_events", 0))
+        + float(kpi.get("unreturned_trucks", 0))
+        > 0
+    ):
+        return -1_000_000_000.0
     return (
         float(kpi["total_tons"])
-        - 1500.0 * float(kpi["low_soc_events"])
         - 0.035 * float(kpi["truck_queue_min"])
         - 0.08 * float(kpi["swap_queue_min"])
     )
@@ -285,7 +297,7 @@ def write_report(result: dict[str, Any]) -> None:
         "硬安全奖励：",
         "",
         "```text",
-        "reward = total_tons - 1000000 * low_soc_events - 0.03 * truck_queue_min - 0.06 * swap_queue_min",
+        "候选先按硬约束可行性筛选，再按总运量、总排队、换电排队做字典序选择；标量奖励仅用于代理模型拟合。",
         "```",
         "",
         "## 最佳 ML 候选",
@@ -383,13 +395,21 @@ def main() -> None:
     ranked = sorted(
         observations,
         key=lambda item: (
-            item["kpi"]["low_soc_events"],
+            item["kpi"].get("hard_constraint_violations", 0)
+            + item["kpi"]["low_soc_events"]
+            + item["kpi"].get("unreturned_trucks", 0),
             -item["kpi"]["total_tons"],
             item["kpi"]["truck_queue_min"],
             item["kpi"]["swap_queue_min"],
         ),
     )
-    zero = [item for item in ranked if item["kpi"]["low_soc_events"] == 0]
+    zero = [
+        item
+        for item in ranked
+        if item["kpi"]["low_soc_events"] == 0
+        and item["kpi"].get("hard_constraint_violations", 0) == 0
+        and item["kpi"].get("unreturned_trucks", 0) == 0
+    ]
     best_zero = max(
         zero,
         key=lambda item: (
@@ -398,7 +418,7 @@ def main() -> None:
             -item["kpi"]["swap_queue_min"],
         ),
     ) if zero else None
-    best_hard = max(observations, key=lambda item: item["hard_reward"])
+    best_hard = ranked[0]
     layer9 = load_json(TASK_ROOT / "outputs" / "layer9_100_truck_safety_constrained.json")
     result = {
         "metadata": {

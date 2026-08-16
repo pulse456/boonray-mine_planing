@@ -13,6 +13,8 @@ REPO_ROOT = TASK_ROOT.parent
 sys.path.insert(0, str(TASK_ROOT))
 
 from src.centralized_dispatcher import (
+    LearnedAdaptiveBatchDispatcher,
+    LearnedBatchConfig,
     OpportunityCostAdaptiveBatchDispatcher,
     OpportunityCostBatchConfig,
 )
@@ -50,6 +52,48 @@ def dispatcher_for_unit_test(
     dispatcher.adaptive_early_close_count = 0
     dispatcher.adaptive_close_reasons = {}
     dispatcher.adaptive_hold_avoided_truck_min = 0.0
+    return dispatcher
+
+
+def learned_dispatcher_for_unit_test(
+    *,
+    bias: float,
+    hold_weight: float = 1.0,
+    soc: float = 90.0,
+    use_soc_urgency_guard: bool = True,
+) -> LearnedAdaptiveBatchDispatcher:
+    dispatcher = LearnedAdaptiveBatchDispatcher.__new__(
+        LearnedAdaptiveBatchDispatcher
+    )
+    dispatcher.config = LearnedBatchConfig(
+        batch_window_min=2.1,
+        adaptive_min_batch_size=2,
+        adaptive_target_batch_size=4,
+        learned_bias=bias,
+        learned_hold_weight=hold_weight,
+        learned_gap_weight=0.0,
+        learned_pressure_weight=0.0,
+        learned_underfill_weight=0.0,
+        learned_soc_margin_weight=0.0,
+        learned_remaining_shift_weight=0.0,
+        learned_use_soc_urgency_guard=use_soc_urgency_guard,
+    )
+    dispatcher.base = SimpleNamespace(
+        hard_constraints_enabled=False,
+        return_required=False,
+        shift_min=1260.0,
+        trucks={f"T{idx}": SimpleNamespace(soc=soc) for idx in range(1, 5)},
+        shovels=[],
+        stations=[],
+    )
+    dispatcher.adaptive_include_count = 0
+    dispatcher.adaptive_early_close_count = 0
+    dispatcher.adaptive_close_reasons = {}
+    dispatcher.adaptive_hold_avoided_truck_min = 0.0
+    dispatcher.learned_score_sum = 0.0
+    dispatcher.learned_score_count = 0
+    dispatcher.learned_wait_count = 0
+    dispatcher.learned_clear_count = 0
     return dispatcher
 
 
@@ -164,6 +208,46 @@ class Layer12OpportunityCostTests(unittest.TestCase):
             "paired_vs_full"
         ]["dispatch_hold_min"]
         self.assertGreater(fixed_delta["ci95_low"], 0.0)
+
+    def test_learned_score_can_wait_or_clear_under_same_guards(self) -> None:
+        batch = [(0.0, "T1"), (0.0, "T2")]
+        waits = learned_dispatcher_for_unit_test(bias=1.0)
+        included, reason = waits.can_include_batch_candidate(
+            batch, 0.2, "T3", 0.0
+        )
+        self.assertTrue(included)
+        self.assertEqual(reason, "learned_wait")
+
+        clears = learned_dispatcher_for_unit_test(bias=0.1)
+        included, reason = clears.can_include_batch_candidate(
+            batch, 0.2, "T3", 0.0
+        )
+        self.assertFalse(included)
+        self.assertEqual(reason, "learned_clear")
+
+    def test_learned_policy_is_registered(self) -> None:
+        runner = ExperimentRunner.__new__(ExperimentRunner)
+        self.assertIn("layer12_learned", runner.available_policies)
+
+    def test_learned_soc_guard_can_be_ablated_without_disabling_action_masks(self) -> None:
+        batch = [(0.0, "T1"), (0.0, "T2")]
+        guarded = learned_dispatcher_for_unit_test(bias=1.0, soc=34.0)
+        included, reason = guarded.can_include_batch_candidate(
+            batch, 0.3, "T3", 0.0
+        )
+        self.assertFalse(included)
+        self.assertEqual(reason, "soc_urgency")
+
+        ablated = learned_dispatcher_for_unit_test(
+            bias=1.0,
+            soc=34.0,
+            use_soc_urgency_guard=False,
+        )
+        included, reason = ablated.can_include_batch_candidate(
+            batch, 0.3, "T3", 0.0
+        )
+        self.assertTrue(included)
+        self.assertEqual(reason, "learned_wait")
 
 
 if __name__ == "__main__":

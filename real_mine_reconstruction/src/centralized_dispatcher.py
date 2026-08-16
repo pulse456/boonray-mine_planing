@@ -135,6 +135,35 @@ class OpportunityCostBatchConfig(CentralizedDispatchConfig):
         return cls(**values)
 
 
+@dataclass(frozen=True)
+class LearnedBatchConfig(OpportunityCostBatchConfig):
+    """Safety-shielded contextual clearing policy learned offline.
+
+    The weights score whether one more asynchronous request should be admitted.
+    They never alter the inherited SOC, return, shift-end, or resource guards.
+    """
+
+    name: str = "layer12_learned_contextual_batch"
+    learned_bias: float = 0.60
+    learned_hold_weight: float = 1.00
+    learned_gap_weight: float = 0.00
+    learned_pressure_weight: float = 0.20
+    learned_underfill_weight: float = 0.30
+    learned_soc_margin_weight: float = 0.00
+    learned_remaining_shift_weight: float = 0.00
+    learned_use_return_guard: bool = True
+    learned_use_soc_urgency_guard: bool = True
+    learned_use_endgame_guard: bool = True
+
+    @classmethod
+    def from_mapping(cls, payload: dict[str, Any] | None) -> "LearnedBatchConfig":
+        if payload is None:
+            return cls()
+        allowed = set(cls.__dataclass_fields__)
+        values = {key: value for key, value in payload.items() if key in allowed}
+        return cls(**values)
+
+
 class MinCostFlow:
     def __init__(self, n: int):
         self.graph: list[list[list[float | int]]] = [[] for _ in range(n)]
@@ -307,6 +336,9 @@ class CentralizedMinCostFlowDispatcher:
         self.assignment_count = 0
         self.forced_swap_assignments = 0
         self.transport_assignments = 0
+        self.post_assignment_rechecks = 0
+        self.post_assignment_repairs = 0
+        self.post_assignment_repair_breakdown: dict[str, int] = {}
         self.shovel_by_id = {shovel.shovel_id: shovel for shovel in self.base.shovels}
         self.batch_window_observations: list[float] = []
         self.batch_size_observations: list[int] = []
@@ -360,7 +392,7 @@ class CentralizedMinCostFlowDispatcher:
 
     def swap_bid(self, truck, station, now: float, slot_idx: int = 0) -> dict[str, Any] | None:
         cfg = self.config
-        travel, soc_need = self.base.route_to_station(truck, station)
+        travel, soc_need = self.base.route_to_station(truck, station, now)
         wait = self.base.predicted_station_wait(station, now + travel)
         avg_services = sum(s.service_count for s in self.base.stations) / len(self.base.stations)
         balance = (
@@ -790,6 +822,7 @@ class CentralizedMinCostFlowDispatcher:
 
     def execute_assignment(self, truck, assignment: dict[str, Any], now: float) -> None:
         if self.base.hard_constraints_enabled and assignment["kind"] == "transport":
+            self.post_assignment_rechecks += 1
             if (
                 self.base.estimate_cycle(
                     truck.loc_id,
@@ -801,10 +834,23 @@ class CentralizedMinCostFlowDispatcher:
                 )
                 is None
             ):
-                assignment = self.fallback_option(truck, now)
+                self.post_assignment_repairs += 1
+                replacement = self.fallback_option(truck, now)
+                key = f"transport_recheck_infeasible->{replacement['kind']}"
+                self.post_assignment_repair_breakdown[key] = (
+                    self.post_assignment_repair_breakdown.get(key, 0) + 1
+                )
+                assignment = replacement
         if self.base.hard_constraints_enabled and assignment["kind"] == "swap":
+            self.post_assignment_rechecks += 1
             if self.swap_bid(truck, assignment["station"], now, 0) is None:
-                assignment = self.fallback_option(truck, now)
+                self.post_assignment_repairs += 1
+                replacement = self.fallback_option(truck, now)
+                key = f"swap_recheck_infeasible->{replacement['kind']}"
+                self.post_assignment_repair_breakdown[key] = (
+                    self.post_assignment_repair_breakdown.get(key, 0) + 1
+                )
+                assignment = replacement
         self.assignment_count += 1
         if assignment["kind"] == "swap":
             reason = (
@@ -879,6 +925,16 @@ class CentralizedMinCostFlowDispatcher:
             if candidate_time > self.base.shift_min:
                 heapq.heappop(self.base.events)
                 continue
+            candidate_truck = self.base.trucks[candidate_truck_id]
+            if (
+                self.base.apply_pending_truck_risk_event(
+                    candidate_truck,
+                    candidate_time,
+                )
+                > candidate_time
+            ):
+                heapq.heappop(self.base.events)
+                continue
             include, reason = self.can_include_batch_candidate(
                 batch,
                 candidate_time,
@@ -910,6 +966,14 @@ class CentralizedMinCostFlowDispatcher:
             now, _seq, truck_id = heapq.heappop(self.base.events)
             if now > self.base.shift_min:
                 break
+            if (
+                self.base.apply_pending_truck_risk_event(
+                    self.base.trucks[truck_id],
+                    now,
+                )
+                > now
+            ):
+                continue
             batch = self.collect_batch(now, truck_id)
             decision_time = batch_decision_time(batch)
             self.batch_window_observations.append(decision_time - now)
@@ -961,6 +1025,11 @@ class CentralizedMinCostFlowDispatcher:
         kpi["assignment_count"] = self.assignment_count
         kpi["transport_assignments"] = self.transport_assignments
         kpi["forced_swap_assignments"] = self.forced_swap_assignments
+        kpi["post_assignment_rechecks"] = self.post_assignment_rechecks
+        kpi["post_assignment_repairs"] = self.post_assignment_repairs
+        kpi["post_assignment_repair_breakdown"] = dict(
+            sorted(self.post_assignment_repair_breakdown.items())
+        )
         kpi["dispatch_config"] = asdict(self.config)
         kpi["mean_batch_size"] = round(
             sum(self.batch_size_observations)
@@ -1119,6 +1188,157 @@ class OpportunityCostAdaptiveBatchDispatcher(CentralizedMinCostFlowDispatcher):
             self.adaptive_hold_avoided_truck_min,
             6,
         )
+        return kpi
+
+
+class LearnedAdaptiveBatchDispatcher(OpportunityCostAdaptiveBatchDispatcher):
+    """Layer12 learned contextual wait/clear policy with deterministic guards."""
+
+    name = "layer12_learned_contextual_batch"
+
+    def __init__(
+        self,
+        policy_mod,
+        task_summary: dict[str, Any],
+        route_network: RealRouteNetwork,
+        seed: int | None = None,
+        scenario: dict[str, Any] | None = None,
+        truck_count: int = 20,
+        config: LearnedBatchConfig | dict[str, Any] | None = None,
+    ):
+        learned_config = (
+            config
+            if isinstance(config, LearnedBatchConfig)
+            else LearnedBatchConfig.from_mapping(config)
+        )
+        super().__init__(
+            policy_mod,
+            task_summary,
+            route_network,
+            seed=seed,
+            scenario=scenario,
+            truck_count=truck_count,
+            config=learned_config,
+        )
+        self.config = learned_config
+        self.learned_score_sum = 0.0
+        self.learned_score_count = 0
+        self.learned_wait_count = 0
+        self.learned_clear_count = 0
+
+    def learned_features(
+        self,
+        batch: list[tuple[float, str]],
+        candidate_time: float,
+    ) -> dict[str, float]:
+        current_decision = batch_decision_time(batch)
+        marginal_delay = max(0.0, candidate_time - current_decision)
+        marginal_hold = marginal_delay * len(batch)
+        target = max(1.0, float(self.config.adaptive_target_batch_size))
+        underfill = max(-1.0, min(1.0, (target - len(batch)) / target))
+        min_soc_margin = min(
+            self.base.trucks[item_id].soc - self.config.force_swap_soc
+            for _available_at, item_id in batch
+        )
+        return {
+            "marginal_hold": marginal_hold,
+            "arrival_gap": marginal_delay / 0.50,
+            "resource_pressure": self.resource_pressure(current_decision),
+            "underfill": underfill,
+            "soc_margin": max(0.0, min(2.0, min_soc_margin / 10.0)),
+            "remaining_shift": max(
+                0.0,
+                min(1.0, (self.base.shift_min - current_decision) / self.base.shift_min),
+            ),
+        }
+
+    def learned_score(self, features: dict[str, float]) -> float:
+        cfg = self.config
+        return (
+            cfg.learned_bias
+            - cfg.learned_hold_weight * features["marginal_hold"]
+            - cfg.learned_gap_weight * features["arrival_gap"]
+            + cfg.learned_pressure_weight * features["resource_pressure"]
+            + cfg.learned_underfill_weight * features["underfill"]
+            + cfg.learned_soc_margin_weight * features["soc_margin"]
+            + cfg.learned_remaining_shift_weight * features["remaining_shift"]
+        )
+
+    def can_include_batch_candidate(
+        self,
+        batch: list[tuple[float, str]],
+        candidate_time: float,
+        candidate_truck_id: str,
+        batch_start: float,
+    ) -> tuple[bool, str]:
+        if self.config.learned_use_return_guard:
+            parent_ok, parent_reason = CentralizedMinCostFlowDispatcher.can_include_batch_candidate(
+                self,
+                batch,
+                candidate_time,
+                candidate_truck_id,
+                batch_start,
+            )
+            if not parent_ok:
+                self._record_close(parent_reason)
+                return False, parent_reason
+
+        permitted_window = (
+            self.effective_window(batch_start)
+            if self.config.learned_use_endgame_guard
+            else self.config.batch_window_min
+        )
+        if candidate_time - batch_start > permitted_window + 1e-9:
+            self._record_close("learned_window_limit")
+            return False, "learned_window_limit"
+
+        current_decision = batch_decision_time(batch)
+        marginal_delay = max(0.0, candidate_time - current_decision)
+        if marginal_delay <= 1e-12:
+            self.adaptive_include_count += 1
+            return True, "simultaneous_arrival"
+
+        urgent = any(
+            self.base.trucks[item_id].soc
+            <= self.config.force_swap_soc + self.config.urgent_soc_margin_pct
+            for _available_at, item_id in batch
+        )
+        if (
+            self.config.learned_use_soc_urgency_guard
+            and urgent
+            and marginal_delay > self.config.urgent_max_wait_min
+        ):
+            self.adaptive_hold_avoided_truck_min += marginal_delay * len(batch)
+            self._record_close("soc_urgency")
+            return False, "soc_urgency"
+
+        if len(batch) < self.config.adaptive_min_batch_size:
+            self.adaptive_include_count += 1
+            return True, "minimum_batch"
+
+        features = self.learned_features(batch, candidate_time)
+        score = self.learned_score(features)
+        self.learned_score_sum += score
+        self.learned_score_count += 1
+        if score >= 0.0:
+            self.learned_wait_count += 1
+            self.adaptive_include_count += 1
+            return True, "learned_wait"
+
+        self.learned_clear_count += 1
+        self.adaptive_hold_avoided_truck_min += features["marginal_hold"]
+        self._record_close("learned_clear")
+        return False, "learned_clear"
+
+    def run(self) -> dict[str, Any]:
+        kpi = super().run()
+        kpi["learned_score_mean"] = round(
+            self.learned_score_sum / max(1, self.learned_score_count),
+            6,
+        )
+        kpi["learned_score_count"] = self.learned_score_count
+        kpi["learned_wait_count"] = self.learned_wait_count
+        kpi["learned_clear_count"] = self.learned_clear_count
         return kpi
 
 

@@ -46,7 +46,7 @@
   {
     "id": 5,
     "authors": "Xiaotong Zhang; Ao Guo; Yunfeng Ai; Bin Tian; Long Chen",
-    "title": "Real-Time Scheduling of Autonomous Mining Trucks via Flow Allocation-Accelerated Tabu Search",
+    "title": "Real-time scheduling of autonomous mining trucks via flow allocation-accelerated tabu search",
     "venue": "IEEE Transactions on Intelligent Vehicles",
     "year": 2022,
     "volume": "7",
@@ -57,7 +57,7 @@
   {
     "id": 6,
     "authors": "Zhichao Wang; Jue Yang; Yanbiao Feng; Yiting Kang; Yong Li",
-    "title": "A Two-Stage Energy-Efficiency Optimization Approach for Conflict-Free Dispatching in Open-Pit Mines",
+    "title": "A two-stage energy-efficiency optimization approach for conflict-free dispatching in open-pit mines",
     "venue": "IET Intelligent Transport Systems",
     "year": 2025,
     "volume": "19",
@@ -79,7 +79,7 @@
   {
     "id": 8,
     "authors": "Da Huo; Yuksel Asli Sari; Ryan Kealey; Qian Zhang",
-    "title": "Reinforcement Learning-Based Fleet Dispatching for Greenhouse Gas Emission Reduction in Open-Pit Mining Operations",
+    "title": "Reinforcement learning-based fleet dispatching for greenhouse gas emission reduction in open-pit mining operations",
     "venue": "Resources, Conservation and Recycling",
     "year": 2023,
     "volume": "188",
@@ -90,7 +90,7 @@
   {
     "id": 9,
     "authors": "Roberto Noriega; Yashar Pourrahimian; Hooman Askari-Nasab",
-    "title": "Deep Reinforcement Learning based real-time open-pit mining truck dispatching system",
+    "title": "Deep reinforcement learning-based real-time open-pit mining truck dispatching system",
     "venue": "Computers & Operations Research",
     "year": 2025,
     "volume": "173",
@@ -101,7 +101,7 @@
   {
     "id": 10,
     "authors": "João Pedro de Carvalho; Roussos Dimitrakopoulos",
-    "title": "Integrating Production Planning with Truck-Dispatching Decisions through Reinforcement Learning While Managing Uncertainty",
+    "title": "Integrating production planning with truck-dispatching decisions through reinforcement learning while managing uncertainty",
     "venue": "Minerals",
     "year": 2021,
     "volume": "11",
@@ -123,7 +123,7 @@
   {
     "id": 12,
     "authors": "Google OR-Tools Team",
-    "title": "Assignment as a Minimum Cost Flow Problem",
+    "title": "Assignment as a minimum cost flow problem",
     "venue": "Google for Developers: OR-Tools Optimization Guide",
     "year": 2026,
     "pages": "Accessed 24 July 2026",
@@ -132,7 +132,7 @@
   {
     "id": 13,
     "authors": "Stéphane Alarie; Michel Gamache",
-    "title": "Overview of Solution Strategies Used in Truck Dispatching Systems for Open Pit Mines",
+    "title": "Overview of solution strategies used in truck dispatching systems for open pit mines",
     "venue": "International Journal of Surface Mining, Reclamation and Environment",
     "year": 2002,
     "volume": "16",
@@ -198,7 +198,7 @@
   {
     "id": 19,
     "authors": "Guilherme S. Bastos",
-    "title": "Decision Making applied to Shift Change in Stochastic Open-pit Mining Truck Dispatching",
+    "title": "Decision making applied to shift change in stochastic open-pit mining truck dispatching",
     "venue": "IFAC Proceedings Volumes",
     "year": 2013,
     "volume": "46",
@@ -209,7 +209,7 @@
   {
     "id": 20,
     "authors": "Qian Wang; Qinghua Gu; Xuexian Li; Naixue Xiong",
-    "title": "Comprehensive overview: Fleet management drives green and climate-smart open pit mine",
+    "title": "Comprehensive overview: fleet management drives green and climate-smart open pit mine",
     "venue": "Renewable and Sustainable Energy Reviews",
     "year": 2024,
     "volume": "189",
@@ -220,7 +220,7 @@
   {
     "id": 21,
     "authors": "Da Huo; Yuksel Asli Sari; Qian Zhang",
-    "title": "Smart dispatching for low-carbon mining fleet: A deep reinforcement learning approach",
+    "title": "Smart dispatching for low-carbon mining fleet: a deep reinforcement learning approach",
     "venue": "Journal of Cleaner Production",
     "year": 2024,
     "volume": "435",
@@ -231,7 +231,7 @@
   {
     "id": 22,
     "authors": "Mohammadreza Kazemi Ashtiani; Ali Moradi Afrapoli; John Doucette; Hooman Askari-Nasab",
-    "title": "A Stochastic Energy-Efficient Robust Simulation-Based Truck Dispatching Optimization for Simultaneous GHG Mitigation and Operational Excellence in Open-Pit Mines",
+    "title": "A stochastic energy-efficient robust simulation-based truck dispatching optimization for simultaneous GHG mitigation and operational excellence in open-pit mines",
     "venue": "Simulation Modelling Practice and Theory",
     "year": 2025,
     "volume": "138",
@@ -264,7 +264,7 @@
   {
     "id": 25,
     "authors": "Naser Badakhshan; Ezzeddin Bakhtavar; Kourosh Shahriar; Hassan Khosravi; Sajjad Afraei; Eugene Ben-Awuah",
-    "title": "Unmanned mining fleet Management: A Multi-Objective framework integrating deep reinforcement learning and Internet of Things",
+    "title": "Unmanned mining fleet management: a multi-objective framework integrating deep reinforcement learning and Internet of Things",
     "venue": "Expert Systems with Applications",
     "year": 2025,
     "volume": "287",
@@ -275,7 +275,7 @@
   {
     "id": 26,
     "authors": "Chayan Banerjee; Kien Nguyen; Clinton Fookes",
-    "title": "Mining-Gym: A Configurable RL Benchmarking Environment for Truck Dispatch Scheduling",
+    "title": "Mining-Gym: a configurable RL benchmarking environment for truck dispatch scheduling",
     "venue": "arXiv",
     "year": 2025,
     "volume": null,
@@ -286,7 +286,7 @@
   {
     "id": 27,
     "authors": "Yufeng Xiao; Wei Zhou; Boyu Luan; Keyi Yang; Yuqing Yang",
-    "title": "Truck Transportation Scheduling for a New Transport Mode of Battery-Swapping Trucks in Open-Pit Mines",
+    "title": "Truck transportation scheduling for a new transport mode of battery-swapping trucks in open-pit mines",
     "venue": "Applied Sciences",
     "year": 2024,
     "volume": "14",

@@ -1,0 +1,4236 @@
+{
+  "_schema_version": "frozen-control-confirmation-result.v1",
+  "description": "Fresh-seed frozen comparison of adaptive, selected short-fixed, and zero-wait clearing on the retained MCF graph",
+  "protocol": {
+    "_schema_version": "frozen-control-confirmation.v1",
+    "protocol_name": "layer12_fresh_control_confirmation_202611",
+    "frozen_before_execution_utc": "2026-07-24T00:00:00Z",
+    "status": "prospectively frozen replication; not externally preregistered",
+    "scenario": "normal-v2",
+    "truck_count": 100,
+    "seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104,
+      20261105,
+      20261106,
+      20261107,
+      20261108,
+      20261109,
+      20261110,
+      20261111,
+      20261112,
+      20261113,
+      20261114,
+      20261115,
+      20261116,
+      20261117,
+      20261118,
+      20261119,
+      20261120
+    ],
+    "policies": {
+      "fixed_0p050": {
+        "base_config": "layer11_refined_loading_objective.json",
+        "batch_window_min": 0.05
+      },
+      "zero_wait": {
+        "base_config": "layer11_refined_loading_objective.json",
+        "batch_window_min": 0.0
+      },
+      "adaptive": {
+        "base_config": "layer12_adaptive_microbatch.json"
+      }
+    },
+    "assignment_graph": {
+      "top_k_transport": 12,
+      "top_k_swap": 8,
+      "duplicate_penalty_weight": 0.0,
+      "interpretation": "primary retained graph used by the original Layer12 comparison"
+    },
+    "outcome": "transported tonnage completed within 1260 min",
+    "contrast_family": [
+      "adaptive_minus_zero_wait",
+      "adaptive_minus_fixed_0p050"
+    ],
+    "inference": {
+      "paired_student_t_ci": 0.95,
+      "familywise_alpha": 0.05,
+      "multiplicity": "Holm adjustment across the two frozen contrasts",
+      "precision_target_max_half_width_t": 600.0,
+      "replications": 20,
+      "replication_basis": "same 20-pair design as the original holdout, with a target half-width wider than the prior paired intervals"
+    },
+    "independent_audit": {
+      "required": true,
+      "checks": [
+        "untruncated truck timeline and location continuity",
+        "route-replayed SOC and minimum margins",
+        "loader and swap-bay reservation non-overlap",
+        "five-pack station inventory with 60-min recharge",
+        "production and swap event closure",
+        "shift-end return for every truck"
+      ]
+    },
+    "tuning_on_confirmation_seeds": false
+  },
+  "protocol_sha256": "cdea62f0d5a3460b5723dc21aee3283546904c91c4d47151c323aec85f6975b6",
+  "config_hashes": {
+    "fixed_0p050": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+    "zero_wait": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+    "adaptive": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b"
+  },
+  "input_sha256": {
+    "layer11_refined_loading_objective.json": "160680d2cea27512fd9259adcc3c75859cdc1c23eeab2d0c36c8d7812e2ffe07",
+    "layer12_adaptive_microbatch.json": "6dd3f39ef87e81772e3bbf612eb4458e257348b93ca365987373128969824a38"
+  },
+  "summaries": {
+    "fixed_0p050": {
+      "run_count": 20,
+      "total_tons_mean": 215763.0,
+      "total_tons_sd": 631.198526,
+      "total_tons_mcse": 141.140281,
+      "completed_trips_mean": 2571.95,
+      "completed_trips_sd": 1.90498,
+      "completed_trips_mcse": 0.425966,
+      "truck_queue_min_mean": 35702.60565,
+      "truck_queue_min_sd": 1567.934477,
+      "truck_queue_min_mcse": 350.600807,
+      "load_queue_min_mean": 19193.92225,
+      "load_queue_min_sd": 693.34689,
+      "load_queue_min_mcse": 155.037078,
+      "swap_queue_min_mean": 16508.6834,
+      "swap_queue_min_sd": 1415.264753,
+      "swap_queue_min_mcse": 316.462819,
+      "dispatch_hold_min_mean": 7.85515,
+      "dispatch_hold_min_sd": 0.336367,
+      "dispatch_hold_min_mcse": 0.075214,
+      "minimum_soc_pct_mean": 19.0072,
+      "minimum_soc_pct_sd": 0.007878,
+      "minimum_soc_pct_mcse": 0.001762,
+      "combined_wait_min_mean": 35710.4608,
+      "combined_wait_min_sd": 1567.964421,
+      "combined_wait_min_mcse": 350.607503,
+      "all_simulator_checks_zero": true,
+      "all_independent_audits_passed": true
+    },
+    "zero_wait": {
+      "run_count": 20,
+      "total_tons_mean": 215730.0,
+      "total_tons_sd": 626.955887,
+      "total_tons_mcse": 140.191598,
+      "completed_trips_mean": 2572.1,
+      "completed_trips_sd": 3.041814,
+      "completed_trips_mcse": 0.68017,
+      "truck_queue_min_mean": 35506.26225,
+      "truck_queue_min_sd": 1572.414359,
+      "truck_queue_min_mcse": 351.60254,
+      "load_queue_min_mean": 18645.9879,
+      "load_queue_min_sd": 1004.061313,
+      "load_queue_min_mcse": 224.514935,
+      "swap_queue_min_mean": 16860.27435,
+      "swap_queue_min_sd": 1643.514602,
+      "swap_queue_min_mcse": 367.501037,
+      "dispatch_hold_min_mean": 0.0,
+      "dispatch_hold_min_sd": 0.0,
+      "dispatch_hold_min_mcse": 0.0,
+      "minimum_soc_pct_mean": 19.006,
+      "minimum_soc_pct_sd": 0.006258,
+      "minimum_soc_pct_mcse": 0.001399,
+      "combined_wait_min_mean": 35506.26225,
+      "combined_wait_min_sd": 1572.414359,
+      "combined_wait_min_mcse": 351.60254,
+      "all_simulator_checks_zero": true,
+      "all_independent_audits_passed": true
+    },
+    "adaptive": {
+      "run_count": 20,
+      "total_tons_mean": 214723.0,
+      "total_tons_sd": 602.216083,
+      "total_tons_mcse": 134.65961,
+      "completed_trips_mean": 2560.35,
+      "completed_trips_sd": 2.560325,
+      "completed_trips_mcse": 0.572506,
+      "truck_queue_min_mean": 35123.5962,
+      "truck_queue_min_sd": 1444.093555,
+      "truck_queue_min_mcse": 322.909136,
+      "load_queue_min_mean": 20668.02285,
+      "load_queue_min_sd": 519.459668,
+      "load_queue_min_mcse": 116.154713,
+      "swap_queue_min_mean": 14455.57335,
+      "swap_queue_min_sd": 1423.559561,
+      "swap_queue_min_mcse": 318.317595,
+      "dispatch_hold_min_mean": 748.15675,
+      "dispatch_hold_min_sd": 10.131784,
+      "dispatch_hold_min_mcse": 2.265536,
+      "minimum_soc_pct_mean": 19.0097,
+      "minimum_soc_pct_sd": 0.009336,
+      "minimum_soc_pct_mcse": 0.002088,
+      "combined_wait_min_mean": 35871.75295,
+      "combined_wait_min_sd": 1444.845759,
+      "combined_wait_min_mcse": 323.077333,
+      "all_simulator_checks_zero": true,
+      "all_independent_audits_passed": true
+    }
+  },
+  "paired_comparisons": {
+    "adaptive_minus_zero_wait": {
+      "total_tons": {
+        "mean": -1007.0,
+        "sd": 854.123743,
+        "ci95_low": -1406.739828,
+        "ci95_high": -607.260172,
+        "mcse": 190.98787506292808,
+        "ci_half_width": 399.739828,
+        "paired_standardized_effect_dz": -1.1789860757392974
+      },
+      "completed_trips": {
+        "mean": -11.75,
+        "sd": 3.38534,
+        "ci95_low": -13.334378,
+        "ci95_high": -10.165622,
+        "mcse": 0.75698501688572,
+        "ci_half_width": 1.5843779999999992,
+        "paired_standardized_effect_dz": -3.4708479229502394
+      },
+      "truck_queue_min": {
+        "mean": -382.66605,
+        "sd": 2322.967868,
+        "ci95_low": -1469.841982,
+        "ci95_high": 704.509882,
+        "mcse": 519.4314063067195,
+        "ci_half_width": 1087.1759319999999,
+        "paired_standardized_effect_dz": -0.16473152953252013
+      },
+      "load_queue_min": {
+        "mean": 2022.03495,
+        "sd": 816.326981,
+        "ci95_low": 1639.984445,
+        "ci95_high": 2404.085455,
+        "mcse": 182.53626222591436,
+        "ci_half_width": 382.05050499999993,
+        "paired_standardized_effect_dz": 2.476991445943223
+      },
+      "swap_queue_min": {
+        "mean": -2404.701,
+        "sd": 2352.786726,
+        "ci95_low": -3505.832503,
+        "ci95_high": -1303.569497,
+        "mcse": 526.09910562187,
+        "ci_half_width": 1101.131503,
+        "paired_standardized_effect_dz": -1.022065014766715
+      },
+      "dispatch_hold_min": {
+        "mean": 748.15675,
+        "sd": 10.131784,
+        "ci95_low": 743.414957,
+        "ci95_high": 752.898543,
+        "mcse": 2.2655358549067732,
+        "ci_half_width": 4.74179300000003,
+        "paired_standardized_effect_dz": 73.84254578015316
+      },
+      "minimum_soc_pct": {
+        "mean": 0.0037,
+        "sd": 0.011864,
+        "ci95_low": -0.001852,
+        "ci95_high": 0.009252,
+        "mcse": 0.0026528038791158717,
+        "ci_half_width": 0.005552,
+        "paired_standardized_effect_dz": 0.31187573200873
+      },
+      "combined_wait_min": {
+        "mean": 365.4907,
+        "sd": 2323.240814,
+        "ci95_low": -721.812973,
+        "ci95_high": 1452.794373,
+        "mcse": 519.4924387284298,
+        "ci_half_width": 1087.303673,
+        "paired_standardized_effect_dz": 0.15731933506951623
+      }
+    },
+    "adaptive_minus_fixed_0p050": {
+      "total_tons": {
+        "mean": -1040.0,
+        "sd": 947.928489,
+        "ci95_low": -1483.641538,
+        "ci95_high": -596.358462,
+        "mcse": 211.96325401500982,
+        "ci_half_width": 443.641538,
+        "paired_standardized_effect_dz": -1.0971291733590314
+      },
+      "completed_trips": {
+        "mean": -11.6,
+        "sd": 2.81724,
+        "ci95_low": -12.918501,
+        "ci95_high": -10.281499,
+        "mcse": 0.6299540501204496,
+        "ci_half_width": 1.3185009999999995,
+        "paired_standardized_effect_dz": -4.11750484563724
+      },
+      "truck_queue_min": {
+        "mean": -579.00945,
+        "sd": 2227.211287,
+        "ci95_low": -1621.37019,
+        "ci95_high": 463.35129,
+        "mcse": 498.01958380311055,
+        "ci_half_width": 1042.36074,
+        "paired_standardized_effect_dz": -0.2599705979286598
+      },
+      "load_queue_min": {
+        "mean": 1474.1006,
+        "sd": 799.143153,
+        "ci95_low": 1100.092326,
+        "ci95_high": 1848.108874,
+        "mcse": 178.69384137301498,
+        "ci_half_width": 374.00827400000003,
+        "paired_standardized_effect_dz": 1.8446014266337176
+      },
+      "swap_queue_min": {
+        "mean": -2053.11005,
+        "sd": 1900.115722,
+        "ci95_low": -2942.386268,
+        "ci95_high": -1163.833832,
+        "mcse": 424.87879201427285,
+        "ci_half_width": 889.2762180000001,
+        "paired_standardized_effect_dz": -1.080518426284212
+      },
+      "dispatch_hold_min": {
+        "mean": 740.3016,
+        "sd": 10.234433,
+        "ci95_low": 735.511767,
+        "ci95_high": 745.091433,
+        "mcse": 2.2884887318467646,
+        "ci_half_width": 4.789833000000044,
+        "paired_standardized_effect_dz": 72.33440472813756
+      },
+      "minimum_soc_pct": {
+        "mean": 0.0025,
+        "sd": 0.012133,
+        "ci95_low": -0.003178,
+        "ci95_high": 0.008178,
+        "mcse": 0.0027130289928028314,
+        "ci_half_width": 0.005678,
+        "paired_standardized_effect_dz": 0.20604903075414424
+      },
+      "combined_wait_min": {
+        "mean": 161.29215,
+        "sd": 2229.474154,
+        "ci95_low": -882.127638,
+        "ci95_high": 1204.711938,
+        "mcse": 498.52557621472937,
+        "ci_half_width": 1043.419788,
+        "paired_standardized_effect_dz": 0.07234537781903987
+      }
+    },
+    "fixed_0p050_minus_zero_wait": {
+      "total_tons": {
+        "mean": 33.0,
+        "sd": 742.124263,
+        "ci95_low": -314.322771,
+        "ci95_high": 380.322771,
+        "mcse": 165.94402987944935,
+        "ci_half_width": 347.322771,
+        "paired_standardized_effect_dz": 0.0444669466633408
+      },
+      "completed_trips": {
+        "mean": -0.15,
+        "sd": 3.483419,
+        "ci95_low": -1.780281,
+        "ci95_high": 1.480281,
+        "mcse": 0.77891625115656,
+        "ci_half_width": 1.630281,
+        "paired_standardized_effect_dz": -0.04306113733369159
+      },
+      "truck_queue_min": {
+        "mean": 196.3434,
+        "sd": 1976.593907,
+        "ci95_low": -728.725496,
+        "ci95_high": 1121.412296,
+        "mcse": 441.979833924762,
+        "ci_half_width": 925.068896,
+        "paired_standardized_effect_dz": 0.09933421292885693
+      },
+      "load_queue_min": {
+        "mean": 547.93435,
+        "sd": 1283.096454,
+        "ci95_low": -52.569687,
+        "ci95_high": 1148.438387,
+        "mcse": 286.90908926184153,
+        "ci_half_width": 600.5040369999999,
+        "paired_standardized_effect_dz": 0.4270406549194377
+      },
+      "swap_queue_min": {
+        "mean": -351.59095,
+        "sd": 2071.619297,
+        "ci95_low": -1321.132832,
+        "ci95_high": 617.950932,
+        "mcse": 463.2281571330384,
+        "ci_half_width": 969.541882,
+        "paired_standardized_effect_dz": -0.16971793539915153
+      },
+      "dispatch_hold_min": {
+        "mean": 7.85515,
+        "sd": 0.336367,
+        "ci95_low": 7.697726,
+        "ci95_high": 8.012574,
+        "mcse": 0.0752140550625917,
+        "ci_half_width": 0.15742400000000023,
+        "paired_standardized_effect_dz": 23.35288179694637
+      },
+      "minimum_soc_pct": {
+        "mean": 0.0012,
+        "sd": 0.006152,
+        "ci95_low": -0.001679,
+        "ci95_high": 0.004079,
+        "mcse": 0.001375729471570305,
+        "ci_half_width": 0.002879,
+        "paired_standardized_effect_dz": 0.19504427494285356
+      },
+      "combined_wait_min": {
+        "mean": 204.19855,
+        "sd": 1976.564877,
+        "ci95_low": -720.85676,
+        "ci95_high": 1129.25386,
+        "mcse": 441.9733426214248,
+        "ci_half_width": 925.05531,
+        "paired_standardized_effect_dz": 0.10330981411654809
+      }
+    }
+  },
+  "frozen_contrast_inference": {
+    "adaptive_minus_zero_wait": {
+      "raw_two_sided_p": 4.340506079625778e-05,
+      "holm_adjusted_p": 8.681012159251556e-05,
+      "reject_familywise_0p05": true
+    },
+    "adaptive_minus_fixed_0p050": {
+      "raw_two_sided_p": 9.799218323712466e-05,
+      "holm_adjusted_p": 9.799218323712466e-05,
+      "reject_familywise_0p05": true
+    }
+  },
+  "precision_check": {
+    "adaptive_minus_zero_wait": {
+      "observed_half_width_t": 399.739828,
+      "target_max_half_width_t": 600.0,
+      "target_met": true
+    },
+    "adaptive_minus_fixed_0p050": {
+      "observed_half_width_t": 443.641538,
+      "target_max_half_width_t": 600.0,
+      "target_met": true
+    }
+  },
+  "execution_manifest": {
+    "planned_runs": 60,
+    "completed_runs": 60,
+    "failed_runs": 0,
+    "replaced_runs": 0,
+    "excluded_runs": 0,
+    "outcome_driven_analysis_changes": 0,
+    "completed_utc": "2026-07-24T09:57:57.742860+00:00",
+    "execution_note": "Second deterministic execution after blind review to add repair-type instrumentation; core KPI identity against the first execution is checked outside this runner.",
+    "reported_kpi_execution": "second deterministic execution with repair instrumentation",
+    "first_execution_role": "identity check for all non-timing KPIs",
+    "run_order": "seed-major; fixed_0p050, zero_wait, adaptive within each seed",
+    "run_order_randomized": false,
+    "state_reset": "a new simulator, fleet, event heap, and resource calendar are constructed for every run",
+    "cross_run_state": "none; the shared route network is read-only and stochastic streams are seed-indexed",
+    "run_level_substitutions": 0
+  },
+  "repair_diagnostics": {
+    "fixed_0p050": {
+      "rechecks": 61749,
+      "repairs": 5,
+      "repair_rate": 8.097297122220602e-05,
+      "breakdown": {
+        "swap_recheck_infeasible->swap": 1,
+        "transport_recheck_infeasible->return": 4
+      },
+      "per_seed": {
+        "20261101": {
+          "rechecks": 3083,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261102": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261103": {
+          "rechecks": 3088,
+          "repairs": 2,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 2
+          }
+        },
+        "20261104": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261105": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261106": {
+          "rechecks": 3089,
+          "repairs": 1,
+          "breakdown": {
+            "swap_recheck_infeasible->swap": 1
+          }
+        },
+        "20261107": {
+          "rechecks": 3084,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261108": {
+          "rechecks": 3090,
+          "repairs": 1,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 1
+          }
+        },
+        "20261109": {
+          "rechecks": 3092,
+          "repairs": 1,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 1
+          }
+        },
+        "20261110": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261111": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261112": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261113": {
+          "rechecks": 3091,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261114": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261115": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261116": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261117": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261118": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261119": {
+          "rechecks": 3091,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261120": {
+          "rechecks": 3086,
+          "repairs": 0,
+          "breakdown": {}
+        }
+      }
+    },
+    "zero_wait": {
+      "rechecks": 61745,
+      "repairs": 0,
+      "repair_rate": 0.0,
+      "breakdown": {},
+      "per_seed": {
+        "20261101": {
+          "rechecks": 3084,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261102": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261103": {
+          "rechecks": 3087,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261104": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261105": {
+          "rechecks": 3084,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261106": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261107": {
+          "rechecks": 3086,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261108": {
+          "rechecks": 3091,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261109": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261110": {
+          "rechecks": 3081,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261111": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261112": {
+          "rechecks": 3094,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261113": {
+          "rechecks": 3082,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261114": {
+          "rechecks": 3085,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261115": {
+          "rechecks": 3089,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261116": {
+          "rechecks": 3088,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261117": {
+          "rechecks": 3093,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261118": {
+          "rechecks": 3087,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261119": {
+          "rechecks": 3086,
+          "repairs": 0,
+          "breakdown": {}
+        },
+        "20261120": {
+          "rechecks": 3084,
+          "repairs": 0,
+          "breakdown": {}
+        }
+      }
+    },
+    "adaptive": {
+      "rechecks": 61639,
+      "repairs": 115,
+      "repair_rate": 0.0018657019095053456,
+      "breakdown": {
+        "swap_recheck_infeasible->return": 2,
+        "swap_recheck_infeasible->swap": 1,
+        "transport_recheck_infeasible->return": 111,
+        "transport_recheck_infeasible->swap": 1
+      },
+      "per_seed": {
+        "20261101": {
+          "rechecks": 3080,
+          "repairs": 5,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261102": {
+          "rechecks": 3087,
+          "repairs": 9,
+          "breakdown": {
+            "swap_recheck_infeasible->return": 1,
+            "transport_recheck_infeasible->return": 8
+          }
+        },
+        "20261103": {
+          "rechecks": 3087,
+          "repairs": 8,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 8
+          }
+        },
+        "20261104": {
+          "rechecks": 3075,
+          "repairs": 5,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261105": {
+          "rechecks": 3085,
+          "repairs": 5,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261106": {
+          "rechecks": 3079,
+          "repairs": 2,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 2
+          }
+        },
+        "20261107": {
+          "rechecks": 3081,
+          "repairs": 3,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 3
+          }
+        },
+        "20261108": {
+          "rechecks": 3081,
+          "repairs": 4,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 3,
+            "transport_recheck_infeasible->swap": 1
+          }
+        },
+        "20261109": {
+          "rechecks": 3084,
+          "repairs": 5,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261110": {
+          "rechecks": 3077,
+          "repairs": 5,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261111": {
+          "rechecks": 3088,
+          "repairs": 9,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 9
+          }
+        },
+        "20261112": {
+          "rechecks": 3084,
+          "repairs": 7,
+          "breakdown": {
+            "swap_recheck_infeasible->return": 1,
+            "transport_recheck_infeasible->return": 6
+          }
+        },
+        "20261113": {
+          "rechecks": 3082,
+          "repairs": 6,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 6
+          }
+        },
+        "20261114": {
+          "rechecks": 3086,
+          "repairs": 11,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 11
+          }
+        },
+        "20261115": {
+          "rechecks": 3082,
+          "repairs": 6,
+          "breakdown": {
+            "swap_recheck_infeasible->swap": 1,
+            "transport_recheck_infeasible->return": 5
+          }
+        },
+        "20261116": {
+          "rechecks": 3083,
+          "repairs": 4,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 4
+          }
+        },
+        "20261117": {
+          "rechecks": 3079,
+          "repairs": 4,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 4
+          }
+        },
+        "20261118": {
+          "rechecks": 3085,
+          "repairs": 8,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 8
+          }
+        },
+        "20261119": {
+          "rechecks": 3082,
+          "repairs": 6,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 6
+          }
+        },
+        "20261120": {
+          "rechecks": 3072,
+          "repairs": 3,
+          "breakdown": {
+            "transport_recheck_infeasible->return": 3
+          }
+        }
+      }
+    }
+  },
+  "independent_audit": {
+    "checker": "src.independent_audit.audit_serialized_log",
+    "all_runs_passed": true,
+    "minimum_margins_across_runs": {
+      "minimum_soc_pct": 19.00047,
+      "minimum_transport_reserve_margin_pct": 0.02661,
+      "minimum_swap_arrival_margin_pct": 0.00047,
+      "minimum_return_margin_pct": 2.59809,
+      "minimum_resource_gap_min": 0.0,
+      "minimum_pack_ready_margin_min": -0.0
+    },
+    "total_post_assignment_rechecks": 185133,
+    "total_post_assignment_repairs": 120,
+    "repair_breakdown_by_policy": {
+      "fixed_0p050": {
+        "rechecks": 61749,
+        "repairs": 5,
+        "repair_rate": 8.097297122220602e-05,
+        "breakdown": {
+          "swap_recheck_infeasible->swap": 1,
+          "transport_recheck_infeasible->return": 4
+        },
+        "per_seed": {
+          "20261101": {
+            "rechecks": 3083,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261102": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261103": {
+            "rechecks": 3088,
+            "repairs": 2,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 2
+            }
+          },
+          "20261104": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261105": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261106": {
+            "rechecks": 3089,
+            "repairs": 1,
+            "breakdown": {
+              "swap_recheck_infeasible->swap": 1
+            }
+          },
+          "20261107": {
+            "rechecks": 3084,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261108": {
+            "rechecks": 3090,
+            "repairs": 1,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 1
+            }
+          },
+          "20261109": {
+            "rechecks": 3092,
+            "repairs": 1,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 1
+            }
+          },
+          "20261110": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261111": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261112": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261113": {
+            "rechecks": 3091,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261114": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261115": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261116": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261117": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261118": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261119": {
+            "rechecks": 3091,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261120": {
+            "rechecks": 3086,
+            "repairs": 0,
+            "breakdown": {}
+          }
+        }
+      },
+      "zero_wait": {
+        "rechecks": 61745,
+        "repairs": 0,
+        "repair_rate": 0.0,
+        "breakdown": {},
+        "per_seed": {
+          "20261101": {
+            "rechecks": 3084,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261102": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261103": {
+            "rechecks": 3087,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261104": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261105": {
+            "rechecks": 3084,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261106": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261107": {
+            "rechecks": 3086,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261108": {
+            "rechecks": 3091,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261109": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261110": {
+            "rechecks": 3081,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261111": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261112": {
+            "rechecks": 3094,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261113": {
+            "rechecks": 3082,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261114": {
+            "rechecks": 3085,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261115": {
+            "rechecks": 3089,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261116": {
+            "rechecks": 3088,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261117": {
+            "rechecks": 3093,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261118": {
+            "rechecks": 3087,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261119": {
+            "rechecks": 3086,
+            "repairs": 0,
+            "breakdown": {}
+          },
+          "20261120": {
+            "rechecks": 3084,
+            "repairs": 0,
+            "breakdown": {}
+          }
+        }
+      },
+      "adaptive": {
+        "rechecks": 61639,
+        "repairs": 115,
+        "repair_rate": 0.0018657019095053456,
+        "breakdown": {
+          "swap_recheck_infeasible->return": 2,
+          "swap_recheck_infeasible->swap": 1,
+          "transport_recheck_infeasible->return": 111,
+          "transport_recheck_infeasible->swap": 1
+        },
+        "per_seed": {
+          "20261101": {
+            "rechecks": 3080,
+            "repairs": 5,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261102": {
+            "rechecks": 3087,
+            "repairs": 9,
+            "breakdown": {
+              "swap_recheck_infeasible->return": 1,
+              "transport_recheck_infeasible->return": 8
+            }
+          },
+          "20261103": {
+            "rechecks": 3087,
+            "repairs": 8,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 8
+            }
+          },
+          "20261104": {
+            "rechecks": 3075,
+            "repairs": 5,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261105": {
+            "rechecks": 3085,
+            "repairs": 5,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261106": {
+            "rechecks": 3079,
+            "repairs": 2,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 2
+            }
+          },
+          "20261107": {
+            "rechecks": 3081,
+            "repairs": 3,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 3
+            }
+          },
+          "20261108": {
+            "rechecks": 3081,
+            "repairs": 4,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 3,
+              "transport_recheck_infeasible->swap": 1
+            }
+          },
+          "20261109": {
+            "rechecks": 3084,
+            "repairs": 5,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261110": {
+            "rechecks": 3077,
+            "repairs": 5,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261111": {
+            "rechecks": 3088,
+            "repairs": 9,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 9
+            }
+          },
+          "20261112": {
+            "rechecks": 3084,
+            "repairs": 7,
+            "breakdown": {
+              "swap_recheck_infeasible->return": 1,
+              "transport_recheck_infeasible->return": 6
+            }
+          },
+          "20261113": {
+            "rechecks": 3082,
+            "repairs": 6,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 6
+            }
+          },
+          "20261114": {
+            "rechecks": 3086,
+            "repairs": 11,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 11
+            }
+          },
+          "20261115": {
+            "rechecks": 3082,
+            "repairs": 6,
+            "breakdown": {
+              "swap_recheck_infeasible->swap": 1,
+              "transport_recheck_infeasible->return": 5
+            }
+          },
+          "20261116": {
+            "rechecks": 3083,
+            "repairs": 4,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 4
+            }
+          },
+          "20261117": {
+            "rechecks": 3079,
+            "repairs": 4,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 4
+            }
+          },
+          "20261118": {
+            "rechecks": 3085,
+            "repairs": 8,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 8
+            }
+          },
+          "20261119": {
+            "rechecks": 3082,
+            "repairs": 6,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 6
+            }
+          },
+          "20261120": {
+            "rechecks": 3072,
+            "repairs": 3,
+            "breakdown": {
+              "transport_recheck_infeasible->return": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261101,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 7.403341,
+      "kpi": {
+        "total_tons": 214260.0,
+        "completed_trips": 2569,
+        "truck_queue_min": 32556.416,
+        "load_queue_min": 17946.356,
+        "swap_queue_min": 14610.06,
+        "dispatch_hold_min": 7.345999999998533,
+        "minimum_soc_pct": 19.014,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.152009,
+        "mean_batch_window_min": 0.002555,
+        "decision_time_total_ms": 1062.9192,
+        "decision_time_p50_ms": 0.3013,
+        "decision_time_p95_ms": 0.6925,
+        "post_assignment_rechecks": 3083,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 32563.762
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01372,
+          "minimum_transport_reserve_margin_pct": 0.07011,
+          "minimum_swap_arrival_margin_pct": 0.01372,
+          "minimum_return_margin_pct": 2.73752,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14721,
+        "reservation_count": 3083,
+        "production_event_count": 2569,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261101,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.565085,
+      "kpi": {
+        "total_tons": 215160.0,
+        "completed_trips": 2568,
+        "truck_queue_min": 34774.213,
+        "load_queue_min": 18452.349,
+        "swap_queue_min": 16321.864,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032091,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1097.4582,
+        "decision_time_p50_ms": 0.2937,
+        "decision_time_p95_ms": 0.6016,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34774.213
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00522,
+          "minimum_transport_reserve_margin_pct": 0.0694,
+          "minimum_swap_arrival_margin_pct": 0.00522,
+          "minimum_return_margin_pct": 2.77747,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14407,
+        "reservation_count": 3084,
+        "production_event_count": 2568,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261101,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.759294,
+      "kpi": {
+        "total_tons": 215280.0,
+        "completed_trips": 2560,
+        "truck_queue_min": 36756.464,
+        "load_queue_min": 20789.83,
+        "swap_queue_min": 15966.634,
+        "dispatch_hold_min": 758.8120000000004,
+        "minimum_soc_pct": 19.012,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.948004,
+        "mean_batch_window_min": 0.477314,
+        "decision_time_total_ms": 1003.7989,
+        "decision_time_p50_ms": 0.8254,
+        "decision_time_p95_ms": 1.8761,
+        "post_assignment_rechecks": 3080,
+        "post_assignment_repairs": 5,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 37515.276
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 54,
+        "marginal_hold_cost": 472,
+        "shift_return_guard": 1,
+        "soc_urgency": 477
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01236,
+          "minimum_transport_reserve_margin_pct": 0.1739,
+          "minimum_swap_arrival_margin_pct": 0.01236,
+          "minimum_return_margin_pct": 2.81989,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16322,
+        "reservation_count": 3075,
+        "production_event_count": 2560,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261102,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.667733,
+      "kpi": {
+        "total_tons": 215100.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 33519.491,
+        "load_queue_min": 19583.743,
+        "swap_queue_min": 13935.748,
+        "dispatch_hold_min": 7.698000000000096,
+        "minimum_soc_pct": 19.008,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.150487,
+        "mean_batch_window_min": 0.002722,
+        "decision_time_total_ms": 1073.7914,
+        "decision_time_p50_ms": 0.3028,
+        "decision_time_p95_ms": 0.7146,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 33527.189
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00769,
+          "minimum_transport_reserve_margin_pct": 0.06808,
+          "minimum_swap_arrival_margin_pct": 0.00769,
+          "minimum_return_margin_pct": 2.81033,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14762,
+        "reservation_count": 3088,
+        "production_event_count": 2573,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261102,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.42637,
+      "kpi": {
+        "total_tons": 215200.0,
+        "completed_trips": 2574,
+        "truck_queue_min": 33463.574,
+        "load_queue_min": 19139.365,
+        "swap_queue_min": 14324.209,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032039,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1070.7885,
+        "decision_time_p50_ms": 0.2907,
+        "decision_time_p95_ms": 0.5661,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 33463.574
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00414,
+          "minimum_transport_reserve_margin_pct": 0.0607,
+          "minimum_swap_arrival_margin_pct": 0.00414,
+          "minimum_return_margin_pct": 2.61506,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14450,
+        "reservation_count": 3089,
+        "production_event_count": 2574,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261102,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.229155,
+      "kpi": {
+        "total_tons": 214840.0,
+        "completed_trips": 2562,
+        "truck_queue_min": 34618.093,
+        "load_queue_min": 21002.922,
+        "swap_queue_min": 13615.171,
+        "dispatch_hold_min": 735.0480000000036,
+        "minimum_soc_pct": 19.023,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.934441,
+        "mean_batch_window_min": 0.451684,
+        "decision_time_total_ms": 1046.603,
+        "decision_time_p50_ms": 0.8,
+        "decision_time_p95_ms": 1.9559,
+        "post_assignment_rechecks": 3087,
+        "post_assignment_repairs": 9,
+        "post_assignment_repair_breakdown": {
+          "swap_recheck_infeasible->return": 1,
+          "transport_recheck_infeasible->return": 8
+        },
+        "combined_wait_min": 35353.141
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 49,
+        "marginal_hold_cost": 493,
+        "soc_urgency": 480
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.02312,
+          "minimum_transport_reserve_margin_pct": 0.22601,
+          "minimum_swap_arrival_margin_pct": 0.02312,
+          "minimum_return_margin_pct": 2.74811,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16337,
+        "reservation_count": 3078,
+        "production_event_count": 2562,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261103,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.494142,
+      "kpi": {
+        "total_tons": 215980.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 36375.187,
+        "load_queue_min": 19598.04,
+        "swap_queue_min": 16777.147,
+        "dispatch_hold_min": 7.835000000002273,
+        "minimum_soc_pct": 19.01,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.151844,
+        "mean_batch_window_min": 0.002764,
+        "decision_time_total_ms": 1052.3268,
+        "decision_time_p50_ms": 0.3028,
+        "decision_time_p95_ms": 0.6842,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 2,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 2
+        },
+        "combined_wait_min": 36383.022
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01002,
+          "minimum_transport_reserve_margin_pct": 0.1865,
+          "minimum_swap_arrival_margin_pct": 0.01002,
+          "minimum_return_margin_pct": 2.68709,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14751,
+        "reservation_count": 3086,
+        "production_event_count": 2571,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261103,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.803739,
+      "kpi": {
+        "total_tons": 216600.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 38691.313,
+        "load_queue_min": 20015.112,
+        "swap_queue_min": 18676.201,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.03206,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1105.3377,
+        "decision_time_p50_ms": 0.3009,
+        "decision_time_p95_ms": 0.622,
+        "post_assignment_rechecks": 3087,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 38691.313
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00395,
+          "minimum_transport_reserve_margin_pct": 0.02661,
+          "minimum_swap_arrival_margin_pct": 0.00395,
+          "minimum_return_margin_pct": 3.117,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14436,
+        "reservation_count": 3087,
+        "production_event_count": 2572,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261103,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.803645,
+      "kpi": {
+        "total_tons": 215200.0,
+        "completed_trips": 2562,
+        "truck_queue_min": 36036.039,
+        "load_queue_min": 21121.787,
+        "swap_queue_min": 14914.252,
+        "dispatch_hold_min": 751.8790000000062,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.927256,
+        "mean_batch_window_min": 0.467369,
+        "decision_time_total_ms": 969.3944,
+        "decision_time_p50_ms": 0.7731,
+        "decision_time_p95_ms": 1.7092,
+        "post_assignment_rechecks": 3087,
+        "post_assignment_repairs": 8,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 8
+        },
+        "combined_wait_min": 36787.918
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 56,
+        "marginal_hold_cost": 492,
+        "shift_return_guard": 1,
+        "soc_urgency": 474
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00477,
+          "minimum_transport_reserve_margin_pct": 0.05317,
+          "minimum_swap_arrival_margin_pct": 0.00477,
+          "minimum_return_margin_pct": 2.7235,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16329,
+        "reservation_count": 3079,
+        "production_event_count": 2562,
+        "swap_event_count": 517,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261104,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.649487,
+      "kpi": {
+        "total_tons": 214920.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 33309.514,
+        "load_queue_min": 18686.167,
+        "swap_queue_min": 14623.347,
+        "dispatch_hold_min": 7.961999999998998,
+        "minimum_soc_pct": 19.02,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.152095,
+        "mean_batch_window_min": 0.002777,
+        "decision_time_total_ms": 1064.4304,
+        "decision_time_p50_ms": 0.2996,
+        "decision_time_p95_ms": 0.6792,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 33317.476
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.02044,
+          "minimum_transport_reserve_margin_pct": 0.09656,
+          "minimum_swap_arrival_margin_pct": 0.02044,
+          "minimum_return_margin_pct": 2.84641,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14760,
+        "reservation_count": 3089,
+        "production_event_count": 2572,
+        "swap_event_count": 517,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261104,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.652262,
+      "kpi": {
+        "total_tons": 216500.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 37437.548,
+        "load_queue_min": 18788.605,
+        "swap_queue_min": 18648.943,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032039,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1069.6578,
+        "decision_time_p50_ms": 0.2905,
+        "decision_time_p95_ms": 0.5726,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37437.548
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00531,
+          "minimum_transport_reserve_margin_pct": 0.07403,
+          "minimum_swap_arrival_margin_pct": 0.00531,
+          "minimum_return_margin_pct": 2.7666,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14434,
+        "reservation_count": 3089,
+        "production_event_count": 2573,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261104,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.911503,
+      "kpi": {
+        "total_tons": 214680.0,
+        "completed_trips": 2556,
+        "truck_queue_min": 35245.876,
+        "load_queue_min": 20424.555,
+        "swap_queue_min": 14821.321,
+        "dispatch_hold_min": 757.8170000000058,
+        "minimum_soc_pct": 19.008,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.959851,
+        "mean_batch_window_min": 0.470858,
+        "decision_time_total_ms": 977.8418,
+        "decision_time_p50_ms": 0.7919,
+        "decision_time_p95_ms": 1.8074,
+        "post_assignment_rechecks": 3075,
+        "post_assignment_repairs": 5,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 36003.693
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 45,
+        "marginal_hold_cost": 477,
+        "soc_urgency": 473
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.0077,
+          "minimum_transport_reserve_margin_pct": 0.1132,
+          "minimum_swap_arrival_margin_pct": 0.0077,
+          "minimum_return_margin_pct": 3.11003,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16283,
+        "reservation_count": 3070,
+        "production_event_count": 2556,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261105,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.777535,
+      "kpi": {
+        "total_tons": 215660.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 34991.354,
+        "load_queue_min": 18953.892,
+        "swap_queue_min": 16037.462,
+        "dispatch_hold_min": 7.884999999999803,
+        "minimum_soc_pct": 19.034,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.151734,
+        "mean_batch_window_min": 0.002768,
+        "decision_time_total_ms": 1086.7045,
+        "decision_time_p50_ms": 0.3042,
+        "decision_time_p95_ms": 0.7294,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34999.239
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.03413,
+          "minimum_transport_reserve_margin_pct": 0.21102,
+          "minimum_swap_arrival_margin_pct": 0.03413,
+          "minimum_return_margin_pct": 2.7381,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14751,
+        "reservation_count": 3088,
+        "production_event_count": 2573,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261105,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.681941,
+      "kpi": {
+        "total_tons": 215300.0,
+        "completed_trips": 2569,
+        "truck_queue_min": 35158.257,
+        "load_queue_min": 16672.271,
+        "swap_queue_min": 18485.986,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.027,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032091,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1075.207,
+        "decision_time_p50_ms": 0.2924,
+        "decision_time_p95_ms": 0.5659,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35158.257
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.02706,
+          "minimum_transport_reserve_margin_pct": 0.21102,
+          "minimum_swap_arrival_margin_pct": 0.02706,
+          "minimum_return_margin_pct": 2.94724,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14385,
+        "reservation_count": 3084,
+        "production_event_count": 2569,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261105,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.066251,
+      "kpi": {
+        "total_tons": 214660.0,
+        "completed_trips": 2563,
+        "truck_queue_min": 34063.004,
+        "load_queue_min": 19876.473,
+        "swap_queue_min": 14186.531,
+        "dispatch_hold_min": 752.3129999999956,
+        "minimum_soc_pct": 19.01,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.95539,
+        "mean_batch_window_min": 0.465838,
+        "decision_time_total_ms": 994.6334,
+        "decision_time_p50_ms": 0.8092,
+        "decision_time_p95_ms": 1.8254,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 5,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 34815.317
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 55,
+        "marginal_hold_cost": 470,
+        "shift_return_guard": 1,
+        "soc_urgency": 474
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00972,
+          "minimum_transport_reserve_margin_pct": 0.07842,
+          "minimum_swap_arrival_margin_pct": 0.00972,
+          "minimum_return_margin_pct": 2.73287,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16332,
+        "reservation_count": 3080,
+        "production_event_count": 2563,
+        "swap_event_count": 517,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261106,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.944544,
+      "kpi": {
+        "total_tons": 215900.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 35140.662,
+        "load_queue_min": 18591.322,
+        "swap_queue_min": 16549.34,
+        "dispatch_hold_min": 7.8679999999996255,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.152512,
+        "mean_batch_window_min": 0.002781,
+        "decision_time_total_ms": 1146.1604,
+        "decision_time_p50_ms": 0.3186,
+        "decision_time_p95_ms": 0.7746,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 1,
+        "post_assignment_repair_breakdown": {
+          "swap_recheck_infeasible->swap": 1
+        },
+        "combined_wait_min": 35148.53
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00446,
+          "minimum_transport_reserve_margin_pct": 0.03697,
+          "minimum_swap_arrival_margin_pct": 0.00446,
+          "minimum_return_margin_pct": 2.79386,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14753,
+        "reservation_count": 3089,
+        "production_event_count": 2573,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261106,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.634694,
+      "kpi": {
+        "total_tons": 215780.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 35720.391,
+        "load_queue_min": 18882.024,
+        "swap_queue_min": 16838.367,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032049,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1050.7189,
+        "decision_time_p50_ms": 0.2896,
+        "decision_time_p95_ms": 0.5598,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35720.391
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00325,
+          "minimum_transport_reserve_margin_pct": 0.09371,
+          "minimum_swap_arrival_margin_pct": 0.00325,
+          "minimum_return_margin_pct": 2.64516,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14424,
+        "reservation_count": 3088,
+        "production_event_count": 2573,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261106,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.934294,
+      "kpi": {
+        "total_tons": 214740.0,
+        "completed_trips": 2561,
+        "truck_queue_min": 35096.2,
+        "load_queue_min": 20366.375,
+        "swap_queue_min": 14729.825,
+        "dispatch_hold_min": 747.1380000000064,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.906679,
+        "mean_batch_window_min": 0.45925,
+        "decision_time_total_ms": 990.6988,
+        "decision_time_p50_ms": 0.7738,
+        "decision_time_p95_ms": 1.8152,
+        "post_assignment_rechecks": 3079,
+        "post_assignment_repairs": 2,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 2
+        },
+        "combined_wait_min": 35843.338
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 57,
+        "marginal_hold_cost": 487,
+        "soc_urgency": 478
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00274,
+          "minimum_transport_reserve_margin_pct": 0.02715,
+          "minimum_swap_arrival_margin_pct": 0.00274,
+          "minimum_return_margin_pct": 2.74738,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16306,
+        "reservation_count": 3077,
+        "production_event_count": 2561,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261107,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.83847,
+      "kpi": {
+        "total_tons": 216060.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 37144.244,
+        "load_queue_min": 18148.405,
+        "swap_queue_min": 18995.839,
+        "dispatch_hold_min": 7.771999999999101,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.147801,
+        "mean_batch_window_min": 0.00273,
+        "decision_time_total_ms": 1058.9094,
+        "decision_time_p50_ms": 0.3002,
+        "decision_time_p95_ms": 0.6958,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37152.016
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00522,
+          "minimum_transport_reserve_margin_pct": 0.03099,
+          "minimum_swap_arrival_margin_pct": 0.00522,
+          "minimum_return_margin_pct": 2.73918,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14708,
+        "reservation_count": 3084,
+        "production_event_count": 2571,
+        "swap_event_count": 513,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261107,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.540307,
+      "kpi": {
+        "total_tons": 215340.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 34078.759,
+        "load_queue_min": 17755.835,
+        "swap_queue_min": 16322.924,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.03207,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1061.672,
+        "decision_time_p50_ms": 0.2904,
+        "decision_time_p95_ms": 0.5599,
+        "post_assignment_rechecks": 3086,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34078.759
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00132,
+          "minimum_transport_reserve_margin_pct": 0.05259,
+          "minimum_swap_arrival_margin_pct": 0.00132,
+          "minimum_return_margin_pct": 2.7705,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14402,
+        "reservation_count": 3086,
+        "production_event_count": 2571,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261107,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.116114,
+      "kpi": {
+        "total_tons": 215620.0,
+        "completed_trips": 2561,
+        "truck_queue_min": 37363.681,
+        "load_queue_min": 20093.63,
+        "swap_queue_min": 17270.051,
+        "dispatch_hold_min": 755.208,
+        "minimum_soc_pct": 19.007,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.912924,
+        "mean_batch_window_min": 0.462057,
+        "decision_time_total_ms": 1008.4549,
+        "decision_time_p50_ms": 0.8072,
+        "decision_time_p95_ms": 1.9091,
+        "post_assignment_rechecks": 3081,
+        "post_assignment_repairs": 3,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 3
+        },
+        "combined_wait_min": 38118.889
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 56,
+        "marginal_hold_cost": 509,
+        "shift_return_guard": 1,
+        "soc_urgency": 470
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00677,
+          "minimum_transport_reserve_margin_pct": 0.20602,
+          "minimum_swap_arrival_margin_pct": 0.00677,
+          "minimum_return_margin_pct": 2.7007,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16309,
+        "reservation_count": 3078,
+        "production_event_count": 2561,
+        "swap_event_count": 517,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261108,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.588897,
+      "kpi": {
+        "total_tons": 215860.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 35805.963,
+        "load_queue_min": 18864.054,
+        "swap_queue_min": 16941.909,
+        "dispatch_hold_min": 7.981000000000112,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.155854,
+        "mean_batch_window_min": 0.002723,
+        "decision_time_total_ms": 1064.1217,
+        "decision_time_p50_ms": 0.3002,
+        "decision_time_p95_ms": 0.6967,
+        "post_assignment_rechecks": 3090,
+        "post_assignment_repairs": 1,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 1
+        },
+        "combined_wait_min": 35813.944
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.0031,
+          "minimum_transport_reserve_margin_pct": 0.08055,
+          "minimum_swap_arrival_margin_pct": 0.0031,
+          "minimum_return_margin_pct": 2.71059,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14758,
+        "reservation_count": 3089,
+        "production_event_count": 2573,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261108,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.807553,
+      "kpi": {
+        "total_tons": 215980.0,
+        "completed_trips": 2575,
+        "truck_queue_min": 35480.281,
+        "load_queue_min": 18966.795,
+        "swap_queue_min": 16513.486,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032018,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1077.4715,
+        "decision_time_p50_ms": 0.2913,
+        "decision_time_p95_ms": 0.5929,
+        "post_assignment_rechecks": 3091,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35480.281
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00318,
+          "minimum_transport_reserve_margin_pct": 0.0902,
+          "minimum_swap_arrival_margin_pct": 0.00318,
+          "minimum_return_margin_pct": 2.59809,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14460,
+        "reservation_count": 3091,
+        "production_event_count": 2575,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261108,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.990755,
+      "kpi": {
+        "total_tons": 214080.0,
+        "completed_trips": 2560,
+        "truck_queue_min": 33638.458,
+        "load_queue_min": 20297.627,
+        "swap_queue_min": 13340.831,
+        "dispatch_hold_min": 749.407000000003,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.938945,
+        "mean_batch_window_min": 0.463877,
+        "decision_time_total_ms": 997.1247,
+        "decision_time_p50_ms": 0.8117,
+        "decision_time_p95_ms": 1.855,
+        "post_assignment_rechecks": 3081,
+        "post_assignment_repairs": 4,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 3,
+          "transport_recheck_infeasible->swap": 1
+        },
+        "combined_wait_min": 34387.865
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 57,
+        "marginal_hold_cost": 483,
+        "soc_urgency": 474
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00074,
+          "minimum_transport_reserve_margin_pct": 0.03239,
+          "minimum_swap_arrival_margin_pct": 0.00074,
+          "minimum_return_margin_pct": 2.74639,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16320,
+        "reservation_count": 3077,
+        "production_event_count": 2560,
+        "swap_event_count": 517,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261109,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.720419,
+      "kpi": {
+        "total_tons": 216540.0,
+        "completed_trips": 2575,
+        "truck_queue_min": 37688.22,
+        "load_queue_min": 19298.728,
+        "swap_queue_min": 18389.492,
+        "dispatch_hold_min": 8.19199999999967,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.153651,
+        "mean_batch_window_min": 0.002886,
+        "decision_time_total_ms": 1068.3602,
+        "decision_time_p50_ms": 0.2995,
+        "decision_time_p95_ms": 0.7221,
+        "post_assignment_rechecks": 3092,
+        "post_assignment_repairs": 1,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 1
+        },
+        "combined_wait_min": 37696.412
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00329,
+          "minimum_transport_reserve_margin_pct": 0.07842,
+          "minimum_swap_arrival_margin_pct": 0.00329,
+          "minimum_return_margin_pct": 2.70642,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14790,
+        "reservation_count": 3091,
+        "production_event_count": 2575,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261109,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.867779,
+      "kpi": {
+        "total_tons": 216460.0,
+        "completed_trips": 2575,
+        "truck_queue_min": 37199.833,
+        "load_queue_min": 19299.94,
+        "swap_queue_min": 17899.893,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032039,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1108.6895,
+        "decision_time_p50_ms": 0.2995,
+        "decision_time_p95_ms": 0.6196,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37199.833
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00372,
+          "minimum_transport_reserve_margin_pct": 0.07671,
+          "minimum_swap_arrival_margin_pct": 0.00372,
+          "minimum_return_margin_pct": 2.60372,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14459,
+        "reservation_count": 3089,
+        "production_event_count": 2575,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261109,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.917484,
+      "kpi": {
+        "total_tons": 215660.0,
+        "completed_trips": 2563,
+        "truck_queue_min": 36842.361,
+        "load_queue_min": 21460.667,
+        "swap_queue_min": 15381.694,
+        "dispatch_hold_min": 749.9809999999994,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.959963,
+        "mean_batch_window_min": 0.461189,
+        "decision_time_total_ms": 976.502,
+        "decision_time_p50_ms": 0.7915,
+        "decision_time_p95_ms": 1.8257,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 5,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 37592.342
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 59,
+        "marginal_hold_cost": 451,
+        "soc_urgency": 483
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00061,
+          "minimum_transport_reserve_margin_pct": 0.26498,
+          "minimum_swap_arrival_margin_pct": 0.00061,
+          "minimum_return_margin_pct": 2.73016,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16368,
+        "reservation_count": 3079,
+        "production_event_count": 2563,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261110,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.741924,
+      "kpi": {
+        "total_tons": 215240.0,
+        "completed_trips": 2570,
+        "truck_queue_min": 34460.83,
+        "load_queue_min": 19431.23,
+        "swap_queue_min": 15029.6,
+        "dispatch_hold_min": 7.564999999999888,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.149405,
+        "mean_batch_window_min": 0.002598,
+        "decision_time_total_ms": 1074.768,
+        "decision_time_p50_ms": 0.2989,
+        "decision_time_p95_ms": 0.73,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34468.395
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00055,
+          "minimum_transport_reserve_margin_pct": 0.04599,
+          "minimum_swap_arrival_margin_pct": 0.00055,
+          "minimum_return_margin_pct": 2.74966,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14727,
+        "reservation_count": 3085,
+        "production_event_count": 2570,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261110,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.799747,
+      "kpi": {
+        "total_tons": 214300.0,
+        "completed_trips": 2567,
+        "truck_queue_min": 32976.43,
+        "load_queue_min": 17564.628,
+        "swap_queue_min": 15411.802,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032122,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1067.0875,
+        "decision_time_p50_ms": 0.29,
+        "decision_time_p95_ms": 0.569,
+        "post_assignment_rechecks": 3081,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 32976.43
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00053,
+          "minimum_transport_reserve_margin_pct": 0.12433,
+          "minimum_swap_arrival_margin_pct": 0.00053,
+          "minimum_return_margin_pct": 2.63539,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14384,
+        "reservation_count": 3081,
+        "production_event_count": 2567,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261110,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.940623,
+      "kpi": {
+        "total_tons": 214600.0,
+        "completed_trips": 2556,
+        "truck_queue_min": 36076.349,
+        "load_queue_min": 20389.237,
+        "swap_queue_min": 15687.112,
+        "dispatch_hold_min": 743.3310000000024,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.928901,
+        "mean_batch_window_min": 0.459541,
+        "decision_time_total_ms": 976.6643,
+        "decision_time_p50_ms": 0.7812,
+        "decision_time_p95_ms": 1.7704,
+        "post_assignment_rechecks": 3077,
+        "post_assignment_repairs": 5,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 36819.68
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 51,
+        "marginal_hold_cost": 487,
+        "shift_return_guard": 1,
+        "soc_urgency": 464
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00372,
+          "minimum_transport_reserve_margin_pct": 0.0527,
+          "minimum_swap_arrival_margin_pct": 0.00372,
+          "minimum_return_margin_pct": 3.1291,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16281,
+        "reservation_count": 3072,
+        "production_event_count": 2556,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261111,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.622829,
+      "kpi": {
+        "total_tons": 215940.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 36446.009,
+        "load_queue_min": 19510.603,
+        "swap_queue_min": 16935.406,
+        "dispatch_hold_min": 8.061000000000975,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.147748,
+        "mean_batch_window_min": 0.002801,
+        "decision_time_total_ms": 1058.1101,
+        "decision_time_p50_ms": 0.305,
+        "decision_time_p95_ms": 0.6868,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 36454.07
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.0053,
+          "minimum_transport_reserve_margin_pct": 0.09401,
+          "minimum_swap_arrival_margin_pct": 0.0053,
+          "minimum_return_margin_pct": 2.77613,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14726,
+        "reservation_count": 3085,
+        "production_event_count": 2571,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261111,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.750004,
+      "kpi": {
+        "total_tons": 215740.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 34645.057,
+        "load_queue_min": 18814.059,
+        "swap_queue_min": 15830.998,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.0,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032039,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1098.7084,
+        "decision_time_p50_ms": 0.2917,
+        "decision_time_p95_ms": 0.5652,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34645.057
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00047,
+          "minimum_transport_reserve_margin_pct": 0.05398,
+          "minimum_swap_arrival_margin_pct": 0.00047,
+          "minimum_return_margin_pct": 2.71003,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14435,
+        "reservation_count": 3089,
+        "production_event_count": 2573,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261111,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.003267,
+      "kpi": {
+        "total_tons": 215400.0,
+        "completed_trips": 2564,
+        "truck_queue_min": 36568.079,
+        "load_queue_min": 21800.512,
+        "swap_queue_min": 14767.567,
+        "dispatch_hold_min": 739.9110000000028,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.987782,
+        "mean_batch_window_min": 0.46047,
+        "decision_time_total_ms": 1017.7511,
+        "decision_time_p50_ms": 0.8269,
+        "decision_time_p95_ms": 1.9498,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 9,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 9
+        },
+        "combined_wait_min": 37307.99
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 48,
+        "marginal_hold_cost": 476,
+        "shift_return_guard": 1,
+        "soc_urgency": 450
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00522,
+          "minimum_transport_reserve_margin_pct": 0.07671,
+          "minimum_swap_arrival_margin_pct": 0.00522,
+          "minimum_return_margin_pct": 2.88874,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16364,
+        "reservation_count": 3079,
+        "production_event_count": 2564,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261112,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.532136,
+      "kpi": {
+        "total_tons": 216600.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 37665.966,
+        "load_queue_min": 19552.325,
+        "swap_queue_min": 18113.641,
+        "dispatch_hold_min": 7.722999999999281,
+        "minimum_soc_pct": 19.007,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.152567,
+        "mean_batch_window_min": 0.002676,
+        "decision_time_total_ms": 1046.8503,
+        "decision_time_p50_ms": 0.2971,
+        "decision_time_p95_ms": 0.6758,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37673.689
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00676,
+          "minimum_transport_reserve_margin_pct": 0.15079,
+          "minimum_swap_arrival_margin_pct": 0.00676,
+          "minimum_return_margin_pct": 2.69798,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14751,
+        "reservation_count": 3088,
+        "production_event_count": 2572,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261112,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.870321,
+      "kpi": {
+        "total_tons": 215840.0,
+        "completed_trips": 2578,
+        "truck_queue_min": 34488.988,
+        "load_queue_min": 20411.279,
+        "swap_queue_min": 14077.709,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.031987,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1082.2188,
+        "decision_time_p50_ms": 0.298,
+        "decision_time_p95_ms": 0.5688,
+        "post_assignment_rechecks": 3094,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34488.988
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00275,
+          "minimum_transport_reserve_margin_pct": 0.08319,
+          "minimum_swap_arrival_margin_pct": 0.00275,
+          "minimum_return_margin_pct": 2.70955,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14485,
+        "reservation_count": 3094,
+        "production_event_count": 2578,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261112,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.123354,
+      "kpi": {
+        "total_tons": 214620.0,
+        "completed_trips": 2561,
+        "truck_queue_min": 34629.129,
+        "load_queue_min": 20428.858,
+        "swap_queue_min": 14200.271,
+        "dispatch_hold_min": 749.6730000000026,
+        "minimum_soc_pct": 19.022,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.920037,
+        "mean_batch_window_min": 0.464102,
+        "decision_time_total_ms": 1018.0487,
+        "decision_time_p50_ms": 0.7788,
+        "decision_time_p95_ms": 1.8433,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 7,
+        "post_assignment_repair_breakdown": {
+          "swap_recheck_infeasible->return": 1,
+          "transport_recheck_infeasible->return": 6
+        },
+        "combined_wait_min": 35378.802
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 55,
+        "marginal_hold_cost": 488,
+        "soc_urgency": 487
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.02223,
+          "minimum_transport_reserve_margin_pct": 0.21201,
+          "minimum_swap_arrival_margin_pct": 0.02223,
+          "minimum_return_margin_pct": 2.75613,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16320,
+        "reservation_count": 3077,
+        "production_event_count": 2561,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261113,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.542198,
+      "kpi": {
+        "total_tons": 216660.0,
+        "completed_trips": 2575,
+        "truck_queue_min": 37724.212,
+        "load_queue_min": 21258.932,
+        "swap_queue_min": 16465.28,
+        "dispatch_hold_min": 7.6650000000008,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.153651,
+        "mean_batch_window_min": 0.002699,
+        "decision_time_total_ms": 1101.0334,
+        "decision_time_p50_ms": 0.3176,
+        "decision_time_p95_ms": 0.7369,
+        "post_assignment_rechecks": 3091,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37731.877
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00116,
+          "minimum_transport_reserve_margin_pct": 0.0902,
+          "minimum_swap_arrival_margin_pct": 0.00116,
+          "minimum_return_margin_pct": 2.60297,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14804,
+        "reservation_count": 3091,
+        "production_event_count": 2575,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261113,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 5.026521,
+      "kpi": {
+        "total_tons": 215920.0,
+        "completed_trips": 2568,
+        "truck_queue_min": 37020.065,
+        "load_queue_min": 17441.763,
+        "swap_queue_min": 19578.302,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032112,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1072.2176,
+        "decision_time_p50_ms": 0.2945,
+        "decision_time_p95_ms": 0.5725,
+        "post_assignment_rechecks": 3082,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 37020.065
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00309,
+          "minimum_transport_reserve_margin_pct": 0.17957,
+          "minimum_swap_arrival_margin_pct": 0.00309,
+          "minimum_return_margin_pct": 2.66302,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14377,
+        "reservation_count": 3082,
+        "production_event_count": 2568,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261113,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.169851,
+      "kpi": {
+        "total_tons": 214000.0,
+        "completed_trips": 2560,
+        "truck_queue_min": 32915.129,
+        "load_queue_min": 20727.846,
+        "swap_queue_min": 12187.283,
+        "dispatch_hold_min": 726.9799999999981,
+        "minimum_soc_pct": 19.038,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.856115,
+        "mean_batch_window_min": 0.440691,
+        "decision_time_total_ms": 987.789,
+        "decision_time_p50_ms": 0.7761,
+        "decision_time_p95_ms": 1.7888,
+        "post_assignment_rechecks": 3082,
+        "post_assignment_repairs": 6,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 6
+        },
+        "combined_wait_min": 33642.109
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 49,
+        "marginal_hold_cost": 517,
+        "soc_urgency": 485
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.03772,
+          "minimum_transport_reserve_margin_pct": 0.10773,
+          "minimum_swap_arrival_margin_pct": 0.03772,
+          "minimum_return_margin_pct": 2.7005,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16281,
+        "reservation_count": 3076,
+        "production_event_count": 2560,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261114,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.600974,
+      "kpi": {
+        "total_tons": 216080.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 36080.69,
+        "load_queue_min": 19374.991,
+        "swap_queue_min": 16705.699,
+        "dispatch_hold_min": 7.887999999998581,
+        "minimum_soc_pct": 19.005,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.144293,
+        "mean_batch_window_min": 0.002741,
+        "decision_time_total_ms": 1091.5307,
+        "decision_time_p50_ms": 0.3044,
+        "decision_time_p95_ms": 0.7294,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 36088.578
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00531,
+          "minimum_transport_reserve_margin_pct": 0.12971,
+          "minimum_swap_arrival_margin_pct": 0.00531,
+          "minimum_return_margin_pct": 2.67846,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14738,
+        "reservation_count": 3088,
+        "production_event_count": 2572,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261114,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.872935,
+      "kpi": {
+        "total_tons": 215660.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 35982.96,
+        "load_queue_min": 17916.478,
+        "swap_queue_min": 18066.482,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.016,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.03208,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1049.4201,
+        "decision_time_p50_ms": 0.2882,
+        "decision_time_p95_ms": 0.5602,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35982.96
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01585,
+          "minimum_transport_reserve_margin_pct": 0.28124,
+          "minimum_swap_arrival_margin_pct": 0.01585,
+          "minimum_return_margin_pct": 2.65886,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14391,
+        "reservation_count": 3085,
+        "production_event_count": 2571,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261114,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.917647,
+      "kpi": {
+        "total_tons": 213220.0,
+        "completed_trips": 2557,
+        "truck_queue_min": 31891.813,
+        "load_queue_min": 20415.759,
+        "swap_queue_min": 11476.054,
+        "dispatch_hold_min": 752.3610000000031,
+        "minimum_soc_pct": 19.002,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.891621,
+        "mean_batch_window_min": 0.454569,
+        "decision_time_total_ms": 1024.3861,
+        "decision_time_p50_ms": 0.794,
+        "decision_time_p95_ms": 1.8832,
+        "post_assignment_rechecks": 3086,
+        "post_assignment_repairs": 11,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 11
+        },
+        "combined_wait_min": 32644.174
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 53,
+        "marginal_hold_cost": 500,
+        "soc_urgency": 485
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00199,
+          "minimum_transport_reserve_margin_pct": 0.03208,
+          "minimum_swap_arrival_margin_pct": 0.00199,
+          "minimum_return_margin_pct": 2.65345,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16295,
+        "reservation_count": 3075,
+        "production_event_count": 2557,
+        "swap_event_count": 518,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261115,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.602728,
+      "kpi": {
+        "total_tons": 215300.0,
+        "completed_trips": 2569,
+        "truck_queue_min": 35106.127,
+        "load_queue_min": 19053.866,
+        "swap_queue_min": 16052.261,
+        "dispatch_hold_min": 7.960999999999249,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.159869,
+        "mean_batch_window_min": 0.002788,
+        "decision_time_total_ms": 1067.1962,
+        "decision_time_p50_ms": 0.3033,
+        "decision_time_p95_ms": 0.7145,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35114.088
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00074,
+          "minimum_transport_reserve_margin_pct": 0.14827,
+          "minimum_swap_arrival_margin_pct": 0.00074,
+          "minimum_return_margin_pct": 2.78209,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14755,
+        "reservation_count": 3085,
+        "production_event_count": 2569,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261115,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.802034,
+      "kpi": {
+        "total_tons": 216060.0,
+        "completed_trips": 2573,
+        "truck_queue_min": 35995.137,
+        "load_queue_min": 19835.311,
+        "swap_queue_min": 16159.826,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032039,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1081.0558,
+        "decision_time_p50_ms": 0.2917,
+        "decision_time_p95_ms": 0.5799,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35995.137
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00411,
+          "minimum_transport_reserve_margin_pct": 0.0514,
+          "minimum_swap_arrival_margin_pct": 0.00411,
+          "minimum_return_margin_pct": 2.86745,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14435,
+        "reservation_count": 3089,
+        "production_event_count": 2573,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261115,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.955303,
+      "kpi": {
+        "total_tons": 214140.0,
+        "completed_trips": 2561,
+        "truck_queue_min": 33282.382,
+        "load_queue_min": 20804.187,
+        "swap_queue_min": 12478.195,
+        "dispatch_hold_min": 758.8219999999991,
+        "minimum_soc_pct": 19.008,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.952602,
+        "mean_batch_window_min": 0.478435,
+        "decision_time_total_ms": 983.6852,
+        "decision_time_p50_ms": 0.8089,
+        "decision_time_p95_ms": 1.8024,
+        "post_assignment_rechecks": 3082,
+        "post_assignment_repairs": 6,
+        "post_assignment_repair_breakdown": {
+          "swap_recheck_infeasible->swap": 1,
+          "transport_recheck_infeasible->return": 5
+        },
+        "combined_wait_min": 34041.204
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 51,
+        "marginal_hold_cost": 476,
+        "soc_urgency": 471
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.0077,
+          "minimum_transport_reserve_margin_pct": 0.09657,
+          "minimum_swap_arrival_margin_pct": 0.0077,
+          "minimum_return_margin_pct": 2.94632,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16328,
+        "reservation_count": 3077,
+        "production_event_count": 2561,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261116,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.755697,
+      "kpi": {
+        "total_tons": 215360.0,
+        "completed_trips": 2570,
+        "truck_queue_min": 35292.316,
+        "load_queue_min": 18873.868,
+        "swap_queue_min": 16418.448,
+        "dispatch_hold_min": 8.097000000000378,
+        "minimum_soc_pct": 19.008,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.15065,
+        "mean_batch_window_min": 0.002837,
+        "decision_time_total_ms": 1071.9161,
+        "decision_time_p50_ms": 0.3022,
+        "decision_time_p95_ms": 0.7002,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35300.413
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00772,
+          "minimum_transport_reserve_margin_pct": 0.21157,
+          "minimum_swap_arrival_margin_pct": 0.00772,
+          "minimum_return_margin_pct": 2.72928,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14718,
+        "reservation_count": 3085,
+        "production_event_count": 2570,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261116,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.80981,
+      "kpi": {
+        "total_tons": 215280.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 33944.498,
+        "load_queue_min": 19892.077,
+        "swap_queue_min": 14052.421,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032049,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1089.0664,
+        "decision_time_p50_ms": 0.2974,
+        "decision_time_p95_ms": 0.5932,
+        "post_assignment_rechecks": 3088,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 33944.498
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00266,
+          "minimum_transport_reserve_margin_pct": 0.16391,
+          "minimum_swap_arrival_margin_pct": 0.00266,
+          "minimum_return_margin_pct": 2.77021,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14437,
+        "reservation_count": 3088,
+        "production_event_count": 2572,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261116,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.973799,
+      "kpi": {
+        "total_tons": 214860.0,
+        "completed_trips": 2563,
+        "truck_queue_min": 35208.229,
+        "load_queue_min": 21409.885,
+        "swap_queue_min": 13798.344,
+        "dispatch_hold_min": 763.4850000000022,
+        "minimum_soc_pct": 19.013,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.99623,
+        "mean_batch_window_min": 0.476781,
+        "decision_time_total_ms": 987.1772,
+        "decision_time_p50_ms": 0.809,
+        "decision_time_p95_ms": 1.8433,
+        "post_assignment_rechecks": 3083,
+        "post_assignment_repairs": 4,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 4
+        },
+        "combined_wait_min": 35971.714
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 51,
+        "marginal_hold_cost": 464,
+        "soc_urgency": 463
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01302,
+          "minimum_transport_reserve_margin_pct": 0.06748,
+          "minimum_swap_arrival_margin_pct": 0.01302,
+          "minimum_return_margin_pct": 2.77437,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16358,
+        "reservation_count": 3079,
+        "production_event_count": 2563,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261117,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.403688,
+      "kpi": {
+        "total_tons": 215400.0,
+        "completed_trips": 2570,
+        "truck_queue_min": 35441.318,
+        "load_queue_min": 18659.845,
+        "swap_queue_min": 16781.473,
+        "dispatch_hold_min": 8.942000000001027,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.161561,
+        "mean_batch_window_min": 0.003173,
+        "decision_time_total_ms": 1054.9704,
+        "decision_time_p50_ms": 0.3075,
+        "decision_time_p95_ms": 0.7191,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 35450.26
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00375,
+          "minimum_transport_reserve_margin_pct": 0.02719,
+          "minimum_swap_arrival_margin_pct": 0.00375,
+          "minimum_return_margin_pct": 2.93491,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14751,
+        "reservation_count": 3085,
+        "production_event_count": 2570,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261117,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.851269,
+      "kpi": {
+        "total_tons": 216280.0,
+        "completed_trips": 2578,
+        "truck_queue_min": 36234.326,
+        "load_queue_min": 19026.733,
+        "swap_queue_min": 17207.593,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.011,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.031997,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1095.628,
+        "decision_time_p50_ms": 0.2928,
+        "decision_time_p95_ms": 0.5852,
+        "post_assignment_rechecks": 3093,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 36234.326
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01112,
+          "minimum_transport_reserve_margin_pct": 0.07671,
+          "minimum_swap_arrival_margin_pct": 0.01112,
+          "minimum_return_margin_pct": 2.73286,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14472,
+        "reservation_count": 3093,
+        "production_event_count": 2578,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261117,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.873529,
+      "kpi": {
+        "total_tons": 214860.0,
+        "completed_trips": 2559,
+        "truck_queue_min": 36027.558,
+        "load_queue_min": 20812.883,
+        "swap_queue_min": 15214.675,
+        "dispatch_hold_min": 725.5230000000029,
+        "minimum_soc_pct": 19.012,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.964519,
+        "mean_batch_window_min": 0.456007,
+        "decision_time_total_ms": 964.144,
+        "decision_time_p50_ms": 0.7862,
+        "decision_time_p95_ms": 1.8185,
+        "post_assignment_rechecks": 3079,
+        "post_assignment_repairs": 4,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 4
+        },
+        "combined_wait_min": 36753.081
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 51,
+        "marginal_hold_cost": 447,
+        "soc_urgency": 483
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01166,
+          "minimum_transport_reserve_margin_pct": 0.18814,
+          "minimum_swap_arrival_margin_pct": 0.01166,
+          "minimum_return_margin_pct": 2.63365,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16337,
+        "reservation_count": 3075,
+        "production_event_count": 2559,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261118,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.713583,
+      "kpi": {
+        "total_tons": 216320.0,
+        "completed_trips": 2574,
+        "truck_queue_min": 36585.131,
+        "load_queue_min": 19365.28,
+        "swap_queue_min": 17219.851,
+        "dispatch_hold_min": 7.465999999999287,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.142601,
+        "mean_batch_window_min": 0.002582,
+        "decision_time_total_ms": 1100.892,
+        "decision_time_p50_ms": 0.302,
+        "decision_time_p95_ms": 0.7003,
+        "post_assignment_rechecks": 3089,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 36592.597
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00106,
+          "minimum_transport_reserve_margin_pct": 0.16375,
+          "minimum_swap_arrival_margin_pct": 0.00106,
+          "minimum_return_margin_pct": 2.62032,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14723,
+        "reservation_count": 3089,
+        "production_event_count": 2574,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261118,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.736723,
+      "kpi": {
+        "total_tons": 216840.0,
+        "completed_trips": 2572,
+        "truck_queue_min": 38103.033,
+        "load_queue_min": 18852.456,
+        "swap_queue_min": 19250.577,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.009,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.03206,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1070.5571,
+        "decision_time_p50_ms": 0.2926,
+        "decision_time_p95_ms": 0.5668,
+        "post_assignment_rechecks": 3087,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 38103.033
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00915,
+          "minimum_transport_reserve_margin_pct": 0.18563,
+          "minimum_swap_arrival_margin_pct": 0.00915,
+          "minimum_return_margin_pct": 2.97026,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14415,
+        "reservation_count": 3087,
+        "production_event_count": 2572,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261118,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.685385,
+      "kpi": {
+        "total_tons": 214640.0,
+        "completed_trips": 2562,
+        "truck_queue_min": 34616.663,
+        "load_queue_min": 21001.338,
+        "swap_queue_min": 13615.325,
+        "dispatch_hold_min": 752.0659999999906,
+        "minimum_soc_pct": 19.001,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.966387,
+        "mean_batch_window_min": 0.468916,
+        "decision_time_total_ms": 935.9666,
+        "decision_time_p50_ms": 0.7728,
+        "decision_time_p95_ms": 1.658,
+        "post_assignment_rechecks": 3085,
+        "post_assignment_repairs": 8,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 8
+        },
+        "combined_wait_min": 35368.729
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 44,
+        "marginal_hold_cost": 486,
+        "soc_urgency": 466
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00063,
+          "minimum_transport_reserve_margin_pct": 0.04605,
+          "minimum_swap_arrival_margin_pct": 0.00063,
+          "minimum_return_margin_pct": 2.77071,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16348,
+        "reservation_count": 3077,
+        "production_event_count": 2562,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261119,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.481943,
+      "kpi": {
+        "total_tons": 215540.0,
+        "completed_trips": 2575,
+        "truck_queue_min": 34542.637,
+        "load_queue_min": 19762.058,
+        "swap_queue_min": 14780.579,
+        "dispatch_hold_min": 7.618000000000269,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.152818,
+        "mean_batch_window_min": 0.002652,
+        "decision_time_total_ms": 1043.0231,
+        "decision_time_p50_ms": 0.3024,
+        "decision_time_p95_ms": 0.6704,
+        "post_assignment_rechecks": 3091,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34550.255
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00318,
+          "minimum_transport_reserve_margin_pct": 0.08692,
+          "minimum_swap_arrival_margin_pct": 0.00318,
+          "minimum_return_margin_pct": 2.6886,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14780,
+        "reservation_count": 3091,
+        "production_event_count": 2575,
+        "swap_event_count": 516,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261119,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.681971,
+      "kpi": {
+        "total_tons": 215300.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 34552.83,
+        "load_queue_min": 17754.675,
+        "swap_queue_min": 16798.155,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.004,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.03207,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1069.0696,
+        "decision_time_p50_ms": 0.291,
+        "decision_time_p95_ms": 0.5621,
+        "post_assignment_rechecks": 3086,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34552.83
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00372,
+          "minimum_transport_reserve_margin_pct": 0.18912,
+          "minimum_swap_arrival_margin_pct": 0.00372,
+          "minimum_return_margin_pct": 2.75567,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14398,
+        "reservation_count": 3086,
+        "production_event_count": 2571,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261119,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 3.543478,
+      "kpi": {
+        "total_tons": 215220.0,
+        "completed_trips": 2561,
+        "truck_queue_min": 36349.556,
+        "load_queue_min": 20158.054,
+        "swap_queue_min": 16191.502,
+        "dispatch_hold_min": 751.4149999999979,
+        "minimum_soc_pct": 19.016,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.954419,
+        "mean_batch_window_min": 0.462457,
+        "decision_time_total_ms": 920.9387,
+        "decision_time_p50_ms": 0.7674,
+        "decision_time_p95_ms": 1.6335,
+        "post_assignment_rechecks": 3082,
+        "post_assignment_repairs": 6,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 6
+        },
+        "combined_wait_min": 37100.971
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 55,
+        "marginal_hold_cost": 466,
+        "soc_urgency": 471
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01579,
+          "minimum_transport_reserve_margin_pct": 0.19255,
+          "minimum_swap_arrival_margin_pct": 0.01579,
+          "minimum_return_margin_pct": 2.8034,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16321,
+        "reservation_count": 3076,
+        "production_event_count": 2561,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "fixed_0p050",
+      "seed": 20261120,
+      "config_hash": "1ab3a50e2067ba05bd8c35c17591a2db0c513b57a6eaddb32a287fa8d6d19f10",
+      "elapsed_sec": 4.509449,
+      "kpi": {
+        "total_tons": 216540.0,
+        "completed_trips": 2571,
+        "truck_queue_min": 38175.826,
+        "load_queue_min": 19364.74,
+        "swap_queue_min": 18811.086,
+        "dispatch_hold_min": 7.577999999999594,
+        "minimum_soc_pct": 19.007,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.141526,
+        "mean_batch_window_min": 0.00264,
+        "decision_time_total_ms": 1050.4949,
+        "decision_time_p50_ms": 0.2986,
+        "decision_time_p95_ms": 0.6851,
+        "post_assignment_rechecks": 3086,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 38183.404
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.00709,
+          "minimum_transport_reserve_margin_pct": 0.03239,
+          "minimum_swap_arrival_margin_pct": 0.00709,
+          "minimum_return_margin_pct": 2.75488,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14723,
+        "reservation_count": 3086,
+        "production_event_count": 2571,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "zero_wait",
+      "seed": 20261120,
+      "config_hash": "60a4cf8dddc2ef4f81bf0591943becc0b48bf40629a1d8377cb46f7bdc03da66",
+      "elapsed_sec": 4.400662,
+      "kpi": {
+        "total_tons": 215060.0,
+        "completed_trips": 2569,
+        "truck_queue_min": 34177.752,
+        "load_queue_min": 17438.003,
+        "swap_queue_min": 16739.749,
+        "dispatch_hold_min": 0.0,
+        "minimum_soc_pct": 19.01,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 1.032091,
+        "mean_batch_window_min": 0.0,
+        "decision_time_total_ms": 1020.6214,
+        "decision_time_p50_ms": 0.2855,
+        "decision_time_p95_ms": 0.5324,
+        "post_assignment_rechecks": 3084,
+        "post_assignment_repairs": 0,
+        "post_assignment_repair_breakdown": {},
+        "combined_wait_min": 34177.752
+      },
+      "trigger_counts": {},
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.01007,
+          "minimum_transport_reserve_margin_pct": 0.04414,
+          "minimum_swap_arrival_margin_pct": 0.01007,
+          "minimum_return_margin_pct": 3.27669,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 14386,
+        "reservation_count": 3084,
+        "production_event_count": 2569,
+        "swap_event_count": 515,
+        "return_event_count": 100
+      }
+    },
+    {
+      "policy": "adaptive",
+      "seed": 20261120,
+      "config_hash": "9dc029751185482973d80d471793153cde075c6b73d3f30c4a5d8fc4d3855e7b",
+      "elapsed_sec": 4.011497,
+      "kpi": {
+        "total_tons": 214140.0,
+        "completed_trips": 2555,
+        "truck_queue_min": 35246.861,
+        "load_queue_min": 19978.032,
+        "swap_queue_min": 15268.829,
+        "dispatch_hold_min": 741.9649999999999,
+        "minimum_soc_pct": 19.003,
+        "hard_constraint_violations": 0,
+        "low_soc_events": 0,
+        "unreturned_trucks": 0,
+        "timeline_overlap_min": 0.0,
+        "time_accounting_error_min": -0.0,
+        "mean_batch_size": 2.896709,
+        "mean_batch_window_min": 0.461977,
+        "decision_time_total_ms": 973.6906,
+        "decision_time_p50_ms": 0.7717,
+        "decision_time_p95_ms": 1.7776,
+        "post_assignment_rechecks": 3072,
+        "post_assignment_repairs": 3,
+        "post_assignment_repair_breakdown": {
+          "transport_recheck_infeasible->return": 3
+        },
+        "combined_wait_min": 35988.826
+      },
+      "trigger_counts": {
+        "adaptive_window_limit": 48,
+        "marginal_hold_cost": 496,
+        "soc_urgency": 470
+      },
+      "audit": {
+        "passed": true,
+        "violation_count": 0,
+        "margins": {
+          "minimum_soc_pct": 19.0031,
+          "minimum_transport_reserve_margin_pct": 0.17958,
+          "minimum_swap_arrival_margin_pct": 0.0031,
+          "minimum_return_margin_pct": 2.86819,
+          "minimum_resource_gap_min": 0.0,
+          "minimum_pack_ready_margin_min": -0.0
+        },
+        "trace_count": 16221,
+        "reservation_count": 3069,
+        "production_event_count": 2555,
+        "swap_event_count": 514,
+        "return_event_count": 100
+      }
+    }
+  ],
+  "solver_backend_proof": {
+    "required_backend": "ortools_min_cost_flow",
+    "ortools_version": "9.15.6755",
+    "python_version": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "python_executable": "python.exe",
+    "actual_primary_backend": "ortools_min_cost_flow",
+    "backend_call_counts": {
+      "ortools_min_cost_flow": 139002
+    },
+    "fallback_backend_calls_total": 0
+  },
+  "elapsed_sec": 269.21747,
+  "robust_confirmation_diagnostics": {
+    "adaptive_minus_fixed_0p050": {
+      "n": 20,
+      "mean": -1040.0,
+      "paired_sd": 947.9284894192344,
+      "ci95_low": -1483.6441892175276,
+      "ci95_high": -596.3558107824724,
+      "ci_method": "marginal paired Student's t interval, df=19",
+      "bootstrap_seed": 20261201,
+      "bootstrap_replicates": 20000,
+      "bootstrap_percentile_ci95_low": -1443.0,
+      "bootstrap_percentile_ci95_high": -642.0,
+      "exact_sign_flip_two_sided_p": 7.62939453125e-05,
+      "positive_pairs": 1,
+      "zero_pairs": 0,
+      "minimum_difference": -2860.0,
+      "maximum_difference": 1020.0
+    },
+    "adaptive_minus_zero_wait": {
+      "n": 20,
+      "mean": -1007.0,
+      "paired_sd": 854.1237430378883,
+      "ci95_low": -1406.7422165290552,
+      "ci95_high": -607.2577834709448,
+      "ci_method": "marginal paired Student's t interval, df=19",
+      "bootstrap_seed": 20261202,
+      "bootstrap_replicates": 20000,
+      "bootstrap_percentile_ci95_low": -1375.0,
+      "bootstrap_percentile_ci95_high": -640.0,
+      "exact_sign_flip_two_sided_p": 6.67572021484375e-05,
+      "positive_pairs": 3,
+      "zero_pairs": 0,
+      "minimum_difference": -2440.0,
+      "maximum_difference": 300.0
+    }
+  }
+}
