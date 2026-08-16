@@ -8523,5 +8523,916 @@
     ],
     "all_runs_safe": false,
     "all_audits_passed": false
+  },
+  "robust_policy": {
+    "protocol": {
+      "policy": "layer12_robust (DR-SS-AMBC)",
+      "config": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\real_mine_reconstruction\\configs\\layer12_robust_trained_v2.json",
+      "config_hash": "df17b93ff0aa017ddf9b3509d9a65080d839f7481bd5bee0175193b6ef6b5bc1",
+      "confirmation_seeds": [
+        20272901,
+        20272902,
+        20272903,
+        20272904,
+        20272905,
+        20272906,
+        20272907,
+        20272908,
+        20272909,
+        20272910,
+        20272911,
+        20272912,
+        20272913,
+        20272914,
+        20272915,
+        20272916,
+        20272917,
+        20272918,
+        20272919,
+        20272920
+      ],
+      "table8_seeds": [
+        20260901,
+        20260902,
+        20260903,
+        20260904,
+        20260905,
+        20260906,
+        20260907,
+        20260908,
+        20260909,
+        20260910,
+        20260911,
+        20260912,
+        20260913,
+        20260914,
+        20260915,
+        20260916,
+        20260917,
+        20260918,
+        20260919,
+        20260920
+      ],
+      "ablation_seeds": [
+        20273001,
+        20273002,
+        20273003,
+        20273004,
+        20273005,
+        20273006,
+        20273007,
+        20273008,
+        20273009,
+        20273010,
+        20273011,
+        20273012,
+        20273013,
+        20273014,
+        20273015,
+        20273016,
+        20273017,
+        20273018,
+        20273019,
+        20273020
+      ],
+      "training_seeds": {
+        "nominal": [
+          20272701,
+          20272702,
+          20272703
+        ],
+        "mild": [
+          20272704,
+          20272705,
+          20272706
+        ],
+        "moderate": [
+          20272707,
+          20272708,
+          20272709
+        ],
+        "compound_severe": [
+          20272710,
+          20272711,
+          20272712
+        ]
+      },
+      "selection_seeds": {
+        "nominal": [
+          20272801,
+          20272802
+        ],
+        "mild": [
+          20272803,
+          20272804
+        ],
+        "moderate": [
+          20272805,
+          20272806
+        ],
+        "compound_severe": [
+          20272807,
+          20272808
+        ]
+      },
+      "solver_backend": "ortools_min_cost_flow"
+    },
+    "confirmation": {
+      "summaries": {
+        "fixed_0p050": {
+          "run_count": 20,
+          "total_tons_mean": 215738.0,
+          "completed_trips_mean": 2571.4,
+          "truck_queue_min_mean": 35776.52005,
+          "load_queue_min_mean": 19450.35925,
+          "swap_queue_min_mean": 16326.1608,
+          "dispatch_hold_min_mean": 8.1516,
+          "minimum_soc_pct_mean": 19.0084,
+          "decision_time_total_ms_mean": 3819.49748,
+          "decision_time_p50_ms_mean": 0.889105,
+          "decision_time_p95_ms_mean": 3.538245,
+          "mean_batch_size_mean": 1.151786,
+          "mean_batch_window_min_mean": 0.002841,
+          "batch_count_mean": 2770.9,
+          "post_assignment_repairs_mean": 0.4,
+          "hard_constraint_violations_mean": 0.0,
+          "low_soc_events_mean": 0.0,
+          "unreturned_trucks_mean": 0.0,
+          "timeline_overlap_min_mean": 0.0,
+          "time_accounting_error_min_mean": 0.0,
+          "elapsed_sec_mean": 17.610718,
+          "all_safe": true,
+          "all_audits_passed": true
+        },
+        "zero_wait": {
+          "run_count": 20,
+          "total_tons_mean": 215714.0,
+          "completed_trips_mean": 2572.2,
+          "truck_queue_min_mean": 35636.86805,
+          "load_queue_min_mean": 19101.1073,
+          "swap_queue_min_mean": 16535.76075,
+          "dispatch_hold_min_mean": 0.0,
+          "minimum_soc_pct_mean": 19.00705,
+          "decision_time_total_ms_mean": 3880.674705,
+          "decision_time_p50_ms_mean": 0.858685,
+          "decision_time_p95_ms_mean": 3.314205,
+          "mean_batch_size_mean": 1.032058,
+          "mean_batch_window_min_mean": 0.0,
+          "batch_count_mean": 3092.2,
+          "post_assignment_repairs_mean": 0.0,
+          "hard_constraint_violations_mean": 0.0,
+          "low_soc_events_mean": 0.0,
+          "unreturned_trucks_mean": 0.0,
+          "timeline_overlap_min_mean": 0.0,
+          "time_accounting_error_min_mean": 0.0,
+          "elapsed_sec_mean": 19.008647,
+          "all_safe": true,
+          "all_audits_passed": true
+        },
+        "adaptive_analytic": {
+          "run_count": 20,
+          "total_tons_mean": 214573.0,
+          "completed_trips_mean": 2559.65,
+          "truck_queue_min_mean": 34803.908,
+          "load_queue_min_mean": 20712.37185,
+          "swap_queue_min_mean": 14091.53615,
+          "dispatch_hold_min_mean": 747.30165,
+          "minimum_soc_pct_mean": 19.00675,
+          "decision_time_total_ms_mean": 3909.15929,
+          "decision_time_p50_ms_mean": 2.85466,
+          "decision_time_p95_ms_mean": 8.568765,
+          "mean_batch_size_mean": 2.934935,
+          "mean_batch_window_min_mean": 0.463488,
+          "batch_count_mean": 1086.1,
+          "post_assignment_repairs_mean": 5.8,
+          "hard_constraint_violations_mean": 0.0,
+          "low_soc_events_mean": 0.0,
+          "unreturned_trucks_mean": 0.0,
+          "timeline_overlap_min_mean": 0.0,
+          "time_accounting_error_min_mean": 0.0,
+          "elapsed_sec_mean": 16.217755,
+          "all_safe": true,
+          "all_audits_passed": true
+        },
+        "robust_trained": {
+          "run_count": 20,
+          "total_tons_mean": 215673.0,
+          "completed_trips_mean": 2572.15,
+          "truck_queue_min_mean": 35481.61745,
+          "load_queue_min_mean": 19182.1795,
+          "swap_queue_min_mean": 16299.43795,
+          "dispatch_hold_min_mean": 1.29195,
+          "minimum_soc_pct_mean": 19.01105,
+          "decision_time_total_ms_mean": 4989.025765,
+          "decision_time_p50_ms_mean": 1.155495,
+          "decision_time_p95_ms_mean": 4.024185,
+          "mean_batch_size_mean": 1.077776,
+          "mean_batch_window_min_mean": 0.000431,
+          "batch_count_mean": 2961.4,
+          "post_assignment_repairs_mean": 0.2,
+          "hard_constraint_violations_mean": 0.0,
+          "low_soc_events_mean": 0.0,
+          "unreturned_trucks_mean": 0.0,
+          "timeline_overlap_min_mean": 0.0,
+          "time_accounting_error_min_mean": 0.0,
+          "elapsed_sec_mean": 19.707764,
+          "all_safe": true,
+          "all_audits_passed": true
+        }
+      },
+      "paired_comparisons": {
+        "robust_minus_fixed_0p050": {
+          "total_tons": {
+            "mean": -65.0,
+            "sd": 1193.98272,
+            "ci95_low": -623.797775,
+            "ci95_high": 493.797775
+          },
+          "completed_trips": {
+            "mean": 0.75,
+            "sd": 3.338373,
+            "ci95_low": -0.812398,
+            "ci95_high": 2.312398
+          },
+          "truck_queue_min": {
+            "mean": -294.9026,
+            "sd": 2307.867147,
+            "ci95_low": -1375.011219,
+            "ci95_high": 785.206019
+          },
+          "dispatch_hold_min": {
+            "mean": -6.85965,
+            "sd": 0.925161,
+            "ci95_low": -7.292636,
+            "ci95_high": -6.426664
+          },
+          "minimum_soc_pct": {
+            "mean": 0.00265,
+            "sd": 0.018451,
+            "ci95_low": -0.005985,
+            "ci95_high": 0.011285
+          },
+          "decision_time_total_ms": {
+            "mean": 1169.528285,
+            "sd": 1318.759964,
+            "ci95_low": 552.333311,
+            "ci95_high": 1786.723259
+          },
+          "decision_time_p50_ms": {
+            "mean": 0.26639,
+            "sd": 0.215086,
+            "ci95_low": 0.165727,
+            "ci95_high": 0.367053
+          },
+          "decision_time_p95_ms": {
+            "mean": 0.48594,
+            "sd": 1.492611,
+            "ci95_low": -0.212619,
+            "ci95_high": 1.184499
+          },
+          "mean_batch_size": {
+            "mean": -0.074009,
+            "sd": 0.008334,
+            "ci95_low": -0.07791,
+            "ci95_high": -0.070109
+          },
+          "batch_count": {
+            "mean": 190.5,
+            "sd": 19.640184,
+            "ci95_low": 181.308166,
+            "ci95_high": 199.691834
+          }
+        },
+        "robust_minus_zero_wait": {
+          "total_tons": {
+            "mean": -41.0,
+            "sd": 995.727187,
+            "ci95_low": -507.011884,
+            "ci95_high": 425.011884
+          },
+          "completed_trips": {
+            "mean": -0.05,
+            "sd": 3.136794,
+            "ci95_low": -1.518056,
+            "ci95_high": 1.418056
+          },
+          "truck_queue_min": {
+            "mean": -155.2506,
+            "sd": 2200.71631,
+            "ci95_low": -1185.211383,
+            "ci95_high": 874.710183
+          },
+          "dispatch_hold_min": {
+            "mean": 1.29195,
+            "sd": 0.08656,
+            "ci95_low": 1.251439,
+            "ci95_high": 1.332461
+          },
+          "minimum_soc_pct": {
+            "mean": 0.004,
+            "sd": 0.01662,
+            "ci95_low": -0.003778,
+            "ci95_high": 0.011778
+          },
+          "decision_time_total_ms": {
+            "mean": 1108.35106,
+            "sd": 994.815546,
+            "ci95_low": 642.765835,
+            "ci95_high": 1573.936285
+          },
+          "decision_time_p50_ms": {
+            "mean": 0.29681,
+            "sd": 0.201586,
+            "ci95_low": 0.202465,
+            "ci95_high": 0.391155
+          },
+          "decision_time_p95_ms": {
+            "mean": 0.70998,
+            "sd": 1.134997,
+            "ci95_low": 0.178788,
+            "ci95_high": 1.241172
+          },
+          "mean_batch_size": {
+            "mean": 0.045719,
+            "sd": 0.002326,
+            "ci95_low": 0.04463,
+            "ci95_high": 0.046807
+          },
+          "batch_count": {
+            "mean": -130.8,
+            "sd": 6.909947,
+            "ci95_low": -134.033935,
+            "ci95_high": -127.566065
+          }
+        },
+        "robust_minus_analytic": {
+          "total_tons": {
+            "mean": 1100.0,
+            "sd": 1156.109629,
+            "ci95_low": 558.927271,
+            "ci95_high": 1641.072729
+          },
+          "completed_trips": {
+            "mean": 12.5,
+            "sd": 4.673554,
+            "ci95_low": 10.312723,
+            "ci95_high": 14.687277
+          },
+          "truck_queue_min": {
+            "mean": 677.70945,
+            "sd": 2465.00853,
+            "ci95_low": -475.94316,
+            "ci95_high": 1831.36206
+          },
+          "dispatch_hold_min": {
+            "mean": -746.0097,
+            "sd": 15.195982,
+            "ci95_low": -753.121596,
+            "ci95_high": -738.897804
+          },
+          "minimum_soc_pct": {
+            "mean": 0.0043,
+            "sd": 0.017889,
+            "ci95_low": -0.004072,
+            "ci95_high": 0.012672
+          },
+          "decision_time_total_ms": {
+            "mean": 1079.866475,
+            "sd": 1437.650171,
+            "ci95_low": 407.029504,
+            "ci95_high": 1752.703446
+          },
+          "decision_time_p50_ms": {
+            "mean": -1.699165,
+            "sd": 0.729414,
+            "ci95_low": -2.040539,
+            "ci95_high": -1.357791
+          },
+          "decision_time_p95_ms": {
+            "mean": -4.54458,
+            "sd": 2.848018,
+            "ci95_low": -5.877486,
+            "ci95_high": -3.211674
+          },
+          "mean_batch_size": {
+            "mean": -1.857158,
+            "sd": 0.026536,
+            "ci95_low": -1.869577,
+            "ci95_high": -1.844739
+          },
+          "batch_count": {
+            "mean": 1875.3,
+            "sd": 13.143339,
+            "ci95_low": 1869.148765,
+            "ci95_high": 1881.451235
+          }
+        },
+        "fixed_0p050_minus_zero_wait": {
+          "total_tons": {
+            "mean": 24.0,
+            "sd": 979.249982,
+            "ci95_low": -434.30036,
+            "ci95_high": 482.30036
+          },
+          "completed_trips": {
+            "mean": -0.8,
+            "sd": 3.019237,
+            "ci95_low": -2.213038,
+            "ci95_high": 0.613038
+          },
+          "truck_queue_min": {
+            "mean": 139.652,
+            "sd": 1842.420229,
+            "ci95_low": -722.622057,
+            "ci95_high": 1001.926057
+          },
+          "dispatch_hold_min": {
+            "mean": 8.1516,
+            "sd": 0.947282,
+            "ci95_low": 7.708261,
+            "ci95_high": 8.594939
+          },
+          "minimum_soc_pct": {
+            "mean": 0.00135,
+            "sd": 0.007748,
+            "ci95_low": -0.002276,
+            "ci95_high": 0.004976
+          },
+          "decision_time_total_ms": {
+            "mean": -61.177225,
+            "sd": 1225.763897,
+            "ci95_low": -634.84896,
+            "ci95_high": 512.49451
+          },
+          "decision_time_p50_ms": {
+            "mean": 0.03042,
+            "sd": 0.060212,
+            "ci95_low": 0.00224,
+            "ci95_high": 0.0586
+          },
+          "decision_time_p95_ms": {
+            "mean": 0.22404,
+            "sd": 1.450947,
+            "ci95_low": -0.45502,
+            "ci95_high": 0.9031
+          },
+          "mean_batch_size": {
+            "mean": 0.119728,
+            "sd": 0.008794,
+            "ci95_low": 0.115612,
+            "ci95_high": 0.123844
+          },
+          "batch_count": {
+            "mean": -321.3,
+            "sd": 19.997631,
+            "ci95_low": -330.659124,
+            "ci95_high": -311.940876
+          }
+        }
+      },
+      "behavior_gate": {
+        "all_safe": true,
+        "score_event_total": 19,
+        "score_activity": true,
+        "shaping_context_deviation": 0.003346,
+        "shaping_identity_deviation": 0.104708,
+        "contextual_activity": false,
+        "identity_activity": true,
+        "nominal_shape_mean": [
+          0.060546,
+          -0.103276,
+          0.125443
+        ],
+        "severe_shape_mean": [
+          0.057867,
+          -0.10059,
+          0.127059
+        ],
+        "eta_pred_mean_min": 0.339298,
+        "passed": true
+      },
+      "all_safe": true,
+      "all_audits_passed": true
+    },
+    "table8_rerun": {
+      "policy_means": {
+        "nominal": {
+          "rolling": {
+            "mean": 203967.0,
+            "sd": 680.13234,
+            "ci95_low": 203648.690169,
+            "ci95_high": 204285.309831
+          },
+          "layer11_refined": {
+            "mean": 213624.0,
+            "sd": 658.726043,
+            "ci95_low": 213315.708564,
+            "ci95_high": 213932.291436
+          },
+          "fixed_0p050": {
+            "mean": 215645.0,
+            "sd": 799.759832,
+            "ci95_low": 215270.703113,
+            "ci95_high": 216019.296887
+          },
+          "fixed_0p430": {
+            "mean": 215417.0,
+            "sd": 724.03184,
+            "ci95_low": 215078.144693,
+            "ci95_high": 215755.855307
+          },
+          "layer12_robust": {
+            "mean": 215470.0,
+            "sd": 779.216881,
+            "ci95_low": 215105.317453,
+            "ci95_high": 215834.682547
+          }
+        },
+        "mild": {
+          "rolling": {
+            "mean": 203445.0,
+            "sd": 708.946587,
+            "ci95_low": 203113.204767,
+            "ci95_high": 203776.795233
+          },
+          "layer11_refined": {
+            "mean": 212767.0,
+            "sd": 601.481504,
+            "ci95_low": 212485.499673,
+            "ci95_high": 213048.500327
+          },
+          "fixed_0p050": {
+            "mean": 214738.0,
+            "sd": 601.083233,
+            "ci95_low": 214456.686069,
+            "ci95_high": 215019.313931
+          },
+          "fixed_0p430": {
+            "mean": 214574.0,
+            "sd": 734.477258,
+            "ci95_low": 214230.256116,
+            "ci95_high": 214917.743884
+          },
+          "layer12_robust": {
+            "mean": 214744.0,
+            "sd": 930.661338,
+            "ci95_low": 214308.439689,
+            "ci95_high": 215179.560311
+          }
+        },
+        "moderate": {
+          "rolling": {
+            "mean": 201843.0,
+            "sd": 1279.017304,
+            "ci95_low": 201244.405053,
+            "ci95_high": 202441.594947
+          },
+          "layer11_refined": {
+            "mean": 211002.0,
+            "sd": 910.359096,
+            "ci95_low": 210575.941374,
+            "ci95_high": 211428.058626
+          },
+          "fixed_0p050": {
+            "mean": 212977.0,
+            "sd": 1163.556707,
+            "ci95_low": 212432.441952,
+            "ci95_high": 213521.558048
+          },
+          "fixed_0p430": {
+            "mean": 212567.0,
+            "sd": 1014.054395,
+            "ci95_low": 212092.41077,
+            "ci95_high": 213041.58923
+          },
+          "layer12_robust": {
+            "mean": 212849.0,
+            "sd": 886.138281,
+            "ci95_low": 212434.276997,
+            "ci95_high": 213263.723003
+          }
+        },
+        "compound_severe": {
+          "rolling": {
+            "mean": 179300.0,
+            "sd": 1139.547463,
+            "ci95_low": 178766.678557,
+            "ci95_high": 179833.321443
+          },
+          "layer11_refined": {
+            "mean": 177261.0,
+            "sd": 4600.331681,
+            "ci95_low": 175107.991364,
+            "ci95_high": 179414.008636
+          },
+          "fixed_0p050": {
+            "mean": 183834.0,
+            "sd": 3086.787463,
+            "ci95_low": 182389.34763,
+            "ci95_high": 185278.65237
+          },
+          "fixed_0p430": {
+            "mean": 181967.0,
+            "sd": 3844.36854,
+            "ci95_low": 180167.79089,
+            "ci95_high": 183766.20911
+          },
+          "layer12_robust": {
+            "mean": 182869.0,
+            "sd": 3605.308805,
+            "ci95_low": 181181.673622,
+            "ci95_high": 184556.326378
+          }
+        }
+      },
+      "robust_minus_fixed_0p050": {
+        "nominal": {
+          "mean": -175.0,
+          "sd": 1133.74786,
+          "ci95_low": -705.607161,
+          "ci95_high": 355.607161
+        },
+        "mild": {
+          "mean": 6.0,
+          "sd": 1247.348345,
+          "ci95_low": -577.773507,
+          "ci95_high": 589.773507
+        },
+        "moderate": {
+          "mean": -128.0,
+          "sd": 1047.370643,
+          "ci95_low": -618.181621,
+          "ci95_high": 362.181621
+        },
+        "compound_severe": {
+          "mean": -965.0,
+          "sd": 3985.224685,
+          "ci95_low": -2830.131421,
+          "ci95_high": 900.131421
+        }
+      },
+      "robust_minus_fixed_0p430": {
+        "nominal": {
+          "mean": -228.0,
+          "sd": 1141.474577,
+          "ci95_low": -762.223355,
+          "ci95_high": 306.223355
+        },
+        "mild": {
+          "mean": -164.0,
+          "sd": 988.131677,
+          "ci95_low": -626.457097,
+          "ci95_high": 298.457097
+        },
+        "moderate": {
+          "mean": -410.0,
+          "sd": 1031.126109,
+          "ci95_low": -892.57899,
+          "ci95_high": 72.57899
+        },
+        "compound_severe": {
+          "mean": -1867.0,
+          "sd": 3811.971585,
+          "ci95_low": -3651.046959,
+          "ci95_high": -82.953041
+        }
+      },
+      "safe_rates": {
+        "nominal": {
+          "rolling": 1,
+          "layer11_refined": 1,
+          "fixed_0p050": 1,
+          "fixed_0p430": 1,
+          "layer12_robust": 1
+        },
+        "mild": {
+          "rolling": 1,
+          "layer11_refined": 1,
+          "fixed_0p050": 1,
+          "fixed_0p430": 1,
+          "layer12_robust": 1
+        },
+        "moderate": {
+          "rolling": 1,
+          "layer11_refined": 1,
+          "fixed_0p050": 1,
+          "fixed_0p430": 1,
+          "layer12_robust": 1
+        },
+        "compound_severe": {
+          "rolling": 1,
+          "layer11_refined": 1,
+          "fixed_0p050": 1,
+          "fixed_0p430": 1,
+          "layer12_robust": 1
+        }
+      }
+    },
+    "ablation": {
+      "nominal": {
+        "variants": {
+          "full": {
+            "tons": {
+              "mean": 215545.0,
+              "sd": 752.48011,
+              "ci95_low": 215192.830572,
+              "ci95_high": 215897.169428
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2932.734
+          },
+          "oracle_gap": {
+            "tons": {
+              "mean": 215545.0,
+              "sd": 752.48011,
+              "ci95_low": 215192.830572,
+              "ci95_high": 215897.169428
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2921.069
+          },
+          "no_shaping": {
+            "tons": {
+              "mean": 215667.0,
+              "sd": 810.802721,
+              "ci95_low": 215287.534913,
+              "ci95_high": 216046.465087
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2460.248
+          },
+          "oracle_no_shape": {
+            "tons": {
+              "mean": 215667.0,
+              "sd": 810.802721,
+              "ci95_low": 215287.534913,
+              "ci95_high": 216046.465087
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2494.132
+          }
+        },
+        "delta_vs_full": {
+          "oracle_gap": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "no_shaping": {
+            "mean": 122.0,
+            "sd": 1151.966739,
+            "ci95_low": -417.133808,
+            "ci95_high": 661.133808
+          },
+          "oracle_no_shape": {
+            "mean": 122.0,
+            "sd": 1151.966739,
+            "ci95_low": -417.133808,
+            "ci95_high": 661.133808
+          }
+        }
+      },
+      "compound_severe": {
+        "variants": {
+          "full": {
+            "tons": {
+              "mean": 185109.0,
+              "sd": 3099.72138,
+              "ci95_low": 183658.294407,
+              "ci95_high": 186559.705593
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2743.863
+          },
+          "oracle_gap": {
+            "tons": {
+              "mean": 185109.0,
+              "sd": 3099.72138,
+              "ci95_low": 183658.294407,
+              "ci95_high": 186559.705593
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2751.667
+          },
+          "no_shaping": {
+            "tons": {
+              "mean": 184681.0,
+              "sd": 3002.963273,
+              "ci95_low": 183275.578324,
+              "ci95_high": 186086.421676
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2304.883
+          },
+          "oracle_no_shape": {
+            "tons": {
+              "mean": 184681.0,
+              "sd": 3002.963273,
+              "ci95_low": 183275.578324,
+              "ci95_high": 186086.421676
+            },
+            "safe_rate": 1,
+            "decision_ms_mean": 2271.035
+          }
+        },
+        "delta_vs_full": {
+          "oracle_gap": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "no_shaping": {
+            "mean": -428.0,
+            "sd": 4272.834139,
+            "ci95_low": -2427.735984,
+            "ci95_high": 1571.735984
+          },
+          "oracle_no_shape": {
+            "mean": -428.0,
+            "sd": 4272.834139,
+            "ci95_low": -2427.735984,
+            "ci95_high": 1571.735984
+          }
+        }
+      }
+    },
+    "training": {
+      "selected_candidate": "layer12_robust_trained",
+      "eta_val_median_gap_mae_min": 0.166396,
+      "eta_baseline_mae_min": 0.265513,
+      "eta_train_rows": 19877,
+      "selection_deltas": {
+        "nominal": -270.0,
+        "mild": -180.0,
+        "moderate": 840.0,
+        "compound_severe": -2170.0
+      },
+      "reference_fixed_0p050_train_tons": {
+        "nominal": 216246.667,
+        "mild": 214926.667,
+        "moderate": 212166.667,
+        "compound_severe": 184033.333
+      }
+    },
+    "training_control": {
+      "description": "Robust-convergence control: with a learned contextual-window head and 16 selection seeds, the distributionally robust CEM converges to the fixed 0.050-min window anchor itself.",
+      "selected_candidate": "layer12_robust_trained",
+      "selection_deltas": {
+        "nominal": 0.0,
+        "mild": 0.0,
+        "moderate": 0.0,
+        "compound_severe": 0.0
+      }
+    },
+    "headroom_probe": {
+      "nominal": {
+        "fixed_050_tons": 215645.0,
+        "oracle_headroom": {
+          "mean": 964.0,
+          "sd": 774.341146,
+          "ci95_low": 601.599354,
+          "ci95_high": 1326.400646
+        }
+      },
+      "mild": {
+        "fixed_050_tons": 214738.0,
+        "oracle_headroom": {
+          "mean": 908.0,
+          "sd": 672.791514,
+          "ci95_low": 593.12576,
+          "ci95_high": 1222.87424
+        }
+      },
+      "moderate": {
+        "fixed_050_tons": 212977.0,
+        "oracle_headroom": {
+          "mean": 921.0,
+          "sd": 845.856153,
+          "ci95_low": 525.1295,
+          "ci95_high": 1316.8705
+        }
+      },
+      "compound_severe": {
+        "fixed_050_tons": 183834.0,
+        "oracle_headroom": {
+          "mean": 2739.0,
+          "sd": 2628.167062,
+          "ci95_low": 1508.987302,
+          "ci95_high": 3969.012698
+        }
+      }
+    },
+    "mcf_exploration": {
+      "keep_decision": false,
+      "best_selection_deltas": {
+        "nominal": 310.0,
+        "mild": -120.0,
+        "moderate": 450.0,
+        "compound_severe": 340.0
+      },
+      "note": "Distributionally robust retuning of the shared MCF bid weights was explored but not retained: no candidate improved every regime on the selection seeds, so the incumbent weights remain the shared baseline."
+    }
   }
 }

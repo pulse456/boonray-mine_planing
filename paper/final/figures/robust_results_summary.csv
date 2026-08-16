@@ -1,0 +1,6 @@
+section,metric,value_low,value_mean,value_high
+confirmation_nominal,robust_minus_fixed_0p050,-623.797775,-65.0,493.797775
+table8_nominal,robust_minus_fixed_0p050,-705.607161,-175.0,355.607161
+table8_mild,robust_minus_fixed_0p050,-577.773507,6.0,589.773507
+table8_moderate,robust_minus_fixed_0p050,-618.181621,-128.0,362.181621
+table8_compound_severe,robust_minus_fixed_0p050,-2830.131421,-965.0,900.131421

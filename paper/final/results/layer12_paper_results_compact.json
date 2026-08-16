@@ -27021,5 +27021,55 @@
       }
     ],
     "source_sha256": "b080c26e1515b8831d0a65e14aaf13d4392a54c5383ad15a83110cebd2ac2099"
+  },
+  "robust_policy": {
+    "summary": "DR-SS-AMBC (layer12_robust): causal ETA + contextual MLP + bounded cost shaping, mixed-regime robust training. See figures/paper_results.json robust_policy for full data.",
+    "confirmation_paired_vs_fixed_0p050_t": {
+      "mean": -65.0,
+      "sd": 1193.98272,
+      "ci95_low": -623.797775,
+      "ci95_high": 493.797775
+    },
+    "confirmation_paired_vs_analytic_t": {
+      "mean": 1100.0,
+      "sd": 1156.109629,
+      "ci95_low": 558.927271,
+      "ci95_high": 1641.072729
+    },
+    "table8_robust_minus_fixed_0p050_t": {
+      "nominal": {
+        "mean": -175.0,
+        "sd": 1133.74786,
+        "ci95_low": -705.607161,
+        "ci95_high": 355.607161
+      },
+      "mild": {
+        "mean": 6.0,
+        "sd": 1247.348345,
+        "ci95_low": -577.773507,
+        "ci95_high": 589.773507
+      },
+      "moderate": {
+        "mean": -128.0,
+        "sd": 1047.370643,
+        "ci95_low": -618.181621,
+        "ci95_high": 362.181621
+      },
+      "compound_severe": {
+        "mean": -965.0,
+        "sd": 3985.224685,
+        "ci95_low": -2830.131421,
+        "ci95_high": 900.131421
+      }
+    },
+    "artifacts": [
+      "results/layer12_robust_confirmation_20272901_20272920_v2.json",
+      "results/layer12_table8_robust_rerun_20260901_20260920_v2.json",
+      "results/layer12_robust_ablation_20273001_20273020_v2.json",
+      "results/layer12_robust_training_20272701_v2.json",
+      "results/layer12_robust_training_20272701_v3.json",
+      "results/layer12_headroom_probe_20260901_20260920.json",
+      "results/layer12_mcf_objective_exploration_20273101.json"
+    ]
   }
 }

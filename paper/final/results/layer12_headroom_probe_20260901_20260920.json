@@ -1,0 +1,7168 @@
+{
+  "_schema_version": "layer12-headroom-probe.v1",
+  "description": "Empirical ceiling of the existing timing-policy family on the Table-8 stress seeds; no training involved.",
+  "metadata": {
+    "truck_count": 100,
+    "seeds": [
+      20260901,
+      20260902,
+      20260903,
+      20260904,
+      20260905,
+      20260906,
+      20260907,
+      20260908,
+      20260909,
+      20260910,
+      20260911,
+      20260912,
+      20260913,
+      20260914,
+      20260915,
+      20260916,
+      20260917,
+      20260918,
+      20260919,
+      20260920
+    ],
+    "window_grid": [
+      0.0,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.2,
+      0.43
+    ],
+    "extra_policies": [
+      "analytical",
+      "learned_active"
+    ],
+    "elapsed_sec": 806.286,
+    "python_hash_seed": 0
+  },
+  "summaries": {
+    "nominal": {
+      "policy_means": {
+        "zero_wait": {
+          "tons": {
+            "mean": 215739.0,
+            "sd": 747.52856,
+            "ci95_low": 215389.147955,
+            "ci95_high": 216088.852045
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_025": {
+          "tons": {
+            "mean": 215808.0,
+            "sd": 935.507743,
+            "ci95_low": 215370.171515,
+            "ci95_high": 216245.828485
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_050": {
+          "tons": {
+            "mean": 215645.0,
+            "sd": 799.759832,
+            "ci95_low": 215270.703113,
+            "ci95_high": 216019.296887
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_075": {
+          "tons": {
+            "mean": 215686.0,
+            "sd": 816.95455,
+            "ci95_low": 215303.655786,
+            "ci95_high": 216068.344214
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_100": {
+          "tons": {
+            "mean": 215794.0,
+            "sd": 750.160685,
+            "ci95_low": 215442.91609,
+            "ci95_high": 216145.08391
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_200": {
+          "tons": {
+            "mean": 215236.0,
+            "sd": 688.632512,
+            "ci95_low": 214913.711989,
+            "ci95_high": 215558.288011
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_430": {
+          "tons": {
+            "mean": 215417.0,
+            "sd": 724.03184,
+            "ci95_low": 215078.144693,
+            "ci95_high": 215755.855307
+          },
+          "safe_rate": 1.0
+        },
+        "analytical": {
+          "tons": {
+            "mean": 214864.0,
+            "sd": 560.811442,
+            "ci95_low": 214601.533734,
+            "ci95_high": 215126.466266
+          },
+          "safe_rate": 1.0
+        },
+        "learned_active": {
+          "tons": {
+            "mean": 215358.0,
+            "sd": 787.986107,
+            "ci95_low": 214989.213353,
+            "ci95_high": 215726.786647
+          },
+          "safe_rate": 1.0
+        }
+      },
+      "paired_delta_vs_fixed_050": {
+        "zero_wait": {
+          "mean": 94.0,
+          "sd": 1033.890964,
+          "ci95_low": -389.872975,
+          "ci95_high": 577.872975
+        },
+        "fixed_025": {
+          "mean": 163.0,
+          "sd": 1400.861013,
+          "ci95_low": -492.619218,
+          "ci95_high": 818.619218
+        },
+        "fixed_075": {
+          "mean": 41.0,
+          "sd": 1256.971716,
+          "ci95_low": -547.277356,
+          "ci95_high": 629.277356
+        },
+        "fixed_100": {
+          "mean": 149.0,
+          "sd": 1022.040786,
+          "ci95_low": -329.326954,
+          "ci95_high": 627.326954
+        },
+        "fixed_200": {
+          "mean": -409.0,
+          "sd": 1078.370603,
+          "ci95_low": -913.689962,
+          "ci95_high": 95.689962
+        },
+        "fixed_430": {
+          "mean": -228.0,
+          "sd": 1141.474577,
+          "ci95_low": -762.223355,
+          "ci95_high": 306.223355
+        },
+        "analytical": {
+          "mean": -781.0,
+          "sd": 1126.886255,
+          "ci95_low": -1308.39585,
+          "ci95_high": -253.60415
+        },
+        "learned_active": {
+          "mean": -287.0,
+          "sd": 953.890096,
+          "ci95_low": -733.43164,
+          "ci95_high": 159.43164
+        }
+      },
+      "family_oracle": {
+        "tons": {
+          "mean": 216609.0,
+          "sd": 299.717411,
+          "ci95_low": 216468.728772,
+          "ci95_high": 216749.271228
+        },
+        "best_label_counts": {
+          "zero_wait": 2,
+          "fixed_025": 5,
+          "fixed_050": 4,
+          "fixed_075": 4,
+          "fixed_100": 3,
+          "fixed_200": 0,
+          "fixed_430": 0,
+          "analytical": 0,
+          "learned_active": 2
+        }
+      },
+      "headroom_oracle_minus_fixed_050": {
+        "mean": 964.0,
+        "sd": 774.341146,
+        "ci95_low": 601.599354,
+        "ci95_high": 1326.400646
+      }
+    },
+    "mild": {
+      "policy_means": {
+        "zero_wait": {
+          "tons": {
+            "mean": 214879.0,
+            "sd": 868.646255,
+            "ci95_low": 214472.463468,
+            "ci95_high": 215285.536532
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_025": {
+          "tons": {
+            "mean": 214932.0,
+            "sd": 720.304029,
+            "ci95_low": 214594.889352,
+            "ci95_high": 215269.110648
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_050": {
+          "tons": {
+            "mean": 214738.0,
+            "sd": 601.083233,
+            "ci95_low": 214456.686069,
+            "ci95_high": 215019.313931
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_075": {
+          "tons": {
+            "mean": 214668.0,
+            "sd": 855.653644,
+            "ci95_low": 214267.544161,
+            "ci95_high": 215068.455839
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_100": {
+          "tons": {
+            "mean": 214840.0,
+            "sd": 771.546635,
+            "ci95_low": 214478.907217,
+            "ci95_high": 215201.092783
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_200": {
+          "tons": {
+            "mean": 214550.0,
+            "sd": 547.280357,
+            "ci95_low": 214293.866439,
+            "ci95_high": 214806.133561
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_430": {
+          "tons": {
+            "mean": 214574.0,
+            "sd": 734.477258,
+            "ci95_low": 214230.256116,
+            "ci95_high": 214917.743884
+          },
+          "safe_rate": 1.0
+        },
+        "analytical": {
+          "tons": {
+            "mean": 213853.0,
+            "sd": 727.975563,
+            "ci95_low": 213512.298985,
+            "ci95_high": 214193.701015
+          },
+          "safe_rate": 1.0
+        },
+        "learned_active": {
+          "tons": {
+            "mean": 214521.0,
+            "sd": 754.341121,
+            "ci95_low": 214167.959598,
+            "ci95_high": 214874.040402
+          },
+          "safe_rate": 1.0
+        }
+      },
+      "paired_delta_vs_fixed_050": {
+        "zero_wait": {
+          "mean": 141.0,
+          "sd": 1099.674114,
+          "ci95_low": -373.660253,
+          "ci95_high": 655.660253
+        },
+        "fixed_025": {
+          "mean": 194.0,
+          "sd": 989.249583,
+          "ci95_low": -268.98029,
+          "ci95_high": 656.98029
+        },
+        "fixed_075": {
+          "mean": -70.0,
+          "sd": 1099.866021,
+          "ci95_low": -584.750067,
+          "ci95_high": 444.750067
+        },
+        "fixed_100": {
+          "mean": 102.0,
+          "sd": 1084.278077,
+          "ci95_low": -405.454728,
+          "ci95_high": 609.454728
+        },
+        "fixed_200": {
+          "mean": -188.0,
+          "sd": 635.556946,
+          "ci95_low": -485.448029,
+          "ci95_high": 109.448029
+        },
+        "fixed_430": {
+          "mean": -164.0,
+          "sd": 988.131677,
+          "ci95_low": -626.457097,
+          "ci95_high": 298.457097
+        },
+        "analytical": {
+          "mean": -885.0,
+          "sd": 813.540023,
+          "ci95_low": -1265.746176,
+          "ci95_high": -504.253824
+        },
+        "learned_active": {
+          "mean": -217.0,
+          "sd": 936.022379,
+          "ci95_low": -655.069341,
+          "ci95_high": 221.069341
+        }
+      },
+      "family_oracle": {
+        "tons": {
+          "mean": 215646.0,
+          "sd": 371.404163,
+          "ci95_low": 215472.17854,
+          "ci95_high": 215819.82146
+        },
+        "best_label_counts": {
+          "zero_wait": 3,
+          "fixed_025": 2,
+          "fixed_050": 3,
+          "fixed_075": 3,
+          "fixed_100": 4,
+          "fixed_200": 1,
+          "fixed_430": 2,
+          "analytical": 0,
+          "learned_active": 2
+        }
+      },
+      "headroom_oracle_minus_fixed_050": {
+        "mean": 908.0,
+        "sd": 672.791514,
+        "ci95_low": 593.12576,
+        "ci95_high": 1222.87424
+      }
+    },
+    "moderate": {
+      "policy_means": {
+        "zero_wait": {
+          "tons": {
+            "mean": 213020.0,
+            "sd": 976.373526,
+            "ci95_low": 212563.045854,
+            "ci95_high": 213476.954146
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_025": {
+          "tons": {
+            "mean": 213220.0,
+            "sd": 823.011159,
+            "ci95_low": 212834.821222,
+            "ci95_high": 213605.178778
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_050": {
+          "tons": {
+            "mean": 212977.0,
+            "sd": 1163.556707,
+            "ci95_low": 212432.441952,
+            "ci95_high": 213521.558048
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_075": {
+          "tons": {
+            "mean": 212911.0,
+            "sd": 997.56493,
+            "ci95_low": 212444.128031,
+            "ci95_high": 213377.871969
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_100": {
+          "tons": {
+            "mean": 213149.0,
+            "sd": 1060.932559,
+            "ci95_low": 212652.471245,
+            "ci95_high": 213645.528755
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_200": {
+          "tons": {
+            "mean": 212672.0,
+            "sd": 924.57444,
+            "ci95_low": 212239.288428,
+            "ci95_high": 213104.711572
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_430": {
+          "tons": {
+            "mean": 212567.0,
+            "sd": 1014.054395,
+            "ci95_low": 212092.41077,
+            "ci95_high": 213041.58923
+          },
+          "safe_rate": 1.0
+        },
+        "analytical": {
+          "tons": {
+            "mean": 212027.0,
+            "sd": 936.089852,
+            "ci95_low": 211588.899081,
+            "ci95_high": 212465.100919
+          },
+          "safe_rate": 1.0
+        },
+        "learned_active": {
+          "tons": {
+            "mean": 212569.0,
+            "sd": 945.938131,
+            "ci95_low": 212126.289973,
+            "ci95_high": 213011.710027
+          },
+          "safe_rate": 1.0
+        }
+      },
+      "paired_delta_vs_fixed_050": {
+        "zero_wait": {
+          "mean": 43.0,
+          "sd": 1201.074519,
+          "ci95_low": -519.116819,
+          "ci95_high": 605.116819
+        },
+        "fixed_025": {
+          "mean": 243.0,
+          "sd": 1074.298302,
+          "ci95_low": -259.784078,
+          "ci95_high": 745.784078
+        },
+        "fixed_075": {
+          "mean": -66.0,
+          "sd": 1017.015241,
+          "ci95_low": -541.97494,
+          "ci95_high": 409.97494
+        },
+        "fixed_100": {
+          "mean": 172.0,
+          "sd": 966.63061,
+          "ci95_low": -280.394348,
+          "ci95_high": 624.394348
+        },
+        "fixed_200": {
+          "mean": -305.0,
+          "sd": 1240.829519,
+          "ci95_low": -885.722621,
+          "ci95_high": 275.722621
+        },
+        "fixed_430": {
+          "mean": -410.0,
+          "sd": 1031.126109,
+          "ci95_low": -892.57899,
+          "ci95_high": 72.57899
+        },
+        "analytical": {
+          "mean": -950.0,
+          "sd": 1020.0,
+          "ci95_low": -1427.371842,
+          "ci95_high": -472.628158
+        },
+        "learned_active": {
+          "mean": -408.0,
+          "sd": 1216.870879,
+          "ci95_low": -977.509699,
+          "ci95_high": 161.509699
+        }
+      },
+      "family_oracle": {
+        "tons": {
+          "mean": 213898.0,
+          "sd": 769.57678,
+          "ci95_low": 213537.829132,
+          "ci95_high": 214258.170868
+        },
+        "best_label_counts": {
+          "zero_wait": 4,
+          "fixed_025": 4,
+          "fixed_050": 4,
+          "fixed_075": 2,
+          "fixed_100": 4,
+          "fixed_200": 1,
+          "fixed_430": 0,
+          "analytical": 0,
+          "learned_active": 1
+        }
+      },
+      "headroom_oracle_minus_fixed_050": {
+        "mean": 921.0,
+        "sd": 845.856153,
+        "ci95_low": 525.1295,
+        "ci95_high": 1316.8705
+      }
+    },
+    "compound_severe": {
+      "policy_means": {
+        "zero_wait": {
+          "tons": {
+            "mean": 182747.0,
+            "sd": 3452.665027,
+            "ci95_low": 181131.112682,
+            "ci95_high": 184362.887318
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_025": {
+          "tons": {
+            "mean": 183098.0,
+            "sd": 3729.867502,
+            "ci95_low": 181352.378706,
+            "ci95_high": 184843.621294
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_050": {
+          "tons": {
+            "mean": 183834.0,
+            "sd": 3086.787463,
+            "ci95_low": 182389.34763,
+            "ci95_high": 185278.65237
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_075": {
+          "tons": {
+            "mean": 183603.0,
+            "sd": 2531.446643,
+            "ci95_low": 182418.253581,
+            "ci95_high": 184787.746419
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_100": {
+          "tons": {
+            "mean": 183237.0,
+            "sd": 2829.493352,
+            "ci95_low": 181912.764261,
+            "ci95_high": 184561.235739
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_200": {
+          "tons": {
+            "mean": 181958.0,
+            "sd": 2918.405477,
+            "ci95_low": 180592.152355,
+            "ci95_high": 183323.847645
+          },
+          "safe_rate": 1.0
+        },
+        "fixed_430": {
+          "tons": {
+            "mean": 181967.0,
+            "sd": 3844.36854,
+            "ci95_low": 180167.79089,
+            "ci95_high": 183766.20911
+          },
+          "safe_rate": 1.0
+        },
+        "analytical": {
+          "tons": {
+            "mean": 180001.0,
+            "sd": 3652.612475,
+            "ci95_low": 178291.534955,
+            "ci95_high": 181710.465045
+          },
+          "safe_rate": 1.0
+        },
+        "learned_active": {
+          "tons": {
+            "mean": 182332.0,
+            "sd": 2501.144159,
+            "ci95_low": 181161.435495,
+            "ci95_high": 183502.564505
+          },
+          "safe_rate": 1.0
+        }
+      },
+      "paired_delta_vs_fixed_050": {
+        "zero_wait": {
+          "mean": -1087.0,
+          "sd": 3612.104067,
+          "ci95_low": -2777.506639,
+          "ci95_high": 603.506639
+        },
+        "fixed_025": {
+          "mean": -736.0,
+          "sd": 4078.098628,
+          "ci95_low": -2644.597504,
+          "ci95_high": 1172.597504
+        },
+        "fixed_075": {
+          "mean": -231.0,
+          "sd": 3656.293637,
+          "ci95_low": -1942.187871,
+          "ci95_high": 1480.187871
+        },
+        "fixed_100": {
+          "mean": -597.0,
+          "sd": 4289.916083,
+          "ci95_low": -2604.730532,
+          "ci95_high": 1410.730532
+        },
+        "fixed_200": {
+          "mean": -1876.0,
+          "sd": 3729.984337,
+          "ci95_low": -3621.675975,
+          "ci95_high": -130.324025
+        },
+        "fixed_430": {
+          "mean": -1867.0,
+          "sd": 3811.971585,
+          "ci95_low": -3651.046959,
+          "ci95_high": -82.953041
+        },
+        "analytical": {
+          "mean": -3833.0,
+          "sd": 3395.081737,
+          "ci95_low": -5421.937669,
+          "ci95_high": -2244.062331
+        },
+        "learned_active": {
+          "mean": -1502.0,
+          "sd": 4163.580949,
+          "ci95_low": -3450.604223,
+          "ci95_high": 446.604223
+        }
+      },
+      "family_oracle": {
+        "tons": {
+          "mean": 186573.0,
+          "sd": 1697.344986,
+          "ci95_low": 185778.622841,
+          "ci95_high": 187367.377159
+        },
+        "best_label_counts": {
+          "zero_wait": 2,
+          "fixed_025": 3,
+          "fixed_050": 4,
+          "fixed_075": 3,
+          "fixed_100": 3,
+          "fixed_200": 0,
+          "fixed_430": 2,
+          "analytical": 1,
+          "learned_active": 2
+        }
+      },
+      "headroom_oracle_minus_fixed_050": {
+        "mean": 2739.0,
+        "sd": 2628.167062,
+        "ci95_low": 1508.987302,
+        "ci95_high": 3969.012698
+      }
+    }
+  },
+  "runs": [
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 183720.0,
+      "decision_time_total_ms": 2263.2857,
+      "dispatch_hold_min": 683.911000000001,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 186280.0,
+      "decision_time_total_ms": 2355.6387,
+      "dispatch_hold_min": 1.6329999999987486,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 185400.0,
+      "decision_time_total_ms": 2334.9472,
+      "dispatch_hold_min": 7.103999999998557,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 185320.0,
+      "decision_time_total_ms": 2345.2456,
+      "dispatch_hold_min": 14.320999999999295,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 180780.0,
+      "decision_time_total_ms": 2329.0557,
+      "dispatch_hold_min": 23.446999999998397,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 185340.0,
+      "decision_time_total_ms": 2302.6597,
+      "dispatch_hold_min": 91.19600000000091,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 172820.0,
+      "decision_time_total_ms": 2218.8698,
+      "dispatch_hold_min": 261.22700000000185,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 182240.0,
+      "decision_time_total_ms": 2320.502,
+      "dispatch_hold_min": 181.76499999999922,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 180220.0,
+      "decision_time_total_ms": 2311.4917,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 175380.0,
+      "decision_time_total_ms": 2216.2957,
+      "dispatch_hold_min": 684.8889999999973,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 180940.0,
+      "decision_time_total_ms": 2325.2321,
+      "dispatch_hold_min": 1.5469999999993398,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 180300.0,
+      "decision_time_total_ms": 2320.8619,
+      "dispatch_hold_min": 6.567999999999909,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 187720.0,
+      "decision_time_total_ms": 2351.5889,
+      "dispatch_hold_min": 12.819999999998736,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2305.1726,
+      "dispatch_hold_min": 23.91000000000102,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 181320.0,
+      "decision_time_total_ms": 2280.4967,
+      "dispatch_hold_min": 75.88899999999975,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 182300.0,
+      "decision_time_total_ms": 2251.8048,
+      "dispatch_hold_min": 274.47699999999753,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 181400.0,
+      "decision_time_total_ms": 2314.7174,
+      "dispatch_hold_min": 171.37600000000091,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 186340.0,
+      "decision_time_total_ms": 2369.2019,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 180800.0,
+      "decision_time_total_ms": 2288.2098,
+      "dispatch_hold_min": 678.5729999999973,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 179060.0,
+      "decision_time_total_ms": 2327.8916,
+      "dispatch_hold_min": 2.197999999999908,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 185700.0,
+      "decision_time_total_ms": 2338.7413,
+      "dispatch_hold_min": 7.355999999998637,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 185660.0,
+      "decision_time_total_ms": 2346.9146,
+      "dispatch_hold_min": 14.577999999999165,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 183900.0,
+      "decision_time_total_ms": 2355.8553,
+      "dispatch_hold_min": 23.19600000000002,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2324.445,
+      "dispatch_hold_min": 88.00499999999992,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 180860.0,
+      "decision_time_total_ms": 2298.7311,
+      "dispatch_hold_min": 265.1950000000004,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 184640.0,
+      "decision_time_total_ms": 2376.9481,
+      "dispatch_hold_min": 174.27399999999568,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 181520.0,
+      "decision_time_total_ms": 2312.9483,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 174580.0,
+      "decision_time_total_ms": 2215.069,
+      "dispatch_hold_min": 662.9529999999978,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 185080.0,
+      "decision_time_total_ms": 2309.9207,
+      "dispatch_hold_min": 1.532999999999518,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 183400.0,
+      "decision_time_total_ms": 2323.3634,
+      "dispatch_hold_min": 6.037999999998643,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 180260.0,
+      "decision_time_total_ms": 2308.8068,
+      "dispatch_hold_min": 13.654999999999514,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 183920.0,
+      "decision_time_total_ms": 2329.1879,
+      "dispatch_hold_min": 21.695000000002587,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 183520.0,
+      "decision_time_total_ms": 2318.6653,
+      "dispatch_hold_min": 78.5440000000014,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 181760.0,
+      "decision_time_total_ms": 2262.8824,
+      "dispatch_hold_min": 275.31400000000053,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 175380.0,
+      "decision_time_total_ms": 2236.0934,
+      "dispatch_hold_min": 181.4850000000021,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 186800.0,
+      "decision_time_total_ms": 2360.2635,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 176960.0,
+      "decision_time_total_ms": 2210.7714,
+      "dispatch_hold_min": 667.6789999999963,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 184380.0,
+      "decision_time_total_ms": 2499.623,
+      "dispatch_hold_min": 1.733000000000274,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 179240.0,
+      "decision_time_total_ms": 2448.9196,
+      "dispatch_hold_min": 6.201000000000111,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 179000.0,
+      "decision_time_total_ms": 2440.1515,
+      "dispatch_hold_min": 14.019000000000638,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 183720.0,
+      "decision_time_total_ms": 2503.7234,
+      "dispatch_hold_min": 23.093999999999767,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 184420.0,
+      "decision_time_total_ms": 2349.599,
+      "dispatch_hold_min": 75.5210000000017,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 182840.0,
+      "decision_time_total_ms": 2295.5563,
+      "dispatch_hold_min": 279.5990000000012,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 184780.0,
+      "decision_time_total_ms": 2300.7328,
+      "dispatch_hold_min": 179.31599999999924,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 182340.0,
+      "decision_time_total_ms": 2447.37,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 182420.0,
+      "decision_time_total_ms": 2268.799,
+      "dispatch_hold_min": 736.978999999998,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 174460.0,
+      "decision_time_total_ms": 2260.4506,
+      "dispatch_hold_min": 1.9729999999992636,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 183920.0,
+      "decision_time_total_ms": 2354.1726,
+      "dispatch_hold_min": 6.48900000000091,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 182040.0,
+      "decision_time_total_ms": 2357.7043,
+      "dispatch_hold_min": 14.159000000002127,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 183400.0,
+      "decision_time_total_ms": 2310.4875,
+      "dispatch_hold_min": 24.103999999999196,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 180120.0,
+      "decision_time_total_ms": 2296.7483,
+      "dispatch_hold_min": 75.83199999999786,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 183740.0,
+      "decision_time_total_ms": 2278.1011,
+      "dispatch_hold_min": 276.89499999999975,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 181320.0,
+      "decision_time_total_ms": 2272.3034,
+      "dispatch_hold_min": 168.15500000000264,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 177220.0,
+      "decision_time_total_ms": 2299.6616,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 177500.0,
+      "decision_time_total_ms": 2427.6995,
+      "dispatch_hold_min": 683.5160000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 177580.0,
+      "decision_time_total_ms": 2397.0248,
+      "dispatch_hold_min": 1.644999999999797,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 183760.0,
+      "decision_time_total_ms": 2403.2386,
+      "dispatch_hold_min": 6.227000000000345,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 184640.0,
+      "decision_time_total_ms": 2395.6483,
+      "dispatch_hold_min": 13.527999999999672,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 188460.0,
+      "decision_time_total_ms": 2407.4064,
+      "dispatch_hold_min": 24.099000000002285,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 182840.0,
+      "decision_time_total_ms": 2387.8797,
+      "dispatch_hold_min": 78.81300000000041,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 180800.0,
+      "decision_time_total_ms": 2346.5193,
+      "dispatch_hold_min": 268.14499999999947,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 181480.0,
+      "decision_time_total_ms": 2465.8118,
+      "dispatch_hold_min": 176.50699999999847,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 184580.0,
+      "decision_time_total_ms": 2393.904,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 176420.0,
+      "decision_time_total_ms": 2440.8371,
+      "dispatch_hold_min": 685.5760000000005,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 187480.0,
+      "decision_time_total_ms": 2435.7495,
+      "dispatch_hold_min": 1.6040000000006671,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 186320.0,
+      "decision_time_total_ms": 2428.0289,
+      "dispatch_hold_min": 6.187999999999562,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 188320.0,
+      "decision_time_total_ms": 2452.854,
+      "dispatch_hold_min": 13.755000000001527,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 179680.0,
+      "decision_time_total_ms": 2444.8047,
+      "dispatch_hold_min": 22.820999999998406,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 178940.0,
+      "decision_time_total_ms": 2394.5453,
+      "dispatch_hold_min": 77.85400000000097,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 185340.0,
+      "decision_time_total_ms": 2419.8464,
+      "dispatch_hold_min": 281.140000000001,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 179620.0,
+      "decision_time_total_ms": 2394.8656,
+      "dispatch_hold_min": 178.24799999999775,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 185420.0,
+      "decision_time_total_ms": 2370.6559,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 180520.0,
+      "decision_time_total_ms": 2253.3327,
+      "dispatch_hold_min": 678.2260000000063,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 178900.0,
+      "decision_time_total_ms": 2293.5,
+      "dispatch_hold_min": 1.5970000000006692,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 178520.0,
+      "decision_time_total_ms": 2322.5593,
+      "dispatch_hold_min": 5.819000000002291,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 183400.0,
+      "decision_time_total_ms": 2394.5717,
+      "dispatch_hold_min": 12.878000000000615,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 186400.0,
+      "decision_time_total_ms": 2324.0176,
+      "dispatch_hold_min": 23.19199999999879,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 182080.0,
+      "decision_time_total_ms": 2329.1319,
+      "dispatch_hold_min": 79.92199999999889,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 181780.0,
+      "decision_time_total_ms": 2292.0731,
+      "dispatch_hold_min": 269.14200000000335,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 184780.0,
+      "decision_time_total_ms": 2315.1322,
+      "dispatch_hold_min": 177.50299999999703,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 179920.0,
+      "decision_time_total_ms": 2359.1938,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 178520.0,
+      "decision_time_total_ms": 2219.1794,
+      "dispatch_hold_min": 682.4370000000036,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 180240.0,
+      "decision_time_total_ms": 2389.4802,
+      "dispatch_hold_min": 1.4379999999997324,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 184120.0,
+      "decision_time_total_ms": 2348.6365,
+      "dispatch_hold_min": 6.229000000000514,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 181320.0,
+      "decision_time_total_ms": 2329.5062,
+      "dispatch_hold_min": 13.546000000000578,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 177540.0,
+      "decision_time_total_ms": 2300.1903,
+      "dispatch_hold_min": 23.090000000000636,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 177700.0,
+      "decision_time_total_ms": 2312.2424,
+      "dispatch_hold_min": 76.36699999999911,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 179600.0,
+      "decision_time_total_ms": 2252.6227,
+      "dispatch_hold_min": 272.14400000000194,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 180860.0,
+      "decision_time_total_ms": 2274.1853,
+      "dispatch_hold_min": 180.80899999999866,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 178260.0,
+      "decision_time_total_ms": 2385.9017,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 177420.0,
+      "decision_time_total_ms": 2423.4866,
+      "dispatch_hold_min": 652.7350000000024,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 184860.0,
+      "decision_time_total_ms": 2561.2359,
+      "dispatch_hold_min": 2.0559999999993863,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 187280.0,
+      "decision_time_total_ms": 2539.1104,
+      "dispatch_hold_min": 6.51200000000016,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 186100.0,
+      "decision_time_total_ms": 2560.7405,
+      "dispatch_hold_min": 13.595999999999638,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 180640.0,
+      "decision_time_total_ms": 2530.1652,
+      "dispatch_hold_min": 23.931000000001287,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 181220.0,
+      "decision_time_total_ms": 2649.0417,
+      "dispatch_hold_min": 82.84600000000134,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 183580.0,
+      "decision_time_total_ms": 2483.9512,
+      "dispatch_hold_min": 281.00500000000017,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 180520.0,
+      "decision_time_total_ms": 2453.5972,
+      "dispatch_hold_min": 175.00099999999833,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 185760.0,
+      "decision_time_total_ms": 2540.2554,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 181840.0,
+      "decision_time_total_ms": 2285.2235,
+      "dispatch_hold_min": 655.0930000000031,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 184680.0,
+      "decision_time_total_ms": 2412.4991,
+      "dispatch_hold_min": 1.4969999999990904,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 185100.0,
+      "decision_time_total_ms": 2426.3163,
+      "dispatch_hold_min": 6.908000000000342,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 180720.0,
+      "decision_time_total_ms": 2416.4254,
+      "dispatch_hold_min": 14.18300000000007,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 182780.0,
+      "decision_time_total_ms": 2383.0285,
+      "dispatch_hold_min": 22.423000000001093,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 180560.0,
+      "decision_time_total_ms": 2379.0563,
+      "dispatch_hold_min": 78.33200000000112,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 185520.0,
+      "decision_time_total_ms": 2340.8294,
+      "dispatch_hold_min": 284.1230000000001,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 185840.0,
+      "decision_time_total_ms": 2579.8563,
+      "dispatch_hold_min": 185.65000000000066,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 177880.0,
+      "decision_time_total_ms": 2417.2404,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 181680.0,
+      "decision_time_total_ms": 2266.8968,
+      "dispatch_hold_min": 667.2130000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 187260.0,
+      "decision_time_total_ms": 2379.8934,
+      "dispatch_hold_min": 1.3640000000004378,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 182440.0,
+      "decision_time_total_ms": 2357.7434,
+      "dispatch_hold_min": 7.6590000000013525,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 182620.0,
+      "decision_time_total_ms": 2332.1231,
+      "dispatch_hold_min": 14.082999999999004,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 186020.0,
+      "decision_time_total_ms": 2390.6722,
+      "dispatch_hold_min": 25.64700000000103,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 182740.0,
+      "decision_time_total_ms": 2328.4517,
+      "dispatch_hold_min": 78.70499999999934,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 183500.0,
+      "decision_time_total_ms": 2325.8916,
+      "dispatch_hold_min": 285.03099999999836,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 184140.0,
+      "decision_time_total_ms": 2294.2314,
+      "dispatch_hold_min": 178.59300000000115,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 181340.0,
+      "decision_time_total_ms": 2410.4349,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 184320.0,
+      "decision_time_total_ms": 2311.1387,
+      "dispatch_hold_min": 668.0920000000016,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 180560.0,
+      "decision_time_total_ms": 2403.6739,
+      "dispatch_hold_min": 1.6830000000000496,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 184920.0,
+      "decision_time_total_ms": 2403.073,
+      "dispatch_hold_min": 8.638999999999033,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 185400.0,
+      "decision_time_total_ms": 2353.0681,
+      "dispatch_hold_min": 14.277000000000402,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 181500.0,
+      "decision_time_total_ms": 2406.0593,
+      "dispatch_hold_min": 23.950000000000063,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 174840.0,
+      "decision_time_total_ms": 2320.8054,
+      "dispatch_hold_min": 75.29900000000069,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 187060.0,
+      "decision_time_total_ms": 2530.4266,
+      "dispatch_hold_min": 273.44699999999926,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 181580.0,
+      "decision_time_total_ms": 2318.8632,
+      "dispatch_hold_min": 183.18600000000194,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 181600.0,
+      "decision_time_total_ms": 2421.8817,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 178660.0,
+      "decision_time_total_ms": 2367.3882,
+      "dispatch_hold_min": 678.2990000000009,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 185040.0,
+      "decision_time_total_ms": 2430.2986,
+      "dispatch_hold_min": 1.6800000000002164,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 178940.0,
+      "decision_time_total_ms": 2401.727,
+      "dispatch_hold_min": 6.510999999999971,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 185180.0,
+      "decision_time_total_ms": 2414.8821,
+      "dispatch_hold_min": 13.553000000000704,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 181160.0,
+      "decision_time_total_ms": 2423.8152,
+      "dispatch_hold_min": 22.495999999999913,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 179020.0,
+      "decision_time_total_ms": 2414.6373,
+      "dispatch_hold_min": 75.78400000000082,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 174120.0,
+      "decision_time_total_ms": 2363.1322,
+      "dispatch_hold_min": 274.22799999999893,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 182920.0,
+      "decision_time_total_ms": 2360.8801,
+      "dispatch_hold_min": 183.50100000000063,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 177880.0,
+      "decision_time_total_ms": 2390.5115,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 189860.0,
+      "decision_time_total_ms": 2318.1988,
+      "dispatch_hold_min": 667.7560000000005,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 185940.0,
+      "decision_time_total_ms": 2476.1191,
+      "dispatch_hold_min": 1.909000000000436,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 188920.0,
+      "decision_time_total_ms": 2468.7334,
+      "dispatch_hold_min": 6.2949999999998845,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 183360.0,
+      "decision_time_total_ms": 2479.1087,
+      "dispatch_hold_min": 14.468999999999674,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 186140.0,
+      "decision_time_total_ms": 2499.7266,
+      "dispatch_hold_min": 23.696999999999953,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 185440.0,
+      "decision_time_total_ms": 2386.5214,
+      "dispatch_hold_min": 80.58799999999988,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 185180.0,
+      "decision_time_total_ms": 2580.8595,
+      "dispatch_hold_min": 279.1880000000004,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 183020.0,
+      "decision_time_total_ms": 2317.6356,
+      "dispatch_hold_min": 182.37599999999847,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 186900.0,
+      "decision_time_total_ms": 2498.5497,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 182300.0,
+      "decision_time_total_ms": 2342.6389,
+      "dispatch_hold_min": 678.6610000000009,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 188420.0,
+      "decision_time_total_ms": 2455.2098,
+      "dispatch_hold_min": 1.579999999999984,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 187120.0,
+      "decision_time_total_ms": 2477.052,
+      "dispatch_hold_min": 6.169999999999618,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 180420.0,
+      "decision_time_total_ms": 2409.8962,
+      "dispatch_hold_min": 13.701999999999614,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 184940.0,
+      "decision_time_total_ms": 2443.1259,
+      "dispatch_hold_min": 22.709000000000366,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 185620.0,
+      "decision_time_total_ms": 2442.0941,
+      "dispatch_hold_min": 79.0249999999998,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 181380.0,
+      "decision_time_total_ms": 2529.1899,
+      "dispatch_hold_min": 278.3400000000018,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 183600.0,
+      "decision_time_total_ms": 2427.3469,
+      "dispatch_hold_min": 182.8909999999992,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 188500.0,
+      "decision_time_total_ms": 2462.1875,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 181920.0,
+      "decision_time_total_ms": 2340.4306,
+      "dispatch_hold_min": 693.2189999999964,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 185460.0,
+      "decision_time_total_ms": 2455.392,
+      "dispatch_hold_min": 1.4059999999992954,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 188200.0,
+      "decision_time_total_ms": 2463.2429,
+      "dispatch_hold_min": 5.853999999999786,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 184880.0,
+      "decision_time_total_ms": 2451.6198,
+      "dispatch_hold_min": 13.080000000001121,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 185040.0,
+      "decision_time_total_ms": 2436.868,
+      "dispatch_hold_min": 24.224000000001034,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 186160.0,
+      "decision_time_total_ms": 2459.4069,
+      "dispatch_hold_min": 83.17799999999865,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 188260.0,
+      "decision_time_total_ms": 2409.6784,
+      "dispatch_hold_min": 281.24500000000086,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 183880.0,
+      "decision_time_total_ms": 2424.6702,
+      "dispatch_hold_min": 179.20399999999987,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 185720.0,
+      "decision_time_total_ms": 2446.405,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 178160.0,
+      "decision_time_total_ms": 2333.8333,
+      "dispatch_hold_min": 662.0090000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2483.3853,
+      "dispatch_hold_min": 1.47499999999971,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 181580.0,
+      "decision_time_total_ms": 2450.0869,
+      "dispatch_hold_min": 5.964000000000766,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 182680.0,
+      "decision_time_total_ms": 2447.9289,
+      "dispatch_hold_min": 13.735000000001381,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 179000.0,
+      "decision_time_total_ms": 2440.488,
+      "dispatch_hold_min": 20.75299999999889,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 180960.0,
+      "decision_time_total_ms": 2417.2136,
+      "dispatch_hold_min": 76.7260000000009,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 181100.0,
+      "decision_time_total_ms": 2360.9925,
+      "dispatch_hold_min": 280.65100000000075,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 179420.0,
+      "decision_time_total_ms": 2422.3012,
+      "dispatch_hold_min": 177.1349999999996,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 183040.0,
+      "decision_time_total_ms": 2520.8479,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 177040.0,
+      "decision_time_total_ms": 2161.456,
+      "dispatch_hold_min": 653.9770000000036,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 181640.0,
+      "decision_time_total_ms": 2464.1717,
+      "dispatch_hold_min": 1.4260000000003004,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 181500.0,
+      "decision_time_total_ms": 2406.9473,
+      "dispatch_hold_min": 6.249000000001182,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 183020.0,
+      "decision_time_total_ms": 2433.8512,
+      "dispatch_hold_min": 12.701000000001024,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 186020.0,
+      "decision_time_total_ms": 2430.2364,
+      "dispatch_hold_min": 22.42399999999899,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 182620.0,
+      "decision_time_total_ms": 2358.7158,
+      "dispatch_hold_min": 80.7930000000016,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 177800.0,
+      "decision_time_total_ms": 2259.9378,
+      "dispatch_hold_min": 274.9970000000006,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 185220.0,
+      "decision_time_total_ms": 2169.3926,
+      "dispatch_hold_min": 179.69899999999768,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2479.6244,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 212640.0,
+      "decision_time_total_ms": 2460.9657,
+      "dispatch_hold_min": 761.6389999999964,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214780.0,
+      "decision_time_total_ms": 2605.8759,
+      "dispatch_hold_min": 2.4259999999996147,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 213620.0,
+      "decision_time_total_ms": 2594.643,
+      "dispatch_hold_min": 7.407000000001979,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214180.0,
+      "decision_time_total_ms": 2596.2086,
+      "dispatch_hold_min": 17.75099999999935,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214040.0,
+      "decision_time_total_ms": 2595.8076,
+      "dispatch_hold_min": 29.56399999999612,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 215140.0,
+      "decision_time_total_ms": 2560.9117,
+      "dispatch_hold_min": 102.89999999999722,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214100.0,
+      "decision_time_total_ms": 2537.2167,
+      "dispatch_hold_min": 332.6909999999989,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2528.7719,
+      "dispatch_hold_min": 213.0040000000023,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214620.0,
+      "decision_time_total_ms": 2578.916,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214040.0,
+      "decision_time_total_ms": 2452.9956,
+      "dispatch_hold_min": 762.9119999999979,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2559.6479,
+      "dispatch_hold_min": 2.0779999999994807,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2556.7492,
+      "dispatch_hold_min": 9.021999999998677,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 213900.0,
+      "decision_time_total_ms": 2535.0019,
+      "dispatch_hold_min": 17.207000000001635,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 215180.0,
+      "decision_time_total_ms": 2532.6515,
+      "dispatch_hold_min": 31.008000000000614,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 213260.0,
+      "decision_time_total_ms": 2497.9582,
+      "dispatch_hold_min": 100.60800000000145,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 213380.0,
+      "decision_time_total_ms": 2534.1929,
+      "dispatch_hold_min": 336.6859999999992,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2515.653,
+      "dispatch_hold_min": 211.5090000000003,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 215680.0,
+      "decision_time_total_ms": 2618.2393,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 212840.0,
+      "decision_time_total_ms": 2463.0914,
+      "dispatch_hold_min": 756.9590000000042,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 215140.0,
+      "decision_time_total_ms": 2601.5091,
+      "dispatch_hold_min": 2.2189999999998626,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2607.0223,
+      "dispatch_hold_min": 7.719000000000392,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 213780.0,
+      "decision_time_total_ms": 2562.5226,
+      "dispatch_hold_min": 17.147000000000695,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214020.0,
+      "decision_time_total_ms": 2567.7842,
+      "dispatch_hold_min": 28.009000000000242,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214700.0,
+      "decision_time_total_ms": 2548.7803,
+      "dispatch_hold_min": 105.05099999999993,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214420.0,
+      "decision_time_total_ms": 2504.5727,
+      "dispatch_hold_min": 325.8780000000016,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2507.0301,
+      "dispatch_hold_min": 214.9220000000041,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214840.0,
+      "decision_time_total_ms": 2585.1839,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 212960.0,
+      "decision_time_total_ms": 2449.2648,
+      "dispatch_hold_min": 726.6579999999967,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214300.0,
+      "decision_time_total_ms": 2579.7371,
+      "dispatch_hold_min": 1.8239999999995433,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214460.0,
+      "decision_time_total_ms": 2540.1518,
+      "dispatch_hold_min": 7.310000000000329,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2563.587,
+      "dispatch_hold_min": 16.69999999999709,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214440.0,
+      "decision_time_total_ms": 2546.4402,
+      "dispatch_hold_min": 28.567999999997348,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2468.6003,
+      "dispatch_hold_min": 96.69699999999875,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214040.0,
+      "decision_time_total_ms": 2491.4288,
+      "dispatch_hold_min": 336.9079999999999,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 215100.0,
+      "decision_time_total_ms": 2625.6704,
+      "dispatch_hold_min": 217.2460000000022,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2555.5516,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 213940.0,
+      "decision_time_total_ms": 2454.6523,
+      "dispatch_hold_min": 702.5900000000025,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214520.0,
+      "decision_time_total_ms": 2565.8274,
+      "dispatch_hold_min": 2.111000000000381,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2529.6057,
+      "dispatch_hold_min": 7.307000000000571,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 213820.0,
+      "decision_time_total_ms": 2563.3775,
+      "dispatch_hold_min": 17.358999999998012,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 215420.0,
+      "decision_time_total_ms": 2537.8157,
+      "dispatch_hold_min": 30.583000000000737,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214300.0,
+      "decision_time_total_ms": 2484.6187,
+      "dispatch_hold_min": 95.33500000000224,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214020.0,
+      "decision_time_total_ms": 2501.5961,
+      "dispatch_hold_min": 338.5490000000005,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214740.0,
+      "decision_time_total_ms": 2489.1128,
+      "dispatch_hold_min": 202.17600000000238,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 211820.0,
+      "decision_time_total_ms": 2556.3661,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 214980.0,
+      "decision_time_total_ms": 2531.7222,
+      "dispatch_hold_min": 749.1790000000001,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 215880.0,
+      "decision_time_total_ms": 2548.7703,
+      "dispatch_hold_min": 1.9709999999999255,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 214420.0,
+      "decision_time_total_ms": 2548.2148,
+      "dispatch_hold_min": 7.415000000001356,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2532.6846,
+      "dispatch_hold_min": 17.649000000000633,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 215920.0,
+      "decision_time_total_ms": 2529.5295,
+      "dispatch_hold_min": 29.38100000000076,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2534.2765,
+      "dispatch_hold_min": 100.19400000000036,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 215640.0,
+      "decision_time_total_ms": 2486.3461,
+      "dispatch_hold_min": 335.1979999999976,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 213300.0,
+      "decision_time_total_ms": 2526.8625,
+      "dispatch_hold_min": 220.67599999999922,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2551.2452,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 213380.0,
+      "decision_time_total_ms": 2448.1225,
+      "dispatch_hold_min": 745.8059999999995,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 214800.0,
+      "decision_time_total_ms": 2596.3801,
+      "dispatch_hold_min": 2.4290000000008405,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 215060.0,
+      "decision_time_total_ms": 2607.9386,
+      "dispatch_hold_min": 7.831999999999219,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 213820.0,
+      "decision_time_total_ms": 2594.0676,
+      "dispatch_hold_min": 17.247999999999536,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2605.6592,
+      "dispatch_hold_min": 30.62300000000139,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 214020.0,
+      "decision_time_total_ms": 2594.7534,
+      "dispatch_hold_min": 92.72900000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 215920.0,
+      "decision_time_total_ms": 2538.6413,
+      "dispatch_hold_min": 330.5949999999981,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 214060.0,
+      "decision_time_total_ms": 2500.334,
+      "dispatch_hold_min": 218.57000000000153,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2631.5049,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2496.2041,
+      "dispatch_hold_min": 744.3609999999994,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2660.6691,
+      "dispatch_hold_min": 1.8920000000004933,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 215800.0,
+      "decision_time_total_ms": 2615.6845,
+      "dispatch_hold_min": 7.176999999999609,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2576.3802,
+      "dispatch_hold_min": 18.178000000000637,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214260.0,
+      "decision_time_total_ms": 2572.8679,
+      "dispatch_hold_min": 29.6389999999994,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214980.0,
+      "decision_time_total_ms": 2548.5843,
+      "dispatch_hold_min": 100.00200000000072,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214540.0,
+      "decision_time_total_ms": 2536.6656,
+      "dispatch_hold_min": 336.33000000000095,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214420.0,
+      "decision_time_total_ms": 2541.7245,
+      "dispatch_hold_min": 214.43299999999883,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 215120.0,
+      "decision_time_total_ms": 2642.9738,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 213680.0,
+      "decision_time_total_ms": 2446.9854,
+      "dispatch_hold_min": 765.8080000000026,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 215620.0,
+      "decision_time_total_ms": 2543.3815,
+      "dispatch_hold_min": 2.223000000000134,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214420.0,
+      "decision_time_total_ms": 2566.2977,
+      "dispatch_hold_min": 7.657000000000075,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 215380.0,
+      "decision_time_total_ms": 2521.6983,
+      "dispatch_hold_min": 19.082999999997014,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214080.0,
+      "decision_time_total_ms": 2541.0263,
+      "dispatch_hold_min": 28.33800000000187,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214300.0,
+      "decision_time_total_ms": 2536.2698,
+      "dispatch_hold_min": 102.70700000000068,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2504.2412,
+      "dispatch_hold_min": 343.2000000000013,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2486.1854,
+      "dispatch_hold_min": 206.79699999999696,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 215440.0,
+      "decision_time_total_ms": 2535.4967,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 213660.0,
+      "decision_time_total_ms": 2452.5392,
+      "dispatch_hold_min": 739.6980000000044,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215120.0,
+      "decision_time_total_ms": 2565.4511,
+      "dispatch_hold_min": 1.899000000000008,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2572.7924,
+      "dispatch_hold_min": 8.351999999999109,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215940.0,
+      "decision_time_total_ms": 2513.0439,
+      "dispatch_hold_min": 19.745999999998936,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215080.0,
+      "decision_time_total_ms": 2550.8816,
+      "dispatch_hold_min": 29.14800000000428,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215080.0,
+      "decision_time_total_ms": 2530.1832,
+      "dispatch_hold_min": 102.3020000000007,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 213600.0,
+      "decision_time_total_ms": 2432.7492,
+      "dispatch_hold_min": 342.0840000000003,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 213460.0,
+      "decision_time_total_ms": 2502.2307,
+      "dispatch_hold_min": 214.91700000000247,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 214660.0,
+      "decision_time_total_ms": 2565.7752,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214200.0,
+      "decision_time_total_ms": 2694.9124,
+      "dispatch_hold_min": 711.0240000000065,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2582.8119,
+      "dispatch_hold_min": 2.026999999998786,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2575.3571,
+      "dispatch_hold_min": 7.551000000000048,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214560.0,
+      "decision_time_total_ms": 2555.4388,
+      "dispatch_hold_min": 19.101999999999776,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 213920.0,
+      "decision_time_total_ms": 2564.7729,
+      "dispatch_hold_min": 29.696999999999072,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214020.0,
+      "decision_time_total_ms": 2548.3386,
+      "dispatch_hold_min": 95.7690000000006,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 213400.0,
+      "decision_time_total_ms": 2730.5507,
+      "dispatch_hold_min": 342.12999999999846,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214360.0,
+      "decision_time_total_ms": 2576.774,
+      "dispatch_hold_min": 216.49099999999956,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214260.0,
+      "decision_time_total_ms": 2545.582,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 213840.0,
+      "decision_time_total_ms": 2578.2301,
+      "dispatch_hold_min": 763.5919999999985,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 215580.0,
+      "decision_time_total_ms": 2704.9123,
+      "dispatch_hold_min": 2.2119999999999536,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 214980.0,
+      "decision_time_total_ms": 2668.7774,
+      "dispatch_hold_min": 8.144999999999584,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 212900.0,
+      "decision_time_total_ms": 2669.2812,
+      "dispatch_hold_min": 17.69899999999832,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 214160.0,
+      "decision_time_total_ms": 2618.5329,
+      "dispatch_hold_min": 27.75099999999983,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 215180.0,
+      "decision_time_total_ms": 2633.9865,
+      "dispatch_hold_min": 100.2359999999975,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 215220.0,
+      "decision_time_total_ms": 2544.6543,
+      "dispatch_hold_min": 334.9730000000044,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 216220.0,
+      "decision_time_total_ms": 2610.7631,
+      "dispatch_hold_min": 216.52800000000346,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2703.5999,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214920.0,
+      "decision_time_total_ms": 2534.1843,
+      "dispatch_hold_min": 738.8510000000025,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214000.0,
+      "decision_time_total_ms": 2615.9888,
+      "dispatch_hold_min": 2.100000000000076,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2646.7596,
+      "dispatch_hold_min": 8.191000000000475,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2606.5318,
+      "dispatch_hold_min": 17.19300000000093,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 213640.0,
+      "decision_time_total_ms": 2628.3528,
+      "dispatch_hold_min": 29.806000000000317,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 215420.0,
+      "decision_time_total_ms": 2587.027,
+      "dispatch_hold_min": 98.99800000000148,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214820.0,
+      "decision_time_total_ms": 2528.4277,
+      "dispatch_hold_min": 340.6129999999987,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214620.0,
+      "decision_time_total_ms": 2525.0908,
+      "dispatch_hold_min": 224.63999999999825,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214360.0,
+      "decision_time_total_ms": 2617.6149,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214320.0,
+      "decision_time_total_ms": 2360.1889,
+      "dispatch_hold_min": 756.5929999999952,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 215340.0,
+      "decision_time_total_ms": 2451.5329,
+      "dispatch_hold_min": 2.0680000000005982,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214760.0,
+      "decision_time_total_ms": 2452.4736,
+      "dispatch_hold_min": 8.477000000000054,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2428.4797,
+      "dispatch_hold_min": 17.1509999999994,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 215640.0,
+      "decision_time_total_ms": 2410.4333,
+      "dispatch_hold_min": 29.02900000000065,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 215060.0,
+      "decision_time_total_ms": 2394.487,
+      "dispatch_hold_min": 99.83299999999925,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214120.0,
+      "decision_time_total_ms": 2392.4742,
+      "dispatch_hold_min": 329.2139999999987,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 215120.0,
+      "decision_time_total_ms": 2422.3171,
+      "dispatch_hold_min": 209.46200000000124,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 215900.0,
+      "decision_time_total_ms": 2491.7994,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 212640.0,
+      "decision_time_total_ms": 2500.8578,
+      "dispatch_hold_min": 759.7680000000012,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2638.6774,
+      "dispatch_hold_min": 1.9080000000001895,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 215440.0,
+      "decision_time_total_ms": 2636.2952,
+      "dispatch_hold_min": 7.643000000000544,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 215400.0,
+      "decision_time_total_ms": 2625.9074,
+      "dispatch_hold_min": 19.47200000000167,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2610.6546,
+      "dispatch_hold_min": 31.57900000000145,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2584.7825,
+      "dispatch_hold_min": 98.6670000000012,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214340.0,
+      "decision_time_total_ms": 2580.0539,
+      "dispatch_hold_min": 334.92399999999816,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214520.0,
+      "decision_time_total_ms": 2569.8872,
+      "dispatch_hold_min": 208.30400000000063,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 215360.0,
+      "decision_time_total_ms": 2678.9103,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 213260.0,
+      "decision_time_total_ms": 2478.2318,
+      "dispatch_hold_min": 743.6339999999994,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215900.0,
+      "decision_time_total_ms": 2641.22,
+      "dispatch_hold_min": 2.182000000000066,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 213460.0,
+      "decision_time_total_ms": 2628.7016,
+      "dispatch_hold_min": 8.043000000000784,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215920.0,
+      "decision_time_total_ms": 2553.8773,
+      "dispatch_hold_min": 16.30400000000045,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 216320.0,
+      "decision_time_total_ms": 2539.0551,
+      "dispatch_hold_min": 30.46500000000089,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 214120.0,
+      "decision_time_total_ms": 2536.8614,
+      "dispatch_hold_min": 100.02599999999941,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215560.0,
+      "decision_time_total_ms": 2438.5234,
+      "dispatch_hold_min": 337.822999999999,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 214880.0,
+      "decision_time_total_ms": 2557.6714,
+      "dispatch_hold_min": 212.74700000000223,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215840.0,
+      "decision_time_total_ms": 2650.7821,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 214540.0,
+      "decision_time_total_ms": 2512.8592,
+      "dispatch_hold_min": 743.3370000000012,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215060.0,
+      "decision_time_total_ms": 2653.9167,
+      "dispatch_hold_min": 2.025000000000297,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215040.0,
+      "decision_time_total_ms": 2637.3857,
+      "dispatch_hold_min": 7.859000000000499,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 214560.0,
+      "decision_time_total_ms": 2575.3157,
+      "dispatch_hold_min": 17.761000000000955,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2589.0796,
+      "dispatch_hold_min": 28.181999999997416,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 214360.0,
+      "decision_time_total_ms": 2599.7975,
+      "dispatch_hold_min": 97.09400000000144,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 214540.0,
+      "decision_time_total_ms": 2531.9575,
+      "dispatch_hold_min": 332.1740000000029,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215380.0,
+      "decision_time_total_ms": 2578.4977,
+      "dispatch_hold_min": 215.04799999999983,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2610.6907,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214700.0,
+      "decision_time_total_ms": 2553.2557,
+      "dispatch_hold_min": 749.8969999999985,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2679.5115,
+      "dispatch_hold_min": 2.3369999999989304,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 213920.0,
+      "decision_time_total_ms": 2644.6077,
+      "dispatch_hold_min": 8.835999999998844,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214820.0,
+      "decision_time_total_ms": 2675.2102,
+      "dispatch_hold_min": 19.132000000001298,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214460.0,
+      "decision_time_total_ms": 2659.1857,
+      "dispatch_hold_min": 28.472000000001643,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 213960.0,
+      "decision_time_total_ms": 2656.7552,
+      "dispatch_hold_min": 105.63299999999862,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214560.0,
+      "decision_time_total_ms": 2589.9796,
+      "dispatch_hold_min": 336.55899999999815,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 213400.0,
+      "decision_time_total_ms": 2627.5153,
+      "dispatch_hold_min": 219.31500000000082,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214700.0,
+      "decision_time_total_ms": 2624.7484,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214220.0,
+      "decision_time_total_ms": 2583.7638,
+      "dispatch_hold_min": 728.0779999999953,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214560.0,
+      "decision_time_total_ms": 2691.6327,
+      "dispatch_hold_min": 1.7490000000002581,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 215080.0,
+      "decision_time_total_ms": 2662.4378,
+      "dispatch_hold_min": 7.160000000001013,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 213920.0,
+      "decision_time_total_ms": 2670.9434,
+      "dispatch_hold_min": 17.206000000000564,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214760.0,
+      "decision_time_total_ms": 2692.016,
+      "dispatch_hold_min": 27.988999999997716,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2644.233,
+      "dispatch_hold_min": 96.79899999999849,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 215220.0,
+      "decision_time_total_ms": 2647.2543,
+      "dispatch_hold_min": 338.5799999999983,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214520.0,
+      "decision_time_total_ms": 2630.0147,
+      "dispatch_hold_min": 217.67500000000092,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2690.6385,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 213720.0,
+      "decision_time_total_ms": 2560.8546,
+      "dispatch_hold_min": 747.4490000000036,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 212860.0,
+      "decision_time_total_ms": 2644.5047,
+      "dispatch_hold_min": 2.0440000000002208,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214800.0,
+      "decision_time_total_ms": 2668.5247,
+      "dispatch_hold_min": 8.248000000002616,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214660.0,
+      "decision_time_total_ms": 2639.7316,
+      "dispatch_hold_min": 16.463000000001053,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 215580.0,
+      "decision_time_total_ms": 2616.4916,
+      "dispatch_hold_min": 29.091000000003618,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214240.0,
+      "decision_time_total_ms": 2589.9992,
+      "dispatch_hold_min": 102.55300000000167,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2539.075,
+      "dispatch_hold_min": 343.2089999999977,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 213440.0,
+      "decision_time_total_ms": 2628.9794,
+      "dispatch_hold_min": 214.27400000000318,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 215240.0,
+      "decision_time_total_ms": 2696.2334,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212300.0,
+      "decision_time_total_ms": 2466.8798,
+      "dispatch_hold_min": 732.9810000000072,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 213340.0,
+      "decision_time_total_ms": 2537.1193,
+      "dispatch_hold_min": 2.21399999999991,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212760.0,
+      "decision_time_total_ms": 2553.3835,
+      "dispatch_hold_min": 7.6030000000008116,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212980.0,
+      "decision_time_total_ms": 2551.1139,
+      "dispatch_hold_min": 17.301999999999595,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 213200.0,
+      "decision_time_total_ms": 2549.5852,
+      "dispatch_hold_min": 27.58299999999914,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 213200.0,
+      "decision_time_total_ms": 2524.0185,
+      "dispatch_hold_min": 104.41100000000046,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212880.0,
+      "decision_time_total_ms": 2468.2074,
+      "dispatch_hold_min": 328.3820000000016,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 210840.0,
+      "decision_time_total_ms": 2565.3912,
+      "dispatch_hold_min": 208.22399999999982,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 214120.0,
+      "decision_time_total_ms": 2576.7787,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 211820.0,
+      "decision_time_total_ms": 2464.5684,
+      "dispatch_hold_min": 737.9640000000036,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212700.0,
+      "decision_time_total_ms": 2605.9046,
+      "dispatch_hold_min": 2.082000000001262,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212980.0,
+      "decision_time_total_ms": 2515.4652,
+      "dispatch_hold_min": 8.245000000001305,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212980.0,
+      "decision_time_total_ms": 2520.5797,
+      "dispatch_hold_min": 16.727999999999916,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212140.0,
+      "decision_time_total_ms": 2560.8449,
+      "dispatch_hold_min": 29.142000000001623,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 211720.0,
+      "decision_time_total_ms": 2537.5307,
+      "dispatch_hold_min": 94.50399999999922,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212280.0,
+      "decision_time_total_ms": 2470.7384,
+      "dispatch_hold_min": 325.72900000000385,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 213420.0,
+      "decision_time_total_ms": 2513.9331,
+      "dispatch_hold_min": 199.9420000000016,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212880.0,
+      "decision_time_total_ms": 2561.1842,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 212480.0,
+      "decision_time_total_ms": 2464.5022,
+      "dispatch_hold_min": 730.5909999999957,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 213460.0,
+      "decision_time_total_ms": 2569.9887,
+      "dispatch_hold_min": 2.024000000000239,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 212880.0,
+      "decision_time_total_ms": 2540.8354,
+      "dispatch_hold_min": 7.732000000000767,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 211140.0,
+      "decision_time_total_ms": 2581.7667,
+      "dispatch_hold_min": 17.779999999999596,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 213360.0,
+      "decision_time_total_ms": 2570.2737,
+      "dispatch_hold_min": 30.372999999998882,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 211580.0,
+      "decision_time_total_ms": 2510.731,
+      "dispatch_hold_min": 105.137000000001,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 211420.0,
+      "decision_time_total_ms": 2506.7763,
+      "dispatch_hold_min": 344.89000000000163,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 211360.0,
+      "decision_time_total_ms": 2525.8071,
+      "dispatch_hold_min": 206.50900000000095,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 213100.0,
+      "decision_time_total_ms": 2523.0721,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 208980.0,
+      "decision_time_total_ms": 2441.0375,
+      "dispatch_hold_min": 732.3980000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 211920.0,
+      "decision_time_total_ms": 2575.9957,
+      "dispatch_hold_min": 1.9010000000005078,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212140.0,
+      "decision_time_total_ms": 2550.0129,
+      "dispatch_hold_min": 6.9529999999999035,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212040.0,
+      "decision_time_total_ms": 2581.331,
+      "dispatch_hold_min": 16.527999999998286,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 211920.0,
+      "decision_time_total_ms": 2592.5002,
+      "dispatch_hold_min": 26.436000000000185,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212720.0,
+      "decision_time_total_ms": 2539.6887,
+      "dispatch_hold_min": 94.17300000000137,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 211660.0,
+      "decision_time_total_ms": 2504.5411,
+      "dispatch_hold_min": 328.02699999999993,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212700.0,
+      "decision_time_total_ms": 2549.0042,
+      "dispatch_hold_min": 219.11499999999683,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212660.0,
+      "decision_time_total_ms": 2527.8355,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213100.0,
+      "decision_time_total_ms": 2615.2195,
+      "dispatch_hold_min": 720.9630000000016,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213540.0,
+      "decision_time_total_ms": 2600.7261,
+      "dispatch_hold_min": 2.035000000000416,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2581.9008,
+      "dispatch_hold_min": 7.333000000001206,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213900.0,
+      "decision_time_total_ms": 2545.0268,
+      "dispatch_hold_min": 17.439999999999678,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 214260.0,
+      "decision_time_total_ms": 2554.91,
+      "dispatch_hold_min": 30.65899999999965,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213860.0,
+      "decision_time_total_ms": 2496.9167,
+      "dispatch_hold_min": 94.79599999999918,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 214060.0,
+      "decision_time_total_ms": 2628.824,
+      "dispatch_hold_min": 338.3229999999998,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213760.0,
+      "decision_time_total_ms": 2656.8854,
+      "dispatch_hold_min": 204.99600000000152,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213000.0,
+      "decision_time_total_ms": 2566.1009,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212080.0,
+      "decision_time_total_ms": 2652.5944,
+      "dispatch_hold_min": 692.9310000000028,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212680.0,
+      "decision_time_total_ms": 2534.5962,
+      "dispatch_hold_min": 1.8969999999992027,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212360.0,
+      "decision_time_total_ms": 2553.104,
+      "dispatch_hold_min": 7.524000000000427,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 213600.0,
+      "decision_time_total_ms": 2535.4387,
+      "dispatch_hold_min": 18.18800000000082,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 211660.0,
+      "decision_time_total_ms": 2560.7624,
+      "dispatch_hold_min": 29.267000000001353,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 210960.0,
+      "decision_time_total_ms": 2484.1626,
+      "dispatch_hold_min": 96.84299999999737,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212500.0,
+      "decision_time_total_ms": 2474.8652,
+      "dispatch_hold_min": 328.61000000000274,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 211100.0,
+      "decision_time_total_ms": 2515.0808,
+      "dispatch_hold_min": 210.76199999999866,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 210880.0,
+      "decision_time_total_ms": 2565.8136,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 212340.0,
+      "decision_time_total_ms": 2481.3996,
+      "dispatch_hold_min": 766.8049999999996,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 214400.0,
+      "decision_time_total_ms": 2584.497,
+      "dispatch_hold_min": 2.524000000001095,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 214500.0,
+      "decision_time_total_ms": 2595.1765,
+      "dispatch_hold_min": 7.611999999998993,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213940.0,
+      "decision_time_total_ms": 2588.0017,
+      "dispatch_hold_min": 18.02999999999969,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 214200.0,
+      "decision_time_total_ms": 2563.8768,
+      "dispatch_hold_min": 31.325000000001218,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213500.0,
+      "decision_time_total_ms": 2514.6777,
+      "dispatch_hold_min": 94.61600000000342,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213580.0,
+      "decision_time_total_ms": 2528.822,
+      "dispatch_hold_min": 334.75199999999484,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 212620.0,
+      "decision_time_total_ms": 2581.6091,
+      "dispatch_hold_min": 218.32400000000388,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213160.0,
+      "decision_time_total_ms": 2586.9033,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 211620.0,
+      "decision_time_total_ms": 2524.9964,
+      "dispatch_hold_min": 702.3750000000019,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 214100.0,
+      "decision_time_total_ms": 2579.9635,
+      "dispatch_hold_min": 1.9840000000012168,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 210860.0,
+      "decision_time_total_ms": 2554.8416,
+      "dispatch_hold_min": 6.830999999999435,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213140.0,
+      "decision_time_total_ms": 2546.6423,
+      "dispatch_hold_min": 16.959999999999283,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213060.0,
+      "decision_time_total_ms": 2568.6327,
+      "dispatch_hold_min": 29.552000000000092,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213420.0,
+      "decision_time_total_ms": 2559.8614,
+      "dispatch_hold_min": 100.15500000000233,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213180.0,
+      "decision_time_total_ms": 2554.1917,
+      "dispatch_hold_min": 320.23600000000147,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 212900.0,
+      "decision_time_total_ms": 2591.873,
+      "dispatch_hold_min": 209.88600000000028,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213340.0,
+      "decision_time_total_ms": 2605.7298,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213100.0,
+      "decision_time_total_ms": 2598.2746,
+      "dispatch_hold_min": 724.0090000000035,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213420.0,
+      "decision_time_total_ms": 2587.7317,
+      "dispatch_hold_min": 2.158999999999942,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 212600.0,
+      "decision_time_total_ms": 2580.845,
+      "dispatch_hold_min": 7.080999999998802,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213320.0,
+      "decision_time_total_ms": 2531.5636,
+      "dispatch_hold_min": 20.076999999997042,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213860.0,
+      "decision_time_total_ms": 2574.0534,
+      "dispatch_hold_min": 27.967999999999137,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213900.0,
+      "decision_time_total_ms": 2545.8797,
+      "dispatch_hold_min": 97.60200000000071,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213780.0,
+      "decision_time_total_ms": 2480.4843,
+      "dispatch_hold_min": 344.87700000000393,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213860.0,
+      "decision_time_total_ms": 2488.0406,
+      "dispatch_hold_min": 210.7549999999965,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 214280.0,
+      "decision_time_total_ms": 2568.5933,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211000.0,
+      "decision_time_total_ms": 2477.889,
+      "dispatch_hold_min": 715.6809999999969,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211760.0,
+      "decision_time_total_ms": 2604.839,
+      "dispatch_hold_min": 1.5580000000007956,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211340.0,
+      "decision_time_total_ms": 2548.776,
+      "dispatch_hold_min": 7.829000000001329,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211940.0,
+      "decision_time_total_ms": 2540.5077,
+      "dispatch_hold_min": 19.98100000000077,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211660.0,
+      "decision_time_total_ms": 2535.6596,
+      "dispatch_hold_min": 29.493999999999595,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 212200.0,
+      "decision_time_total_ms": 2524.385,
+      "dispatch_hold_min": 96.97399999999874,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 210280.0,
+      "decision_time_total_ms": 2487.3629,
+      "dispatch_hold_min": 331.5509999999996,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211520.0,
+      "decision_time_total_ms": 2601.2145,
+      "dispatch_hold_min": 216.4270000000002,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 212580.0,
+      "decision_time_total_ms": 2583.6511,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 212660.0,
+      "decision_time_total_ms": 2640.6128,
+      "dispatch_hold_min": 752.9499999999965,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213700.0,
+      "decision_time_total_ms": 2683.1156,
+      "dispatch_hold_min": 2.0269999999996386,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213740.0,
+      "decision_time_total_ms": 2663.3918,
+      "dispatch_hold_min": 7.939000000000139,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213920.0,
+      "decision_time_total_ms": 2679.451,
+      "dispatch_hold_min": 18.576999999999146,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213620.0,
+      "decision_time_total_ms": 2688.1133,
+      "dispatch_hold_min": 29.99299999999736,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213660.0,
+      "decision_time_total_ms": 2669.0891,
+      "dispatch_hold_min": 98.1459999999993,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 212820.0,
+      "decision_time_total_ms": 2622.3221,
+      "dispatch_hold_min": 340.2510000000018,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213460.0,
+      "decision_time_total_ms": 2716.87,
+      "dispatch_hold_min": 217.1409999999989,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 214260.0,
+      "decision_time_total_ms": 2695.3074,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 212880.0,
+      "decision_time_total_ms": 2537.1486,
+      "dispatch_hold_min": 754.6089999999971,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 214520.0,
+      "decision_time_total_ms": 2681.7038,
+      "dispatch_hold_min": 2.027999999999757,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2661.3154,
+      "dispatch_hold_min": 7.81300000000067,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 213480.0,
+      "decision_time_total_ms": 2669.5801,
+      "dispatch_hold_min": 19.05799999999958,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 215540.0,
+      "decision_time_total_ms": 2650.9743,
+      "dispatch_hold_min": 27.834000000000426,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 213560.0,
+      "decision_time_total_ms": 2650.5311,
+      "dispatch_hold_min": 98.36799999999975,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 213560.0,
+      "decision_time_total_ms": 2602.0142,
+      "dispatch_hold_min": 330.0139999999967,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 212700.0,
+      "decision_time_total_ms": 2581.2777,
+      "dispatch_hold_min": 215.93100000000084,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 212920.0,
+      "decision_time_total_ms": 2670.4075,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211960.0,
+      "decision_time_total_ms": 2534.2548,
+      "dispatch_hold_min": 762.7150000000017,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 212520.0,
+      "decision_time_total_ms": 2632.2601,
+      "dispatch_hold_min": 2.023000000000419,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211240.0,
+      "decision_time_total_ms": 2647.9253,
+      "dispatch_hold_min": 8.135999999999559,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 210820.0,
+      "decision_time_total_ms": 2626.9793,
+      "dispatch_hold_min": 17.09900000000156,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211440.0,
+      "decision_time_total_ms": 2595.1492,
+      "dispatch_hold_min": 29.5670000000029,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211860.0,
+      "decision_time_total_ms": 2567.9137,
+      "dispatch_hold_min": 98.83699999999995,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211020.0,
+      "decision_time_total_ms": 2543.2219,
+      "dispatch_hold_min": 339.66399999999715,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211840.0,
+      "decision_time_total_ms": 2553.4766,
+      "dispatch_hold_min": 208.13200000000126,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 210920.0,
+      "decision_time_total_ms": 2606.6329,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 212460.0,
+      "decision_time_total_ms": 2552.9235,
+      "dispatch_hold_min": 736.2809999999981,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213720.0,
+      "decision_time_total_ms": 2462.1387,
+      "dispatch_hold_min": 1.969000000000495,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 214080.0,
+      "decision_time_total_ms": 2543.6937,
+      "dispatch_hold_min": 8.30899999999891,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213540.0,
+      "decision_time_total_ms": 2542.0722,
+      "dispatch_hold_min": 17.091000000000932,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213020.0,
+      "decision_time_total_ms": 2628.0401,
+      "dispatch_hold_min": 29.21500000000063,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 211260.0,
+      "decision_time_total_ms": 2504.8157,
+      "dispatch_hold_min": 100.53799999999875,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213200.0,
+      "decision_time_total_ms": 2545.6842,
+      "dispatch_hold_min": 332.1460000000038,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 212200.0,
+      "decision_time_total_ms": 2567.0522,
+      "dispatch_hold_min": 207.35699999999923,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213760.0,
+      "decision_time_total_ms": 2477.9718,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 211980.0,
+      "decision_time_total_ms": 2567.1387,
+      "dispatch_hold_min": 729.6080000000023,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212920.0,
+      "decision_time_total_ms": 2664.3334,
+      "dispatch_hold_min": 2.0299999999998057,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 213760.0,
+      "decision_time_total_ms": 2651.3579,
+      "dispatch_hold_min": 7.9729999999993915,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212120.0,
+      "decision_time_total_ms": 2629.7215,
+      "dispatch_hold_min": 20.403000000001143,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212000.0,
+      "decision_time_total_ms": 2641.9859,
+      "dispatch_hold_min": 29.319999999999986,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212420.0,
+      "decision_time_total_ms": 2630.1045,
+      "dispatch_hold_min": 93.64400000000097,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 211940.0,
+      "decision_time_total_ms": 2609.4207,
+      "dispatch_hold_min": 329.69700000000057,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 213500.0,
+      "decision_time_total_ms": 2614.4619,
+      "dispatch_hold_min": 211.44900000000308,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212700.0,
+      "decision_time_total_ms": 2626.5511,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 212160.0,
+      "decision_time_total_ms": 2597.7421,
+      "dispatch_hold_min": 722.5669999999997,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 214700.0,
+      "decision_time_total_ms": 2566.9877,
+      "dispatch_hold_min": 2.1650000000006386,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 212700.0,
+      "decision_time_total_ms": 2607.0374,
+      "dispatch_hold_min": 7.735000000000081,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213620.0,
+      "decision_time_total_ms": 2613.4449,
+      "dispatch_hold_min": 16.456000000000408,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213680.0,
+      "decision_time_total_ms": 2615.4754,
+      "dispatch_hold_min": 28.24299999999952,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213180.0,
+      "decision_time_total_ms": 2607.7464,
+      "dispatch_hold_min": 94.5730000000006,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213840.0,
+      "decision_time_total_ms": 2609.6642,
+      "dispatch_hold_min": 339.21999999999656,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213560.0,
+      "decision_time_total_ms": 2660.8791,
+      "dispatch_hold_min": 212.79900000000174,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 214220.0,
+      "decision_time_total_ms": 2644.3753,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 211380.0,
+      "decision_time_total_ms": 2589.3446,
+      "dispatch_hold_min": 748.4669999999959,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213200.0,
+      "decision_time_total_ms": 2688.0194,
+      "dispatch_hold_min": 1.840999999999788,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213420.0,
+      "decision_time_total_ms": 2639.8392,
+      "dispatch_hold_min": 7.015000000000903,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 214460.0,
+      "decision_time_total_ms": 2663.9639,
+      "dispatch_hold_min": 17.714000000000816,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213360.0,
+      "decision_time_total_ms": 2640.096,
+      "dispatch_hold_min": 28.48200000000081,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 212980.0,
+      "decision_time_total_ms": 2622.2503,
+      "dispatch_hold_min": 96.79699999999937,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213040.0,
+      "decision_time_total_ms": 2605.3136,
+      "dispatch_hold_min": 332.2710000000006,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213640.0,
+      "decision_time_total_ms": 2631.4776,
+      "dispatch_hold_min": 218.1089999999996,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213460.0,
+      "decision_time_total_ms": 2639.2617,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211040.0,
+      "decision_time_total_ms": 2521.774,
+      "dispatch_hold_min": 752.8240000000033,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 212520.0,
+      "decision_time_total_ms": 2667.0814,
+      "dispatch_hold_min": 2.321999999998148,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211540.0,
+      "decision_time_total_ms": 2635.7832,
+      "dispatch_hold_min": 7.7390000000001145,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211660.0,
+      "decision_time_total_ms": 2633.0309,
+      "dispatch_hold_min": 19.455000000002016,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 213420.0,
+      "decision_time_total_ms": 2675.3925,
+      "dispatch_hold_min": 29.309999999999334,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211920.0,
+      "decision_time_total_ms": 2624.9412,
+      "dispatch_hold_min": 104.97000000000085,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211840.0,
+      "decision_time_total_ms": 2604.3554,
+      "dispatch_hold_min": 332.817999999996,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211980.0,
+      "decision_time_total_ms": 2593.5908,
+      "dispatch_hold_min": 216.01000000000187,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211640.0,
+      "decision_time_total_ms": 2664.8933,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212720.0,
+      "decision_time_total_ms": 2634.4229,
+      "dispatch_hold_min": 746.2819999999984,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212620.0,
+      "decision_time_total_ms": 2740.6538,
+      "dispatch_hold_min": 1.8219999999996688,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 213520.0,
+      "decision_time_total_ms": 2715.7193,
+      "dispatch_hold_min": 7.274999999998123,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212580.0,
+      "decision_time_total_ms": 2734.0312,
+      "dispatch_hold_min": 17.49699999999931,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 214020.0,
+      "decision_time_total_ms": 2770.9171,
+      "dispatch_hold_min": 28.343999999999838,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 213520.0,
+      "decision_time_total_ms": 2691.2418,
+      "dispatch_hold_min": 98.1629999999984,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212380.0,
+      "decision_time_total_ms": 2677.6206,
+      "dispatch_hold_min": 341.44499999999994,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 211840.0,
+      "decision_time_total_ms": 2671.6093,
+      "dispatch_hold_min": 213.11699999999684,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 213300.0,
+      "decision_time_total_ms": 2697.9623,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212480.0,
+      "decision_time_total_ms": 2614.9047,
+      "dispatch_hold_min": 769.4550000000064,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212660.0,
+      "decision_time_total_ms": 2686.2708,
+      "dispatch_hold_min": 2.2670000000010297,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213540.0,
+      "decision_time_total_ms": 2727.9364,
+      "dispatch_hold_min": 7.29800000000132,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213040.0,
+      "decision_time_total_ms": 2683.3666,
+      "dispatch_hold_min": 16.067000000001208,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213560.0,
+      "decision_time_total_ms": 2765.2011,
+      "dispatch_hold_min": 27.409000000001328,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212020.0,
+      "decision_time_total_ms": 2630.8135,
+      "dispatch_hold_min": 99.72599999999969,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212080.0,
+      "decision_time_total_ms": 2638.6921,
+      "dispatch_hold_min": 332.23800000000034,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212580.0,
+      "decision_time_total_ms": 2642.9268,
+      "dispatch_hold_min": 211.0149999999993,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213220.0,
+      "decision_time_total_ms": 2716.101,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2410.4974,
+      "dispatch_hold_min": 745.4449999999981,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2550.3936,
+      "dispatch_hold_min": 2.2899999999991927,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215560.0,
+      "decision_time_total_ms": 2551.2928,
+      "dispatch_hold_min": 7.552000000001563,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 216200.0,
+      "decision_time_total_ms": 2558.6059,
+      "dispatch_hold_min": 19.162000000000063,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 216240.0,
+      "decision_time_total_ms": 2524.2243,
+      "dispatch_hold_min": 29.22699999999923,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215420.0,
+      "decision_time_total_ms": 2492.3732,
+      "dispatch_hold_min": 106.0810000000003,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 214140.0,
+      "decision_time_total_ms": 2512.9918,
+      "dispatch_hold_min": 336.0899999999995,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 214760.0,
+      "decision_time_total_ms": 2529.0384,
+      "dispatch_hold_min": 215.22799999999887,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2536.9069,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 214760.0,
+      "decision_time_total_ms": 2427.3576,
+      "dispatch_hold_min": 754.999999999999,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 214920.0,
+      "decision_time_total_ms": 2495.0874,
+      "dispatch_hold_min": 2.067000000000423,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2455.5002,
+      "dispatch_hold_min": 8.91499999999899,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2488.2593,
+      "dispatch_hold_min": 16.80699999999964,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2480.0053,
+      "dispatch_hold_min": 31.725999999999495,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 214060.0,
+      "decision_time_total_ms": 2458.168,
+      "dispatch_hold_min": 102.94700000000111,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 215580.0,
+      "decision_time_total_ms": 2455.9257,
+      "dispatch_hold_min": 340.47600000000074,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 214960.0,
+      "decision_time_total_ms": 2470.0114,
+      "dispatch_hold_min": 207.30200000000065,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 216060.0,
+      "decision_time_total_ms": 2500.9192,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 214540.0,
+      "decision_time_total_ms": 2507.2346,
+      "dispatch_hold_min": 739.6799999999959,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2591.427,
+      "dispatch_hold_min": 2.073999999999085,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 216280.0,
+      "decision_time_total_ms": 2572.1712,
+      "dispatch_hold_min": 7.329000000000065,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 214540.0,
+      "decision_time_total_ms": 2620.2772,
+      "dispatch_hold_min": 16.87099999999983,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 215740.0,
+      "decision_time_total_ms": 2609.2776,
+      "dispatch_hold_min": 29.261999999999773,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2536.538,
+      "dispatch_hold_min": 106.79399999999953,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 215000.0,
+      "decision_time_total_ms": 2497.5932,
+      "dispatch_hold_min": 338.3310000000002,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 216620.0,
+      "decision_time_total_ms": 2471.7698,
+      "dispatch_hold_min": 205.7940000000007,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 214780.0,
+      "decision_time_total_ms": 2575.0466,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 214140.0,
+      "decision_time_total_ms": 2395.6621,
+      "dispatch_hold_min": 727.4389999999986,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 214780.0,
+      "decision_time_total_ms": 2516.6771,
+      "dispatch_hold_min": 1.9740000000005438,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 216440.0,
+      "decision_time_total_ms": 2505.4817,
+      "dispatch_hold_min": 7.121999999999659,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2501.3189,
+      "dispatch_hold_min": 17.199999999999648,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2510.1844,
+      "dispatch_hold_min": 28.27500000000024,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2413.8716,
+      "dispatch_hold_min": 96.13400000000206,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 215420.0,
+      "decision_time_total_ms": 2487.1749,
+      "dispatch_hold_min": 333.89399999999983,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 216100.0,
+      "decision_time_total_ms": 2451.861,
+      "dispatch_hold_min": 214.46400000000034,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 216000.0,
+      "decision_time_total_ms": 2544.6732,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 214820.0,
+      "decision_time_total_ms": 2390.5351,
+      "dispatch_hold_min": 737.656999999999,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215960.0,
+      "decision_time_total_ms": 2495.5459,
+      "dispatch_hold_min": 2.111000000000267,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215600.0,
+      "decision_time_total_ms": 2475.9129,
+      "dispatch_hold_min": 7.505999999999332,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215540.0,
+      "decision_time_total_ms": 2501.0394,
+      "dispatch_hold_min": 16.702999999998973,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 216260.0,
+      "decision_time_total_ms": 2507.9593,
+      "dispatch_hold_min": 31.559000000000964,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215780.0,
+      "decision_time_total_ms": 2463.6819,
+      "dispatch_hold_min": 98.01299999999803,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215800.0,
+      "decision_time_total_ms": 2454.8494,
+      "dispatch_hold_min": 337.5260000000006,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215820.0,
+      "decision_time_total_ms": 2446.0914,
+      "dispatch_hold_min": 201.33200000000318,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 214200.0,
+      "decision_time_total_ms": 2541.569,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214100.0,
+      "decision_time_total_ms": 2415.7245,
+      "dispatch_hold_min": 719.1179999999986,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 216240.0,
+      "decision_time_total_ms": 2535.0987,
+      "dispatch_hold_min": 2.049999999999109,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214120.0,
+      "decision_time_total_ms": 2497.7324,
+      "dispatch_hold_min": 7.3050000000017405,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 216600.0,
+      "decision_time_total_ms": 2496.9997,
+      "dispatch_hold_min": 19.110000000000333,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 215440.0,
+      "decision_time_total_ms": 2516.3605,
+      "dispatch_hold_min": 31.593000000000437,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 215220.0,
+      "decision_time_total_ms": 2476.1506,
+      "dispatch_hold_min": 102.03399999999837,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 216020.0,
+      "decision_time_total_ms": 2374.4566,
+      "dispatch_hold_min": 334.3520000000009,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214180.0,
+      "decision_time_total_ms": 2430.0608,
+      "dispatch_hold_min": 215.11300000000261,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214320.0,
+      "decision_time_total_ms": 2510.3665,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2422.0637,
+      "dispatch_hold_min": 758.9659999999949,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215240.0,
+      "decision_time_total_ms": 2486.5112,
+      "dispatch_hold_min": 2.3369999999999465,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215480.0,
+      "decision_time_total_ms": 2489.0828,
+      "dispatch_hold_min": 7.708999999998774,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 216560.0,
+      "decision_time_total_ms": 2499.2367,
+      "dispatch_hold_min": 16.750999999998896,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215580.0,
+      "decision_time_total_ms": 2477.7348,
+      "dispatch_hold_min": 30.51999999999797,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215360.0,
+      "decision_time_total_ms": 2477.1521,
+      "dispatch_hold_min": 96.76999999999879,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 216140.0,
+      "decision_time_total_ms": 2427.7611,
+      "dispatch_hold_min": 335.33199999999806,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2446.5071,
+      "dispatch_hold_min": 214.36099999999954,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215740.0,
+      "decision_time_total_ms": 2536.6817,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215160.0,
+      "decision_time_total_ms": 2501.1152,
+      "dispatch_hold_min": 721.6550000000038,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215600.0,
+      "decision_time_total_ms": 2720.5498,
+      "dispatch_hold_min": 1.994999999999763,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 216680.0,
+      "decision_time_total_ms": 2650.8981,
+      "dispatch_hold_min": 7.288000000000508,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215040.0,
+      "decision_time_total_ms": 2705.4276,
+      "dispatch_hold_min": 17.937999999999946,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215660.0,
+      "decision_time_total_ms": 2704.2006,
+      "dispatch_hold_min": 29.378999999999465,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2647.812,
+      "dispatch_hold_min": 101.79799999999992,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2533.8901,
+      "dispatch_hold_min": 335.91200000000083,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215260.0,
+      "decision_time_total_ms": 2539.2127,
+      "dispatch_hold_min": 219.15299999999965,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 216240.0,
+      "decision_time_total_ms": 2717.601,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215300.0,
+      "decision_time_total_ms": 2408.9376,
+      "dispatch_hold_min": 743.607,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 216780.0,
+      "decision_time_total_ms": 2574.2311,
+      "dispatch_hold_min": 2.273000000000202,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215400.0,
+      "decision_time_total_ms": 2516.7468,
+      "dispatch_hold_min": 8.012999999998705,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215480.0,
+      "decision_time_total_ms": 2536.2258,
+      "dispatch_hold_min": 19.954999999999757,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 214060.0,
+      "decision_time_total_ms": 2475.7779,
+      "dispatch_hold_min": 28.1129999999998,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2446.9697,
+      "dispatch_hold_min": 103.9409999999994,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215960.0,
+      "decision_time_total_ms": 2427.8109,
+      "dispatch_hold_min": 348.714000000002,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 216300.0,
+      "decision_time_total_ms": 2434.7282,
+      "dispatch_hold_min": 217.61200000000022,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 216320.0,
+      "decision_time_total_ms": 2570.874,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 214880.0,
+      "decision_time_total_ms": 2377.4393,
+      "dispatch_hold_min": 755.5929999999955,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 216460.0,
+      "decision_time_total_ms": 2529.9007,
+      "dispatch_hold_min": 1.8769999999993914,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2504.301,
+      "dispatch_hold_min": 8.356999999999758,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 215580.0,
+      "decision_time_total_ms": 2521.0992,
+      "dispatch_hold_min": 20.521000000000505,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 216140.0,
+      "decision_time_total_ms": 2497.3004,
+      "dispatch_hold_min": 29.97000000000272,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2456.2246,
+      "dispatch_hold_min": 102.27299999999883,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 213600.0,
+      "decision_time_total_ms": 2403.1505,
+      "dispatch_hold_min": 342.3720000000019,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 214300.0,
+      "decision_time_total_ms": 2458.2334,
+      "dispatch_hold_min": 217.48500000000388,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 215380.0,
+      "decision_time_total_ms": 2485.8939,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215200.0,
+      "decision_time_total_ms": 2419.8049,
+      "dispatch_hold_min": 744.363999999997,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2490.2499,
+      "dispatch_hold_min": 1.967999999999158,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 214760.0,
+      "decision_time_total_ms": 2513.4352,
+      "dispatch_hold_min": 7.589000000000315,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215720.0,
+      "decision_time_total_ms": 2484.0339,
+      "dispatch_hold_min": 18.39799999999903,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 216240.0,
+      "decision_time_total_ms": 2513.5174,
+      "dispatch_hold_min": 30.031000000000837,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215020.0,
+      "decision_time_total_ms": 2465.462,
+      "dispatch_hold_min": 98.21199999999826,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 214600.0,
+      "decision_time_total_ms": 2465.5893,
+      "dispatch_hold_min": 343.7190000000026,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 214600.0,
+      "decision_time_total_ms": 2469.3068,
+      "dispatch_hold_min": 219.85300000000012,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215740.0,
+      "decision_time_total_ms": 2506.4313,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 215300.0,
+      "decision_time_total_ms": 2577.5136,
+      "dispatch_hold_min": 742.3770000000007,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216980.0,
+      "decision_time_total_ms": 2670.7345,
+      "dispatch_hold_min": 2.1879999999999526,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216140.0,
+      "decision_time_total_ms": 2706.3465,
+      "dispatch_hold_min": 8.122000000000298,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 214900.0,
+      "decision_time_total_ms": 2677.8899,
+      "dispatch_hold_min": 19.721999999998744,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216840.0,
+      "decision_time_total_ms": 2665.501,
+      "dispatch_hold_min": 29.27300000000022,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216620.0,
+      "decision_time_total_ms": 2621.154,
+      "dispatch_hold_min": 101.46599999999826,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2619.1939,
+      "dispatch_hold_min": 330.1749999999985,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 214840.0,
+      "decision_time_total_ms": 2592.0132,
+      "dispatch_hold_min": 214.08000000000143,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 214800.0,
+      "decision_time_total_ms": 2678.3626,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215300.0,
+      "decision_time_total_ms": 2397.3765,
+      "dispatch_hold_min": 736.748000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 217020.0,
+      "decision_time_total_ms": 2533.7391,
+      "dispatch_hold_min": 2.09999999999928,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215400.0,
+      "decision_time_total_ms": 2517.8022,
+      "dispatch_hold_min": 8.472999999999434,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215460.0,
+      "decision_time_total_ms": 2526.4665,
+      "dispatch_hold_min": 16.625999999999955,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 216380.0,
+      "decision_time_total_ms": 2503.3613,
+      "dispatch_hold_min": 30.736999999999675,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 213960.0,
+      "decision_time_total_ms": 2491.8353,
+      "dispatch_hold_min": 100.71600000000082,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215780.0,
+      "decision_time_total_ms": 2509.4363,
+      "dispatch_hold_min": 335.7479999999987,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215900.0,
+      "decision_time_total_ms": 2522.0149,
+      "dispatch_hold_min": 222.04199999999705,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215100.0,
+      "decision_time_total_ms": 2556.585,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 215020.0,
+      "decision_time_total_ms": 2308.274,
+      "dispatch_hold_min": 763.7099999999974,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216660.0,
+      "decision_time_total_ms": 2456.3412,
+      "dispatch_hold_min": 2.04999999999983,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216520.0,
+      "decision_time_total_ms": 2447.4301,
+      "dispatch_hold_min": 8.027000000000463,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 217000.0,
+      "decision_time_total_ms": 2458.1586,
+      "dispatch_hold_min": 16.312999999998638,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2439.4375,
+      "dispatch_hold_min": 29.00699999999918,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 214240.0,
+      "decision_time_total_ms": 2367.9149,
+      "dispatch_hold_min": 103.34799999999653,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 215320.0,
+      "decision_time_total_ms": 2383.6428,
+      "dispatch_hold_min": 334.70899999999904,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216700.0,
+      "decision_time_total_ms": 2349.6162,
+      "dispatch_hold_min": 213.40499999999827,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216480.0,
+      "decision_time_total_ms": 2466.7571,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214620.0,
+      "decision_time_total_ms": 2469.9104,
+      "dispatch_hold_min": 740.4490000000025,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214960.0,
+      "decision_time_total_ms": 2554.6549,
+      "dispatch_hold_min": 1.8870000000002314,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 216040.0,
+      "decision_time_total_ms": 2550.2461,
+      "dispatch_hold_min": 7.467999999999282,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 216680.0,
+      "decision_time_total_ms": 2541.0744,
+      "dispatch_hold_min": 21.069000000001083,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 216600.0,
+      "decision_time_total_ms": 2556.428,
+      "dispatch_hold_min": 32.69300000000103,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 215340.0,
+      "decision_time_total_ms": 2561.6645,
+      "dispatch_hold_min": 97.52299999999943,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214740.0,
+      "decision_time_total_ms": 2481.1029,
+      "dispatch_hold_min": 334.58600000000035,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 215660.0,
+      "decision_time_total_ms": 2515.7279,
+      "dispatch_hold_min": 215.57800000000086,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2564.5805,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215660.0,
+      "decision_time_total_ms": 2441.6087,
+      "dispatch_hold_min": 757.8809999999969,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215360.0,
+      "decision_time_total_ms": 2647.9993,
+      "dispatch_hold_min": 1.9540000000003417,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 214820.0,
+      "decision_time_total_ms": 2650.6778,
+      "dispatch_hold_min": 7.947000000000212,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215800.0,
+      "decision_time_total_ms": 2585.1208,
+      "dispatch_hold_min": 16.93000000000142,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215980.0,
+      "decision_time_total_ms": 2590.6888,
+      "dispatch_hold_min": 30.298999999999758,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215460.0,
+      "decision_time_total_ms": 2551.1406,
+      "dispatch_hold_min": 100.20400000000163,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 216160.0,
+      "decision_time_total_ms": 2538.6954,
+      "dispatch_hold_min": 339.9320000000005,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2528.1611,
+      "dispatch_hold_min": 210.22200000000396,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 216060.0,
+      "decision_time_total_ms": 2643.0323,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 213880.0,
+      "decision_time_total_ms": 2483.8542,
+      "dispatch_hold_min": 750.4669999999952,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 217140.0,
+      "decision_time_total_ms": 2553.4809,
+      "dispatch_hold_min": 1.9269999999998007,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215440.0,
+      "decision_time_total_ms": 2523.1705,
+      "dispatch_hold_min": 7.233000000000295,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 216420.0,
+      "decision_time_total_ms": 2553.4068,
+      "dispatch_hold_min": 17.5950000000009,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 214820.0,
+      "decision_time_total_ms": 2597.6631,
+      "dispatch_hold_min": 29.042999999999253,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215560.0,
+      "decision_time_total_ms": 2503.8969,
+      "dispatch_hold_min": 98.98899999999813,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215040.0,
+      "decision_time_total_ms": 2516.27,
+      "dispatch_hold_min": 330.80100000000084,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215560.0,
+      "decision_time_total_ms": 2535.542,
+      "dispatch_hold_min": 212.8839999999984,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 216680.0,
+      "decision_time_total_ms": 2517.8013,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215760.0,
+      "decision_time_total_ms": 2552.4122,
+      "dispatch_hold_min": 761.9249999999962,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215800.0,
+      "decision_time_total_ms": 2631.8304,
+      "dispatch_hold_min": 2.3859999999989085,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 213940.0,
+      "decision_time_total_ms": 2645.562,
+      "dispatch_hold_min": 8.087999999999763,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215880.0,
+      "decision_time_total_ms": 2649.5539,
+      "dispatch_hold_min": 19.133000000000592,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215840.0,
+      "decision_time_total_ms": 2628.2864,
+      "dispatch_hold_min": 29.336999999999776,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215180.0,
+      "decision_time_total_ms": 2614.1652,
+      "dispatch_hold_min": 103.30799999999971,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 216220.0,
+      "decision_time_total_ms": 2526.8615,
+      "dispatch_hold_min": 342.2370000000029,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 214740.0,
+      "decision_time_total_ms": 2569.5583,
+      "dispatch_hold_min": 212.0299999999992,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 216600.0,
+      "decision_time_total_ms": 2621.8501,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215300.0,
+      "decision_time_total_ms": 2555.8556,
+      "dispatch_hold_min": 762.3770000000004,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215920.0,
+      "decision_time_total_ms": 2782.1507,
+      "dispatch_hold_min": 1.9549999999994796,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215660.0,
+      "decision_time_total_ms": 2648.1145,
+      "dispatch_hold_min": 7.142000000000358,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 213580.0,
+      "decision_time_total_ms": 2695.7695,
+      "dispatch_hold_min": 16.875999999998932,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215020.0,
+      "decision_time_total_ms": 2657.1859,
+      "dispatch_hold_min": 29.775999999998035,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215420.0,
+      "decision_time_total_ms": 2644.5375,
+      "dispatch_hold_min": 98.5949999999995,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215100.0,
+      "decision_time_total_ms": 2556.2973,
+      "dispatch_hold_min": 344.887000000001,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2585.411,
+      "dispatch_hold_min": 211.8349999999977,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 216580.0,
+      "decision_time_total_ms": 2679.757,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    },
+    {
+      "label": "analytical",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 213800.0,
+      "decision_time_total_ms": 2476.0855,
+      "dispatch_hold_min": 729.0829999999988,
+      "safe": true
+    },
+    {
+      "label": "fixed_025",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 213340.0,
+      "decision_time_total_ms": 2654.79,
+      "dispatch_hold_min": 2.4520000000011457,
+      "safe": true
+    },
+    {
+      "label": "fixed_050",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 216940.0,
+      "decision_time_total_ms": 2601.2561,
+      "dispatch_hold_min": 8.660000000003105,
+      "safe": true
+    },
+    {
+      "label": "fixed_075",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 215400.0,
+      "decision_time_total_ms": 2637.7193,
+      "dispatch_hold_min": 16.469000000001593,
+      "safe": true
+    },
+    {
+      "label": "fixed_100",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 216860.0,
+      "decision_time_total_ms": 2592.1626,
+      "dispatch_hold_min": 28.411000000003156,
+      "safe": true
+    },
+    {
+      "label": "fixed_200",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 214460.0,
+      "decision_time_total_ms": 2589.3529,
+      "dispatch_hold_min": 102.0830000000038,
+      "safe": true
+    },
+    {
+      "label": "fixed_430",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 215940.0,
+      "decision_time_total_ms": 2536.2763,
+      "dispatch_hold_min": 344.74800000000323,
+      "safe": true
+    },
+    {
+      "label": "learned_active",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 214300.0,
+      "decision_time_total_ms": 2540.2777,
+      "dispatch_hold_min": 214.20700000000198,
+      "safe": true
+    },
+    {
+      "label": "zero_wait",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 215920.0,
+      "decision_time_total_ms": 2639.3334,
+      "dispatch_hold_min": 0.0,
+      "safe": true
+    }
+  ]
+}

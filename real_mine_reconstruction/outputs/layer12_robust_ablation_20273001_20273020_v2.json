@@ -1,0 +1,1927 @@
+{
+  "_schema_version": "layer12-robust-ablation.v1",
+  "description": "Module ablation of DR-SS-AMBC (ETA prediction and cost shaping).",
+  "protocol": {
+    "truck_count": 100,
+    "seeds": [
+      20273001,
+      20273002,
+      20273003,
+      20273004,
+      20273005,
+      20273006,
+      20273007,
+      20273008,
+      20273009,
+      20273010,
+      20273011,
+      20273012,
+      20273013,
+      20273014,
+      20273015,
+      20273016,
+      20273017,
+      20273018,
+      20273019,
+      20273020
+    ],
+    "profiles": [
+      "nominal",
+      "compound_severe"
+    ],
+    "config_path": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\real_mine_reconstruction\\configs\\layer12_robust_trained_v2.json"
+  },
+  "summaries": {
+    "nominal": {
+      "variants": {
+        "full": {
+          "tons": {
+            "mean": 215545.0,
+            "sd": 752.48011,
+            "ci95_low": 215192.830572,
+            "ci95_high": 215897.169428
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2932.734
+        },
+        "oracle_gap": {
+          "tons": {
+            "mean": 215545.0,
+            "sd": 752.48011,
+            "ci95_low": 215192.830572,
+            "ci95_high": 215897.169428
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2921.069
+        },
+        "no_shaping": {
+          "tons": {
+            "mean": 215667.0,
+            "sd": 810.802721,
+            "ci95_low": 215287.534913,
+            "ci95_high": 216046.465087
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2460.248
+        },
+        "oracle_no_shape": {
+          "tons": {
+            "mean": 215667.0,
+            "sd": 810.802721,
+            "ci95_low": 215287.534913,
+            "ci95_high": 216046.465087
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2494.132
+        }
+      },
+      "delta_vs_full": {
+        "oracle_gap": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "no_shaping": {
+          "mean": 122.0,
+          "sd": 1151.966739,
+          "ci95_low": -417.133808,
+          "ci95_high": 661.133808
+        },
+        "oracle_no_shape": {
+          "mean": 122.0,
+          "sd": 1151.966739,
+          "ci95_low": -417.133808,
+          "ci95_high": 661.133808
+        }
+      }
+    },
+    "compound_severe": {
+      "variants": {
+        "full": {
+          "tons": {
+            "mean": 185109.0,
+            "sd": 3099.72138,
+            "ci95_low": 183658.294407,
+            "ci95_high": 186559.705593
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2743.863
+        },
+        "oracle_gap": {
+          "tons": {
+            "mean": 185109.0,
+            "sd": 3099.72138,
+            "ci95_low": 183658.294407,
+            "ci95_high": 186559.705593
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2751.667
+        },
+        "no_shaping": {
+          "tons": {
+            "mean": 184681.0,
+            "sd": 3002.963273,
+            "ci95_low": 183275.578324,
+            "ci95_high": 186086.421676
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2304.883
+        },
+        "oracle_no_shape": {
+          "tons": {
+            "mean": 184681.0,
+            "sd": 3002.963273,
+            "ci95_low": 183275.578324,
+            "ci95_high": 186086.421676
+          },
+          "safe_rate": 1,
+          "decision_ms_mean": 2271.035
+        }
+      },
+      "delta_vs_full": {
+        "oracle_gap": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "no_shaping": {
+          "mean": -428.0,
+          "sd": 4272.834139,
+          "ci95_low": -2427.735984,
+          "ci95_high": 1571.735984
+        },
+        "oracle_no_shape": {
+          "mean": -428.0,
+          "sd": 4272.834139,
+          "ci95_low": -2427.735984,
+          "ci95_high": 1571.735984
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273001,
+      "total_tons": 184500.0,
+      "decision_time_total_ms": 2759.3498,
+      "batch_count": 2579,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273002,
+      "total_tons": 184000.0,
+      "decision_time_total_ms": 2761.6616,
+      "batch_count": 2604,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273003,
+      "total_tons": 181900.0,
+      "decision_time_total_ms": 2716.5268,
+      "batch_count": 2606,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273004,
+      "total_tons": 187740.0,
+      "decision_time_total_ms": 2755.0671,
+      "batch_count": 2638,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273005,
+      "total_tons": 184860.0,
+      "decision_time_total_ms": 2775.1345,
+      "batch_count": 2619,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273006,
+      "total_tons": 189280.0,
+      "decision_time_total_ms": 2736.5211,
+      "batch_count": 2678,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273007,
+      "total_tons": 189540.0,
+      "decision_time_total_ms": 2769.3537,
+      "batch_count": 2631,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273008,
+      "total_tons": 179680.0,
+      "decision_time_total_ms": 2774.8575,
+      "batch_count": 2609,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273009,
+      "total_tons": 189600.0,
+      "decision_time_total_ms": 2745.9014,
+      "batch_count": 2657,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273010,
+      "total_tons": 184940.0,
+      "decision_time_total_ms": 2775.1285,
+      "batch_count": 2630,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273011,
+      "total_tons": 178700.0,
+      "decision_time_total_ms": 2685.7841,
+      "batch_count": 2557,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273012,
+      "total_tons": 186200.0,
+      "decision_time_total_ms": 2790.7153,
+      "batch_count": 2647,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273013,
+      "total_tons": 187440.0,
+      "decision_time_total_ms": 2763.4818,
+      "batch_count": 2654,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273014,
+      "total_tons": 186120.0,
+      "decision_time_total_ms": 2709.87,
+      "batch_count": 2653,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273015,
+      "total_tons": 186860.0,
+      "decision_time_total_ms": 2797.8079,
+      "batch_count": 2647,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273016,
+      "total_tons": 182680.0,
+      "decision_time_total_ms": 2706.1669,
+      "batch_count": 2607,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273017,
+      "total_tons": 187300.0,
+      "decision_time_total_ms": 2707.3419,
+      "batch_count": 2635,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273018,
+      "total_tons": 181600.0,
+      "decision_time_total_ms": 2685.531,
+      "batch_count": 2585,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273019,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2732.6522,
+      "batch_count": 2637,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "compound_severe",
+      "seed": 20273020,
+      "total_tons": 185540.0,
+      "decision_time_total_ms": 2728.4167,
+      "batch_count": 2576,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273001,
+      "total_tons": 187980.0,
+      "decision_time_total_ms": 2309.306,
+      "batch_count": 2662,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273002,
+      "total_tons": 185520.0,
+      "decision_time_total_ms": 2348.4967,
+      "batch_count": 2639,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273003,
+      "total_tons": 185500.0,
+      "decision_time_total_ms": 2350.3523,
+      "batch_count": 2661,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273004,
+      "total_tons": 187360.0,
+      "decision_time_total_ms": 2339.4824,
+      "batch_count": 2632,
+      "robust_wait_count": 6,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273005,
+      "total_tons": 184820.0,
+      "decision_time_total_ms": 2307.5415,
+      "batch_count": 2635,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273006,
+      "total_tons": 187080.0,
+      "decision_time_total_ms": 2291.5997,
+      "batch_count": 2656,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273007,
+      "total_tons": 188040.0,
+      "decision_time_total_ms": 2289.7525,
+      "batch_count": 2641,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273008,
+      "total_tons": 185080.0,
+      "decision_time_total_ms": 2333.3246,
+      "batch_count": 2620,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273009,
+      "total_tons": 179620.0,
+      "decision_time_total_ms": 2232.2456,
+      "batch_count": 2581,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273010,
+      "total_tons": 179360.0,
+      "decision_time_total_ms": 2275.5468,
+      "batch_count": 2559,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273011,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2312.2338,
+      "batch_count": 2604,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273012,
+      "total_tons": 186040.0,
+      "decision_time_total_ms": 2303.517,
+      "batch_count": 2667,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273013,
+      "total_tons": 184660.0,
+      "decision_time_total_ms": 2298.1089,
+      "batch_count": 2617,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273014,
+      "total_tons": 184560.0,
+      "decision_time_total_ms": 2319.2184,
+      "batch_count": 2647,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273015,
+      "total_tons": 176960.0,
+      "decision_time_total_ms": 2243.5639,
+      "batch_count": 2545,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273016,
+      "total_tons": 187240.0,
+      "decision_time_total_ms": 2325.3883,
+      "batch_count": 2605,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273017,
+      "total_tons": 187260.0,
+      "decision_time_total_ms": 2319.1872,
+      "batch_count": 2640,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273018,
+      "total_tons": 182580.0,
+      "decision_time_total_ms": 2313.2484,
+      "batch_count": 2600,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273019,
+      "total_tons": 184740.0,
+      "decision_time_total_ms": 2306.2476,
+      "batch_count": 2596,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "compound_severe",
+      "seed": 20273020,
+      "total_tons": 185520.0,
+      "decision_time_total_ms": 2279.2986,
+      "batch_count": 2610,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273001,
+      "total_tons": 184500.0,
+      "decision_time_total_ms": 2769.5108,
+      "batch_count": 2579,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273002,
+      "total_tons": 184000.0,
+      "decision_time_total_ms": 2723.4262,
+      "batch_count": 2604,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273003,
+      "total_tons": 181900.0,
+      "decision_time_total_ms": 2714.3901,
+      "batch_count": 2606,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273004,
+      "total_tons": 187740.0,
+      "decision_time_total_ms": 2711.5103,
+      "batch_count": 2638,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273005,
+      "total_tons": 184860.0,
+      "decision_time_total_ms": 2702.2637,
+      "batch_count": 2619,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273006,
+      "total_tons": 189280.0,
+      "decision_time_total_ms": 2800.1624,
+      "batch_count": 2678,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273007,
+      "total_tons": 189540.0,
+      "decision_time_total_ms": 2781.5411,
+      "batch_count": 2631,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273008,
+      "total_tons": 179680.0,
+      "decision_time_total_ms": 2786.9253,
+      "batch_count": 2609,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273009,
+      "total_tons": 189600.0,
+      "decision_time_total_ms": 2792.5995,
+      "batch_count": 2657,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273010,
+      "total_tons": 184940.0,
+      "decision_time_total_ms": 2712.2078,
+      "batch_count": 2630,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273011,
+      "total_tons": 178700.0,
+      "decision_time_total_ms": 2691.4194,
+      "batch_count": 2557,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273012,
+      "total_tons": 186200.0,
+      "decision_time_total_ms": 2752.6089,
+      "batch_count": 2647,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273013,
+      "total_tons": 187440.0,
+      "decision_time_total_ms": 2818.8163,
+      "batch_count": 2654,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273014,
+      "total_tons": 186120.0,
+      "decision_time_total_ms": 2756.03,
+      "batch_count": 2653,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273015,
+      "total_tons": 186860.0,
+      "decision_time_total_ms": 2795.7373,
+      "batch_count": 2647,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273016,
+      "total_tons": 182680.0,
+      "decision_time_total_ms": 2763.4539,
+      "batch_count": 2607,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273017,
+      "total_tons": 187300.0,
+      "decision_time_total_ms": 2751.1835,
+      "batch_count": 2635,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273018,
+      "total_tons": 181600.0,
+      "decision_time_total_ms": 2775.5928,
+      "batch_count": 2585,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273019,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2738.4184,
+      "batch_count": 2637,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "compound_severe",
+      "seed": 20273020,
+      "total_tons": 185540.0,
+      "decision_time_total_ms": 2695.5432,
+      "batch_count": 2576,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273001,
+      "total_tons": 187980.0,
+      "decision_time_total_ms": 2272.1342,
+      "batch_count": 2662,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273002,
+      "total_tons": 185520.0,
+      "decision_time_total_ms": 2231.0383,
+      "batch_count": 2639,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273003,
+      "total_tons": 185500.0,
+      "decision_time_total_ms": 2288.8898,
+      "batch_count": 2661,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273004,
+      "total_tons": 187360.0,
+      "decision_time_total_ms": 2276.8068,
+      "batch_count": 2632,
+      "robust_wait_count": 6,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273005,
+      "total_tons": 184820.0,
+      "decision_time_total_ms": 2326.0575,
+      "batch_count": 2635,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273006,
+      "total_tons": 187080.0,
+      "decision_time_total_ms": 2296.1762,
+      "batch_count": 2656,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273007,
+      "total_tons": 188040.0,
+      "decision_time_total_ms": 2260.2392,
+      "batch_count": 2642,
+      "robust_wait_count": 2,
+      "robust_clear_count": 1,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273008,
+      "total_tons": 185080.0,
+      "decision_time_total_ms": 2281.1879,
+      "batch_count": 2620,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273009,
+      "total_tons": 179620.0,
+      "decision_time_total_ms": 2321.6754,
+      "batch_count": 2581,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273010,
+      "total_tons": 179360.0,
+      "decision_time_total_ms": 2210.627,
+      "batch_count": 2559,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273011,
+      "total_tons": 183700.0,
+      "decision_time_total_ms": 2273.848,
+      "batch_count": 2604,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273012,
+      "total_tons": 186040.0,
+      "decision_time_total_ms": 2279.7985,
+      "batch_count": 2667,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273013,
+      "total_tons": 184660.0,
+      "decision_time_total_ms": 2248.8948,
+      "batch_count": 2617,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273014,
+      "total_tons": 184560.0,
+      "decision_time_total_ms": 2314.0595,
+      "batch_count": 2647,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273015,
+      "total_tons": 176960.0,
+      "decision_time_total_ms": 2238.0803,
+      "batch_count": 2545,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273016,
+      "total_tons": 187240.0,
+      "decision_time_total_ms": 2236.9828,
+      "batch_count": 2605,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273017,
+      "total_tons": 187260.0,
+      "decision_time_total_ms": 2246.9253,
+      "batch_count": 2640,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273018,
+      "total_tons": 182580.0,
+      "decision_time_total_ms": 2327.1285,
+      "batch_count": 2600,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273019,
+      "total_tons": 184740.0,
+      "decision_time_total_ms": 2237.3126,
+      "batch_count": 2596,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "compound_severe",
+      "seed": 20273020,
+      "total_tons": 185520.0,
+      "decision_time_total_ms": 2252.8348,
+      "batch_count": 2610,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273001,
+      "total_tons": 215360.0,
+      "decision_time_total_ms": 2911.2562,
+      "batch_count": 2967,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273002,
+      "total_tons": 216600.0,
+      "decision_time_total_ms": 2933.8332,
+      "batch_count": 2975,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273003,
+      "total_tons": 215960.0,
+      "decision_time_total_ms": 2905.6893,
+      "batch_count": 2953,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273004,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2944.9562,
+      "batch_count": 2953,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273005,
+      "total_tons": 215000.0,
+      "decision_time_total_ms": 3056.9501,
+      "batch_count": 2956,
+      "robust_wait_count": 6,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273006,
+      "total_tons": 215380.0,
+      "decision_time_total_ms": 2944.5704,
+      "batch_count": 2969,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273007,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2916.584,
+      "batch_count": 2955,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273008,
+      "total_tons": 215840.0,
+      "decision_time_total_ms": 2923.8774,
+      "batch_count": 2975,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273009,
+      "total_tons": 215460.0,
+      "decision_time_total_ms": 2887.8331,
+      "batch_count": 2945,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273010,
+      "total_tons": 214840.0,
+      "decision_time_total_ms": 2937.3858,
+      "batch_count": 2936,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273011,
+      "total_tons": 216300.0,
+      "decision_time_total_ms": 2908.9935,
+      "batch_count": 2961,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273012,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2930.0251,
+      "batch_count": 2957,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273013,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2912.2194,
+      "batch_count": 2940,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273014,
+      "total_tons": 216100.0,
+      "decision_time_total_ms": 2937.4574,
+      "batch_count": 2961,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273015,
+      "total_tons": 215000.0,
+      "decision_time_total_ms": 2901.2391,
+      "batch_count": 2955,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273016,
+      "total_tons": 213680.0,
+      "decision_time_total_ms": 2977.6864,
+      "batch_count": 2959,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273017,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2916.2431,
+      "batch_count": 2947,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273018,
+      "total_tons": 216680.0,
+      "decision_time_total_ms": 2887.3578,
+      "batch_count": 2950,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273019,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2962.3661,
+      "batch_count": 2966,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "full",
+      "profile": "nominal",
+      "seed": 20273020,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2958.1602,
+      "batch_count": 2968,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273001,
+      "total_tons": 215140.0,
+      "decision_time_total_ms": 2458.1185,
+      "batch_count": 2945,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273002,
+      "total_tons": 215180.0,
+      "decision_time_total_ms": 2480.9326,
+      "batch_count": 2968,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273003,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2430.8597,
+      "batch_count": 2964,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273004,
+      "total_tons": 215120.0,
+      "decision_time_total_ms": 2444.0923,
+      "batch_count": 2942,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273005,
+      "total_tons": 215900.0,
+      "decision_time_total_ms": 2433.3263,
+      "batch_count": 2967,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273006,
+      "total_tons": 216220.0,
+      "decision_time_total_ms": 2445.1602,
+      "batch_count": 2972,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273007,
+      "total_tons": 216140.0,
+      "decision_time_total_ms": 2466.729,
+      "batch_count": 2959,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273008,
+      "total_tons": 215860.0,
+      "decision_time_total_ms": 2428.9023,
+      "batch_count": 2956,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273009,
+      "total_tons": 216740.0,
+      "decision_time_total_ms": 2497.6927,
+      "batch_count": 2952,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273010,
+      "total_tons": 216460.0,
+      "decision_time_total_ms": 2475.4851,
+      "batch_count": 2863,
+      "robust_wait_count": 11,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273011,
+      "total_tons": 215780.0,
+      "decision_time_total_ms": 2466.2195,
+      "batch_count": 2959,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273012,
+      "total_tons": 215980.0,
+      "decision_time_total_ms": 2494.4763,
+      "batch_count": 2973,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273013,
+      "total_tons": 216060.0,
+      "decision_time_total_ms": 2444.492,
+      "batch_count": 2953,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273014,
+      "total_tons": 214600.0,
+      "decision_time_total_ms": 2467.4369,
+      "batch_count": 2957,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273015,
+      "total_tons": 216760.0,
+      "decision_time_total_ms": 2447.5387,
+      "batch_count": 2957,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273016,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2434.1282,
+      "batch_count": 2946,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273017,
+      "total_tons": 213740.0,
+      "decision_time_total_ms": 2440.033,
+      "batch_count": 2948,
+      "robust_wait_count": 6,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273018,
+      "total_tons": 216280.0,
+      "decision_time_total_ms": 2482.0514,
+      "batch_count": 2956,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273019,
+      "total_tons": 216380.0,
+      "decision_time_total_ms": 2483.8505,
+      "batch_count": 2957,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "no_shaping",
+      "profile": "nominal",
+      "seed": 20273020,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2483.4306,
+      "batch_count": 2938,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273001,
+      "total_tons": 215360.0,
+      "decision_time_total_ms": 2953.0033,
+      "batch_count": 2967,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273002,
+      "total_tons": 216600.0,
+      "decision_time_total_ms": 2968.3683,
+      "batch_count": 2975,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273003,
+      "total_tons": 215960.0,
+      "decision_time_total_ms": 2959.905,
+      "batch_count": 2953,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273004,
+      "total_tons": 215520.0,
+      "decision_time_total_ms": 2939.7941,
+      "batch_count": 2953,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273005,
+      "total_tons": 215000.0,
+      "decision_time_total_ms": 2941.3981,
+      "batch_count": 2956,
+      "robust_wait_count": 6,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273006,
+      "total_tons": 215380.0,
+      "decision_time_total_ms": 2896.9162,
+      "batch_count": 2969,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273007,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2904.5164,
+      "batch_count": 2955,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273008,
+      "total_tons": 215840.0,
+      "decision_time_total_ms": 2953.6945,
+      "batch_count": 2975,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273009,
+      "total_tons": 215460.0,
+      "decision_time_total_ms": 2900.7128,
+      "batch_count": 2945,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273010,
+      "total_tons": 214840.0,
+      "decision_time_total_ms": 2866.9707,
+      "batch_count": 2936,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273011,
+      "total_tons": 216300.0,
+      "decision_time_total_ms": 2910.784,
+      "batch_count": 2962,
+      "robust_wait_count": 2,
+      "robust_clear_count": 1,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273012,
+      "total_tons": 214480.0,
+      "decision_time_total_ms": 2926.6987,
+      "batch_count": 2957,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273013,
+      "total_tons": 215500.0,
+      "decision_time_total_ms": 2886.1337,
+      "batch_count": 2940,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273014,
+      "total_tons": 216100.0,
+      "decision_time_total_ms": 2951.4487,
+      "batch_count": 2961,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273015,
+      "total_tons": 215000.0,
+      "decision_time_total_ms": 2909.028,
+      "batch_count": 2956,
+      "robust_wait_count": 1,
+      "robust_clear_count": 1,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273016,
+      "total_tons": 213680.0,
+      "decision_time_total_ms": 2885.5668,
+      "batch_count": 2959,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273017,
+      "total_tons": 214860.0,
+      "decision_time_total_ms": 2927.8637,
+      "batch_count": 2947,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273018,
+      "total_tons": 216680.0,
+      "decision_time_total_ms": 2898.8273,
+      "batch_count": 2950,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273019,
+      "total_tons": 216180.0,
+      "decision_time_total_ms": 2947.1444,
+      "batch_count": 2966,
+      "robust_wait_count": 4,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_gap",
+      "profile": "nominal",
+      "seed": 20273020,
+      "total_tons": 216080.0,
+      "decision_time_total_ms": 2892.6086,
+      "batch_count": 2968,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273001,
+      "total_tons": 215140.0,
+      "decision_time_total_ms": 2577.3541,
+      "batch_count": 2945,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273002,
+      "total_tons": 215180.0,
+      "decision_time_total_ms": 2591.6146,
+      "batch_count": 2968,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273003,
+      "total_tons": 214720.0,
+      "decision_time_total_ms": 2616.3977,
+      "batch_count": 2964,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273004,
+      "total_tons": 215120.0,
+      "decision_time_total_ms": 2581.626,
+      "batch_count": 2942,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273005,
+      "total_tons": 215900.0,
+      "decision_time_total_ms": 2575.5495,
+      "batch_count": 2967,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273006,
+      "total_tons": 216220.0,
+      "decision_time_total_ms": 2564.8162,
+      "batch_count": 2972,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273007,
+      "total_tons": 216140.0,
+      "decision_time_total_ms": 2619.2679,
+      "batch_count": 2959,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273008,
+      "total_tons": 215860.0,
+      "decision_time_total_ms": 2610.6229,
+      "batch_count": 2956,
+      "robust_wait_count": 5,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273009,
+      "total_tons": 216740.0,
+      "decision_time_total_ms": 2375.5175,
+      "batch_count": 2952,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273010,
+      "total_tons": 216460.0,
+      "decision_time_total_ms": 2471.1019,
+      "batch_count": 2863,
+      "robust_wait_count": 11,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273011,
+      "total_tons": 215780.0,
+      "decision_time_total_ms": 2465.0637,
+      "batch_count": 2959,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273012,
+      "total_tons": 215980.0,
+      "decision_time_total_ms": 2399.0733,
+      "batch_count": 2973,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273013,
+      "total_tons": 216060.0,
+      "decision_time_total_ms": 2455.2377,
+      "batch_count": 2953,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273014,
+      "total_tons": 214600.0,
+      "decision_time_total_ms": 2401.3383,
+      "batch_count": 2957,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273015,
+      "total_tons": 216760.0,
+      "decision_time_total_ms": 2399.6162,
+      "batch_count": 2957,
+      "robust_wait_count": 0,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273016,
+      "total_tons": 215700.0,
+      "decision_time_total_ms": 2462.5295,
+      "batch_count": 2946,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273017,
+      "total_tons": 213740.0,
+      "decision_time_total_ms": 2456.9808,
+      "batch_count": 2949,
+      "robust_wait_count": 5,
+      "robust_clear_count": 1,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273018,
+      "total_tons": 216280.0,
+      "decision_time_total_ms": 2381.8138,
+      "batch_count": 2956,
+      "robust_wait_count": 3,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273019,
+      "total_tons": 216380.0,
+      "decision_time_total_ms": 2435.4963,
+      "batch_count": 2957,
+      "robust_wait_count": 2,
+      "robust_clear_count": 0,
+      "safe": true
+    },
+    {
+      "variant": "oracle_no_shape",
+      "profile": "nominal",
+      "seed": 20273020,
+      "total_tons": 214580.0,
+      "decision_time_total_ms": 2441.6156,
+      "batch_count": 2938,
+      "robust_wait_count": 1,
+      "robust_clear_count": 0,
+      "safe": true
+    }
+  ],
+  "elapsed_sec": 312.864
+}

@@ -43,3 +43,10 @@ tmp/
 
 # Raw GPS update data (large)
 real_mine_reconstruction/outputs/gps_update_20260720/
+
+# Local editor state
+.zcode/
+
+# Pre-DR-revision local backups (recoverable from git history)
+*_backup_pre_dr.docx
+paper/final/figures/paper_results.json.bak_robust

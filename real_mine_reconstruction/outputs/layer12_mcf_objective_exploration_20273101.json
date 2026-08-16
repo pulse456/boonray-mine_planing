@@ -1,0 +1,1084 @@
+{
+  "_schema_version": "layer12-mcf-objective-exploration.v1",
+  "description": "Distributionally robust retuning of shared MCF bid-cost weights (time-boxed).",
+  "protocol": {
+    "train_seeds": {
+      "nominal": [
+        20273101,
+        20273102,
+        20273103
+      ],
+      "mild": [
+        20273104,
+        20273105,
+        20273106
+      ],
+      "moderate": [
+        20273107,
+        20273108,
+        20273109
+      ],
+      "compound_severe": [
+        20273110,
+        20273111,
+        20273112
+      ]
+    },
+    "selection_seeds": {
+      "nominal": [
+        20273201,
+        20273202
+      ],
+      "mild": [
+        20273203,
+        20273204
+      ],
+      "moderate": [
+        20273205,
+        20273206
+      ],
+      "compound_severe": [
+        20273207,
+        20273208
+      ]
+    },
+    "weight_specs": {
+      "load_wait_weight": {
+        "lo": 0.8,
+        "hi": 1.9
+      },
+      "dump_wait_weight": {
+        "lo": 0.7,
+        "hi": 1.6
+      },
+      "shovel_balance_weight": {
+        "lo": 0.0,
+        "hi": 0.35
+      },
+      "duplicate_penalty_weight": {
+        "lo": 0.0,
+        "hi": 1.6
+      },
+      "soc_reward_weight": {
+        "lo": 0.005,
+        "hi": 0.06
+      },
+      "payload_reward_weight": {
+        "lo": 0.0,
+        "hi": 0.06
+      },
+      "swap_wait_weight": {
+        "lo": 1.0,
+        "hi": 2.4
+      },
+      "station_balance_weight": {
+        "lo": 0.8,
+        "hi": 2.0
+      },
+      "swap_service_cost": {
+        "lo": 2.5,
+        "hi": 5.5
+      },
+      "swap_slot_penalty": {
+        "lo": 6.0,
+        "hi": 12.0
+      },
+      "top_k_transport": {
+        "lo": 10,
+        "hi": 16,
+        "kind": "int"
+      }
+    },
+    "keep_threshold_t": 200.0
+  },
+  "incumbent_train_tons": {
+    "nominal": 215266.667,
+    "mild": 214906.667,
+    "moderate": 213506.667,
+    "compound_severe": 183446.667
+  },
+  "incumbent_selection_tons": {
+    "nominal": 215340.0,
+    "mild": 214540.0,
+    "moderate": 212790.0,
+    "compound_severe": 182730.0
+  },
+  "best_selection_deltas": {
+    "nominal": 310.0,
+    "mild": -120.0,
+    "moderate": 450.0,
+    "compound_severe": 340.0
+  },
+  "keep_decision": false,
+  "training_observations": [
+    {
+      "candidate": "mcf_g2_00",
+      "score": 550.991,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216753.333,
+          "delta_vs_incumbent": 1486.666
+        },
+        "mild": {
+          "tons_mean": 215180.0,
+          "delta_vs_incumbent": 273.333
+        },
+        "moderate": {
+          "tons_mean": 213700.0,
+          "delta_vs_incumbent": 193.333
+        },
+        "compound_severe": {
+          "tons_mean": 185260.0,
+          "delta_vs_incumbent": 1813.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_06",
+      "score": 536.1547,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216046.667,
+          "delta_vs_incumbent": 780.0
+        },
+        "mild": {
+          "tons_mean": 214986.667,
+          "delta_vs_incumbent": 80.0
+        },
+        "moderate": {
+          "tons_mean": 213980.0,
+          "delta_vs_incumbent": 473.333
+        },
+        "compound_severe": {
+          "tons_mean": 186646.667,
+          "delta_vs_incumbent": 3200.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_03",
+      "score": 494.0837,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216120.0,
+          "delta_vs_incumbent": 853.333
+        },
+        "mild": {
+          "tons_mean": 214886.667,
+          "delta_vs_incumbent": -20.0
+        },
+        "moderate": {
+          "tons_mean": 213580.0,
+          "delta_vs_incumbent": 73.333
+        },
+        "compound_severe": {
+          "tons_mean": 187553.333,
+          "delta_vs_incumbent": 4106.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_08",
+      "score": 381.4415,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216020.0,
+          "delta_vs_incumbent": 753.333
+        },
+        "mild": {
+          "tons_mean": 215120.0,
+          "delta_vs_incumbent": 213.333
+        },
+        "moderate": {
+          "tons_mean": 213586.667,
+          "delta_vs_incumbent": 80.0
+        },
+        "compound_severe": {
+          "tons_mean": 185726.667,
+          "delta_vs_incumbent": 2280.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_05",
+      "score": 266.5675,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216006.667,
+          "delta_vs_incumbent": 740.0
+        },
+        "mild": {
+          "tons_mean": 215493.333,
+          "delta_vs_incumbent": 586.666
+        },
+        "moderate": {
+          "tons_mean": 213646.667,
+          "delta_vs_incumbent": 140.0
+        },
+        "compound_severe": {
+          "tons_mean": 183860.0,
+          "delta_vs_incumbent": 413.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_09",
+      "score": 252.73,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215446.667,
+          "delta_vs_incumbent": 180.0
+        },
+        "mild": {
+          "tons_mean": 215200.0,
+          "delta_vs_incumbent": 293.333
+        },
+        "moderate": {
+          "tons_mean": 213640.0,
+          "delta_vs_incumbent": 133.333
+        },
+        "compound_severe": {
+          "tons_mean": 184700.0,
+          "delta_vs_incumbent": 1253.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_02",
+      "score": 246.1998,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216173.333,
+          "delta_vs_incumbent": 906.666
+        },
+        "mild": {
+          "tons_mean": 215026.667,
+          "delta_vs_incumbent": 120.0
+        },
+        "moderate": {
+          "tons_mean": 213420.0,
+          "delta_vs_incumbent": -86.667
+        },
+        "compound_severe": {
+          "tons_mean": 186440.0,
+          "delta_vs_incumbent": 2993.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_05",
+      "score": 221.6835,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215320.0,
+          "delta_vs_incumbent": 53.333
+        },
+        "mild": {
+          "tons_mean": 214866.667,
+          "delta_vs_incumbent": -40.0
+        },
+        "moderate": {
+          "tons_mean": 213773.333,
+          "delta_vs_incumbent": 266.666
+        },
+        "compound_severe": {
+          "tons_mean": 186466.667,
+          "delta_vs_incumbent": 3020.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_01",
+      "score": 169.308,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216586.667,
+          "delta_vs_incumbent": 1320.0
+        },
+        "mild": {
+          "tons_mean": 215080.0,
+          "delta_vs_incumbent": 173.333
+        },
+        "moderate": {
+          "tons_mean": 213526.667,
+          "delta_vs_incumbent": 20.0
+        },
+        "compound_severe": {
+          "tons_mean": 184413.333,
+          "delta_vs_incumbent": 966.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_01",
+      "score": 140.8964,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215933.333,
+          "delta_vs_incumbent": 666.666
+        },
+        "mild": {
+          "tons_mean": 214886.667,
+          "delta_vs_incumbent": -20.0
+        },
+        "moderate": {
+          "tons_mean": 213740.0,
+          "delta_vs_incumbent": 233.333
+        },
+        "compound_severe": {
+          "tons_mean": 184760.0,
+          "delta_vs_incumbent": 1313.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_01",
+      "score": 112.234,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216226.667,
+          "delta_vs_incumbent": 960.0
+        },
+        "mild": {
+          "tons_mean": 215006.667,
+          "delta_vs_incumbent": 100.0
+        },
+        "moderate": {
+          "tons_mean": 213693.333,
+          "delta_vs_incumbent": 186.666
+        },
+        "compound_severe": {
+          "tons_mean": 183540.0,
+          "delta_vs_incumbent": 93.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_06",
+      "score": 99.2285,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215840.0,
+          "delta_vs_incumbent": 573.333
+        },
+        "mild": {
+          "tons_mean": 215113.333,
+          "delta_vs_incumbent": 206.666
+        },
+        "moderate": {
+          "tons_mean": 213453.333,
+          "delta_vs_incumbent": -53.334
+        },
+        "compound_severe": {
+          "tons_mean": 185160.0,
+          "delta_vs_incumbent": 1713.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_04",
+      "score": 87.1954,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216500.0,
+          "delta_vs_incumbent": 1233.333
+        },
+        "mild": {
+          "tons_mean": 215120.0,
+          "delta_vs_incumbent": 213.333
+        },
+        "moderate": {
+          "tons_mean": 213480.0,
+          "delta_vs_incumbent": -26.667
+        },
+        "compound_severe": {
+          "tons_mean": 183800.0,
+          "delta_vs_incumbent": 353.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_06",
+      "score": 85.4698,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215540.0,
+          "delta_vs_incumbent": 273.333
+        },
+        "mild": {
+          "tons_mean": 214780.0,
+          "delta_vs_incumbent": -126.667
+        },
+        "moderate": {
+          "tons_mean": 213620.0,
+          "delta_vs_incumbent": 113.333
+        },
+        "compound_severe": {
+          "tons_mean": 186120.0,
+          "delta_vs_incumbent": 2673.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_01",
+      "score": -120.1945,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216300.0,
+          "delta_vs_incumbent": 1033.333
+        },
+        "mild": {
+          "tons_mean": 214880.0,
+          "delta_vs_incumbent": -26.667
+        },
+        "moderate": {
+          "tons_mean": 213360.0,
+          "delta_vs_incumbent": -146.667
+        },
+        "compound_severe": {
+          "tons_mean": 183693.333,
+          "delta_vs_incumbent": 246.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_03",
+      "score": -153.8304,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215593.333,
+          "delta_vs_incumbent": 326.666
+        },
+        "mild": {
+          "tons_mean": 215160.0,
+          "delta_vs_incumbent": 253.333
+        },
+        "moderate": {
+          "tons_mean": 213133.333,
+          "delta_vs_incumbent": -373.334
+        },
+        "compound_severe": {
+          "tons_mean": 186200.0,
+          "delta_vs_incumbent": 2753.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_anchor_incumbent",
+      "score": -158.7471,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215266.667,
+          "delta_vs_incumbent": -0.0
+        },
+        "mild": {
+          "tons_mean": 214906.667,
+          "delta_vs_incumbent": -0.0
+        },
+        "moderate": {
+          "tons_mean": 213506.667,
+          "delta_vs_incumbent": -0.0
+        },
+        "compound_severe": {
+          "tons_mean": 183446.667,
+          "delta_vs_incumbent": -0.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_05",
+      "score": -237.5073,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216253.333,
+          "delta_vs_incumbent": 986.666
+        },
+        "mild": {
+          "tons_mean": 215066.667,
+          "delta_vs_incumbent": 160.0
+        },
+        "moderate": {
+          "tons_mean": 212966.667,
+          "delta_vs_incumbent": -540.0
+        },
+        "compound_severe": {
+          "tons_mean": 186173.333,
+          "delta_vs_incumbent": 2726.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_04",
+      "score": -257.9885,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216180.0,
+          "delta_vs_incumbent": 913.333
+        },
+        "mild": {
+          "tons_mean": 214953.333,
+          "delta_vs_incumbent": 46.666
+        },
+        "moderate": {
+          "tons_mean": 213486.667,
+          "delta_vs_incumbent": -20.0
+        },
+        "compound_severe": {
+          "tons_mean": 183213.333,
+          "delta_vs_incumbent": -233.334
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_03",
+      "score": -274.036,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216420.0,
+          "delta_vs_incumbent": 1153.333
+        },
+        "mild": {
+          "tons_mean": 214493.333,
+          "delta_vs_incumbent": -413.334
+        },
+        "moderate": {
+          "tons_mean": 212913.333,
+          "delta_vs_incumbent": -593.334
+        },
+        "compound_severe": {
+          "tons_mean": 186746.667,
+          "delta_vs_incumbent": 3300.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_03",
+      "score": -418.883,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215953.333,
+          "delta_vs_incumbent": 686.666
+        },
+        "mild": {
+          "tons_mean": 215353.333,
+          "delta_vs_incumbent": 446.666
+        },
+        "moderate": {
+          "tons_mean": 213906.667,
+          "delta_vs_incumbent": 400.0
+        },
+        "compound_severe": {
+          "tons_mean": 183040.0,
+          "delta_vs_incumbent": -406.667
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_11",
+      "score": -561.1406,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215226.667,
+          "delta_vs_incumbent": -40.0
+        },
+        "mild": {
+          "tons_mean": 214806.667,
+          "delta_vs_incumbent": -100.0
+        },
+        "moderate": {
+          "tons_mean": 213080.0,
+          "delta_vs_incumbent": -426.667
+        },
+        "compound_severe": {
+          "tons_mean": 184020.0,
+          "delta_vs_incumbent": 573.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_09",
+      "score": -628.2263,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215900.0,
+          "delta_vs_incumbent": 633.333
+        },
+        "mild": {
+          "tons_mean": 214853.333,
+          "delta_vs_incumbent": -53.334
+        },
+        "moderate": {
+          "tons_mean": 212620.0,
+          "delta_vs_incumbent": -886.667
+        },
+        "compound_severe": {
+          "tons_mean": 186713.333,
+          "delta_vs_incumbent": 3266.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_02",
+      "score": -703.7516,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215626.667,
+          "delta_vs_incumbent": 360.0
+        },
+        "mild": {
+          "tons_mean": 214500.0,
+          "delta_vs_incumbent": -406.667
+        },
+        "moderate": {
+          "tons_mean": 212966.667,
+          "delta_vs_incumbent": -540.0
+        },
+        "compound_severe": {
+          "tons_mean": 183926.667,
+          "delta_vs_incumbent": 480.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_08",
+      "score": -772.604,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216613.333,
+          "delta_vs_incumbent": 1346.666
+        },
+        "mild": {
+          "tons_mean": 214726.667,
+          "delta_vs_incumbent": -180.0
+        },
+        "moderate": {
+          "tons_mean": 212520.0,
+          "delta_vs_incumbent": -986.667
+        },
+        "compound_severe": {
+          "tons_mean": 185873.333,
+          "delta_vs_incumbent": 2426.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_02",
+      "score": -1099.8146,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215973.333,
+          "delta_vs_incumbent": 706.666
+        },
+        "mild": {
+          "tons_mean": 215753.333,
+          "delta_vs_incumbent": 846.666
+        },
+        "moderate": {
+          "tons_mean": 212380.0,
+          "delta_vs_incumbent": -1126.667
+        },
+        "compound_severe": {
+          "tons_mean": 184113.333,
+          "delta_vs_incumbent": 666.666
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_12",
+      "score": -1185.3539,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215960.0,
+          "delta_vs_incumbent": 693.333
+        },
+        "mild": {
+          "tons_mean": 214646.667,
+          "delta_vs_incumbent": -260.0
+        },
+        "moderate": {
+          "tons_mean": 213846.667,
+          "delta_vs_incumbent": 340.0
+        },
+        "compound_severe": {
+          "tons_mean": 182426.667,
+          "delta_vs_incumbent": -1020.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_00",
+      "score": -1299.2428,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215653.333,
+          "delta_vs_incumbent": 386.666
+        },
+        "mild": {
+          "tons_mean": 214246.667,
+          "delta_vs_incumbent": -660.0
+        },
+        "moderate": {
+          "tons_mean": 212980.0,
+          "delta_vs_incumbent": -526.667
+        },
+        "compound_severe": {
+          "tons_mean": 182513.333,
+          "delta_vs_incumbent": -933.334
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_06",
+      "score": -1314.1907,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215713.333,
+          "delta_vs_incumbent": 446.666
+        },
+        "mild": {
+          "tons_mean": 214733.333,
+          "delta_vs_incumbent": -173.334
+        },
+        "moderate": {
+          "tons_mean": 212453.333,
+          "delta_vs_incumbent": -1053.334
+        },
+        "compound_severe": {
+          "tons_mean": 183040.0,
+          "delta_vs_incumbent": -406.667
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_07",
+      "score": -1584.5284,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215426.667,
+          "delta_vs_incumbent": 160.0
+        },
+        "mild": {
+          "tons_mean": 213593.333,
+          "delta_vs_incumbent": -1313.334
+        },
+        "moderate": {
+          "tons_mean": 212446.667,
+          "delta_vs_incumbent": -1060.0
+        },
+        "compound_severe": {
+          "tons_mean": 184700.0,
+          "delta_vs_incumbent": 1253.333
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_02",
+      "score": -1585.1825,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215920.0,
+          "delta_vs_incumbent": 653.333
+        },
+        "mild": {
+          "tons_mean": 214173.333,
+          "delta_vs_incumbent": -733.334
+        },
+        "moderate": {
+          "tons_mean": 212973.333,
+          "delta_vs_incumbent": -533.334
+        },
+        "compound_severe": {
+          "tons_mean": 182206.667,
+          "delta_vs_incumbent": -1240.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_00",
+      "score": -1595.6667,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215973.333,
+          "delta_vs_incumbent": 706.666
+        },
+        "mild": {
+          "tons_mean": 214966.667,
+          "delta_vs_incumbent": 60.0
+        },
+        "moderate": {
+          "tons_mean": 213106.667,
+          "delta_vs_incumbent": -400.0
+        },
+        "compound_severe": {
+          "tons_mean": 182086.667,
+          "delta_vs_incumbent": -1360.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_05",
+      "score": -1640.5713,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216260.0,
+          "delta_vs_incumbent": 993.333
+        },
+        "mild": {
+          "tons_mean": 215073.333,
+          "delta_vs_incumbent": 166.666
+        },
+        "moderate": {
+          "tons_mean": 213220.0,
+          "delta_vs_incumbent": -286.667
+        },
+        "compound_severe": {
+          "tons_mean": 182026.667,
+          "delta_vs_incumbent": -1420.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g2_07",
+      "score": -1703.3478,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216080.0,
+          "delta_vs_incumbent": 813.333
+        },
+        "mild": {
+          "tons_mean": 213280.0,
+          "delta_vs_incumbent": -1626.667
+        },
+        "moderate": {
+          "tons_mean": 213560.0,
+          "delta_vs_incumbent": 53.333
+        },
+        "compound_severe": {
+          "tons_mean": 184466.667,
+          "delta_vs_incumbent": 1020.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_08",
+      "score": -1733.978,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216440.0,
+          "delta_vs_incumbent": 1173.333
+        },
+        "mild": {
+          "tons_mean": 215366.667,
+          "delta_vs_incumbent": 460.0
+        },
+        "moderate": {
+          "tons_mean": 213520.0,
+          "delta_vs_incumbent": 13.333
+        },
+        "compound_severe": {
+          "tons_mean": 181833.333,
+          "delta_vs_incumbent": -1613.334
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_08",
+      "score": -1841.8163,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216260.0,
+          "delta_vs_incumbent": 993.333
+        },
+        "mild": {
+          "tons_mean": 214593.333,
+          "delta_vs_incumbent": -313.334
+        },
+        "moderate": {
+          "tons_mean": 213946.667,
+          "delta_vs_incumbent": 440.0
+        },
+        "compound_severe": {
+          "tons_mean": 181820.0,
+          "delta_vs_incumbent": -1626.667
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_09",
+      "score": -2218.0563,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 214726.667,
+          "delta_vs_incumbent": -540.0
+        },
+        "mild": {
+          "tons_mean": 214193.333,
+          "delta_vs_incumbent": -713.334
+        },
+        "moderate": {
+          "tons_mean": 211926.667,
+          "delta_vs_incumbent": -1580.0
+        },
+        "compound_severe": {
+          "tons_mean": 182460.0,
+          "delta_vs_incumbent": -986.667
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_10",
+      "score": -2580.8028,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215766.667,
+          "delta_vs_incumbent": 500.0
+        },
+        "mild": {
+          "tons_mean": 214720.0,
+          "delta_vs_incumbent": -186.667
+        },
+        "moderate": {
+          "tons_mean": 212673.333,
+          "delta_vs_incumbent": -833.334
+        },
+        "compound_severe": {
+          "tons_mean": 181346.667,
+          "delta_vs_incumbent": -2100.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_07",
+      "score": -2679.7181,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215120.0,
+          "delta_vs_incumbent": -146.667
+        },
+        "mild": {
+          "tons_mean": 212900.0,
+          "delta_vs_incumbent": -2006.667
+        },
+        "moderate": {
+          "tons_mean": 212800.0,
+          "delta_vs_incumbent": -706.667
+        },
+        "compound_severe": {
+          "tons_mean": 182206.667,
+          "delta_vs_incumbent": -1240.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_04",
+      "score": -2865.7127,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215240.0,
+          "delta_vs_incumbent": -26.667
+        },
+        "mild": {
+          "tons_mean": 214366.667,
+          "delta_vs_incumbent": -540.0
+        },
+        "moderate": {
+          "tons_mean": 212673.333,
+          "delta_vs_incumbent": -833.334
+        },
+        "compound_severe": {
+          "tons_mean": 181186.667,
+          "delta_vs_incumbent": -2260.0
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_04",
+      "score": -3091.1241,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216066.667,
+          "delta_vs_incumbent": 800.0
+        },
+        "mild": {
+          "tons_mean": 213060.0,
+          "delta_vs_incumbent": -1846.667
+        },
+        "moderate": {
+          "tons_mean": 213466.667,
+          "delta_vs_incumbent": -40.0
+        },
+        "compound_severe": {
+          "tons_mean": 180953.333,
+          "delta_vs_incumbent": -2493.334
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g3_07",
+      "score": -3356.9752,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216140.0,
+          "delta_vs_incumbent": 873.333
+        },
+        "mild": {
+          "tons_mean": 214953.333,
+          "delta_vs_incumbent": 46.666
+        },
+        "moderate": {
+          "tons_mean": 213146.667,
+          "delta_vs_incumbent": -360.0
+        },
+        "compound_severe": {
+          "tons_mean": 180500.0,
+          "delta_vs_incumbent": -2946.667
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g1_09",
+      "score": -3953.1859,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 216600.0,
+          "delta_vs_incumbent": 1333.333
+        },
+        "mild": {
+          "tons_mean": 215193.333,
+          "delta_vs_incumbent": 286.666
+        },
+        "moderate": {
+          "tons_mean": 213760.0,
+          "delta_vs_incumbent": 253.333
+        },
+        "compound_severe": {
+          "tons_mean": 179833.333,
+          "delta_vs_incumbent": -3613.334
+        }
+      }
+    },
+    {
+      "candidate": "mcf_g0_00",
+      "score": -5320.5513,
+      "per_profile": {
+        "nominal": {
+          "tons_mean": 215760.0,
+          "delta_vs_incumbent": 493.333
+        },
+        "mild": {
+          "tons_mean": 215580.0,
+          "delta_vs_incumbent": 673.333
+        },
+        "moderate": {
+          "tons_mean": 213206.667,
+          "delta_vs_incumbent": -300.0
+        },
+        "compound_severe": {
+          "tons_mean": 178760.0,
+          "delta_vs_incumbent": -4686.667
+        }
+      }
+    }
+  ],
+  "elapsed_sec": 1890.422
+}

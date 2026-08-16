@@ -19,6 +19,8 @@ from src.centralized_dispatcher import (
     LearnedBatchConfig,
     OpportunityCostAdaptiveBatchDispatcher,
     OpportunityCostBatchConfig,
+    RobustLearnedBatchConfig,
+    RobustLearnedBatchDispatcher,
 )
 from src.dispatch_contract import PolicyParameterSearch
 from src.real_route_network import RealRouteNetwork
@@ -45,6 +47,7 @@ CENTRALIZED_POLICIES = {
     "layer12",
     "layer12_adaptive",
     "layer12_learned",
+    "layer12_robust",
 }
 
 
@@ -163,6 +166,9 @@ class ExperimentRunner:
             if policy == "layer12_learned":
                 config = LearnedBatchConfig.from_mapping(config_payload)
                 dispatcher_cls = LearnedAdaptiveBatchDispatcher
+            elif policy == "layer12_robust":
+                config = RobustLearnedBatchConfig.from_mapping(config_payload)
+                dispatcher_cls = RobustLearnedBatchDispatcher
             elif policy in {"layer12", "layer12_adaptive"}:
                 config = OpportunityCostBatchConfig.from_mapping(config_payload)
                 dispatcher_cls = OpportunityCostAdaptiveBatchDispatcher

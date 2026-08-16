@@ -53,3 +53,35 @@ python paper/final/finalize_workbook_formulas.py paper/final/Layer12_Results.xls
 ```
 
 The manuscript builder takes explicit template, results, model-table, selected-screening configuration, reference, figure, graph-sensitivity, frozen-confirmation, initial-epoch-diagnostic, and output paths; use `python paper/final/build_journal_paper.py --help` for the full interface. The original draft and external reference papers are intentionally excluded from this package.
+
+## DR-SS-AMBC revision (2026-08)
+
+The learning layer was upgraded in response to review criticism that it was a
+6-feature linear scorer with cross-entropy search that lost to the fixed
+0.050-min MCF control in all four stress regimes. The revised policy,
+`layer12_robust` (DR-SS-AMBC), trains a nonlinear contextual wait/clear
+policy, a causal arrival-time predictor, and a bounded MCF cost-shaping head
+under a distributionally robust objective over mixed disruption regimes.
+
+Key outcomes (all on disjoint, previously unused seed families):
+
+- Nominal confirmation (20 seeds, audited): DR-SS-AMBC 215,673 t;
+  -65 t [-624, 494] versus fixed 0.050-min MCF (statistical tie);
+  +1,100 t [559, 1,641] versus analytical SS-AMBC.
+- Table-8 stress re-run (original seeds, one frozen code version): paired
+  differences -175 / +6 / -128 / -965 t, all CIs include zero — the legacy
+  nominal-only trained policy trailed in all four regimes
+  (-589 / -457 / -522 / -1,105 t).
+- Robust convergence control (contextual-window search) converged to the
+  fixed 0.050-min window itself; a family headroom probe bounds per-seed
+  oracle gains at +964/+908/+921/+2,739 t.
+
+New artifacts: `figures/fig13_robust_stress.png`, `fig14_robust_ablation.png`,
+`figures/robust_results_summary.csv`, the `robust_policy` section of
+`figures/paper_results.json`, curated result JSONs (see `results/`), the
+revised manuscript `矿山调度优化_1_814.docx` (backup:
+`矿山调度优化_1_814_backup_pre_dr.docx`) and supplement sections S9-S10 in
+`补充材料_814.docx`. Build scripts: `append_robust_results.py`,
+`update_814_with_robust.py`, `append_supplement_814_dr.py`; experiment
+scripts `real_mine_reconstruction/scripts/51-57`; method notes in
+`real_mine_reconstruction/docs/layer12_robust_dr_ss_ambc.md`.

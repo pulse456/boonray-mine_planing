@@ -456,3 +456,18 @@ python scripts/42_run_random_event_stress_test.py --truck-count 100 --replicates
 outputs/layer12_random_event_stress_test.json
 docs/layer12_random_event_stress_test.md
 ```
+
+## DR-SS-AMBC 升级（脚本 51-57）
+
+- `51_probe_policy_family_headroom.py` — 策略族上限探测（Table-8 种子）。
+- `52_train_robust_layer12.py` — DR-SS-AMBC 训练（因果 ETA + 上下文 MLP +
+  成本塑形 [+ 上下文窗口 v3]，混合工况鲁棒目标）。
+- `53_confirm_robust_layer12.py` — 行为活性门控 + 20 种子配对确认（逐运行审计）。
+- `54_ablate_robust_layer12.py` — 模块消融（oracle gap / 塑形开关）。
+- `55_rerun_table8_robust.py` — Table-8 压力重跑（含 fixed 0.430 对照）。
+- `56_explore_mcf_objective_robust.py` — 共享 MCF 权重鲁棒重调探索（未保留）。
+- `57_basic_rule_table8_rerun.py` — Basic 规则在 Table-8 种子上的当前代码重跑。
+
+新策略注册名 `layer12_robust`；部署配置
+`configs/layer12_robust_trained_v2.json`；方法与结论见
+`docs/layer12_robust_dr_ss_ambc.md`。

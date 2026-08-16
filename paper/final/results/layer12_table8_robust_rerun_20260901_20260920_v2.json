@@ -1,0 +1,4466 @@
+{
+  "_schema_version": "layer12-table8-robust-rerun.v1",
+  "description": "Table-8 stress seeds re-run with the trained DR-SS-AMBC policy, paired per seed and profile against the fixed-window controls.",
+  "metadata": {
+    "truck_count": 100,
+    "seeds": [
+      20260901,
+      20260902,
+      20260903,
+      20260904,
+      20260905,
+      20260906,
+      20260907,
+      20260908,
+      20260909,
+      20260910,
+      20260911,
+      20260912,
+      20260913,
+      20260914,
+      20260915,
+      20260916,
+      20260917,
+      20260918,
+      20260919,
+      20260920
+    ],
+    "profiles": [
+      "nominal",
+      "mild",
+      "moderate",
+      "compound_severe"
+    ],
+    "policies": [
+      "rolling",
+      "layer11_refined",
+      "fixed_0p050",
+      "fixed_0p430",
+      "layer12_robust"
+    ],
+    "config_path": "C:\\Users\\pulse\\Desktop\\作业\\课题组作业\\伯镭矿车优化\\boonray\\real_mine_reconstruction\\configs\\layer12_robust_trained_v2.json",
+    "elapsed_sec": 800.895,
+    "python_hash_seed": 0
+  },
+  "summaries": {
+    "nominal": {
+      "policies": {
+        "rolling": {
+          "tons": {
+            "mean": 203967.0,
+            "sd": 680.13234,
+            "ci95_low": 203648.690169,
+            "ci95_high": 204285.309831
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.054
+        },
+        "layer11_refined": {
+          "tons": {
+            "mean": 213624.0,
+            "sd": 658.726043,
+            "ci95_low": 213315.708564,
+            "ci95_high": 213932.291436
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.015
+        },
+        "fixed_0p050": {
+          "tons": {
+            "mean": 215645.0,
+            "sd": 799.759832,
+            "ci95_low": 215270.703113,
+            "ci95_high": 216019.296887
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.007
+        },
+        "fixed_0p430": {
+          "tons": {
+            "mean": 215417.0,
+            "sd": 724.03184,
+            "ci95_low": 215078.144693,
+            "ci95_high": 215755.855307
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.008
+        },
+        "layer12_robust": {
+          "tons": {
+            "mean": 215470.0,
+            "sd": 779.216881,
+            "ci95_low": 215105.317453,
+            "ci95_high": 215834.682547
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.01
+        }
+      },
+      "delta_vs_fixed_0p050": {
+        "rolling": {
+          "mean": -11678.0,
+          "sd": 1038.255622,
+          "ci95_low": -12163.915685,
+          "ci95_high": -11192.084315
+        },
+        "layer11_refined": {
+          "mean": -2021.0,
+          "sd": 843.588201,
+          "ci95_low": -2415.809072,
+          "ci95_high": -1626.190928
+        },
+        "fixed_0p430": {
+          "mean": -228.0,
+          "sd": 1141.474577,
+          "ci95_low": -762.223355,
+          "ci95_high": 306.223355
+        },
+        "layer12_robust": {
+          "mean": -175.0,
+          "sd": 1133.74786,
+          "ci95_low": -705.607161,
+          "ci95_high": 355.607161
+        }
+      },
+      "retention_vs_nominal": {}
+    },
+    "mild": {
+      "policies": {
+        "rolling": {
+          "tons": {
+            "mean": 203445.0,
+            "sd": 708.946587,
+            "ci95_low": 203113.204767,
+            "ci95_high": 203776.795233
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.046
+        },
+        "layer11_refined": {
+          "tons": {
+            "mean": 212767.0,
+            "sd": 601.481504,
+            "ci95_low": 212485.499673,
+            "ci95_high": 213048.500327
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.015
+        },
+        "fixed_0p050": {
+          "tons": {
+            "mean": 214738.0,
+            "sd": 601.083233,
+            "ci95_low": 214456.686069,
+            "ci95_high": 215019.313931
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.008
+        },
+        "fixed_0p430": {
+          "tons": {
+            "mean": 214574.0,
+            "sd": 734.477258,
+            "ci95_low": 214230.256116,
+            "ci95_high": 214917.743884
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.008
+        },
+        "layer12_robust": {
+          "tons": {
+            "mean": 214744.0,
+            "sd": 930.661338,
+            "ci95_low": 214308.439689,
+            "ci95_high": 215179.560311
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.012
+        }
+      },
+      "delta_vs_fixed_0p050": {
+        "rolling": {
+          "mean": -11293.0,
+          "sd": 815.514691,
+          "ci95_low": -11674.670343,
+          "ci95_high": -10911.329657
+        },
+        "layer11_refined": {
+          "mean": -1971.0,
+          "sd": 719.106902,
+          "ci95_low": -2307.550379,
+          "ci95_high": -1634.449621
+        },
+        "fixed_0p430": {
+          "mean": -164.0,
+          "sd": 988.131677,
+          "ci95_low": -626.457097,
+          "ci95_high": 298.457097
+        },
+        "layer12_robust": {
+          "mean": 6.0,
+          "sd": 1247.348345,
+          "ci95_low": -577.773507,
+          "ci95_high": 589.773507
+        }
+      },
+      "retention_vs_nominal": {
+        "rolling": {
+          "mean": 99.745116,
+          "sd": 0.478434,
+          "ci95_low": 99.521204,
+          "ci95_high": 99.969029
+        },
+        "layer11_refined": {
+          "mean": 99.599635,
+          "sd": 0.393073,
+          "ci95_low": 99.415672,
+          "ci95_high": 99.783598
+        },
+        "fixed_0p050": {
+          "mean": 99.580293,
+          "sd": 0.358054,
+          "ci95_low": 99.41272,
+          "ci95_high": 99.747867
+        },
+        "fixed_0p430": {
+          "mean": 99.609055,
+          "sd": 0.29236,
+          "ci95_low": 99.472227,
+          "ci95_high": 99.745883
+        },
+        "layer12_robust": {
+          "mean": 99.663769,
+          "sd": 0.452409,
+          "ci95_low": 99.452036,
+          "ci95_high": 99.875501
+        }
+      }
+    },
+    "moderate": {
+      "policies": {
+        "rolling": {
+          "tons": {
+            "mean": 201843.0,
+            "sd": 1279.017304,
+            "ci95_low": 201244.405053,
+            "ci95_high": 202441.594947
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.032
+        },
+        "layer11_refined": {
+          "tons": {
+            "mean": 211002.0,
+            "sd": 910.359096,
+            "ci95_low": 210575.941374,
+            "ci95_high": 211428.058626
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.006
+        },
+        "fixed_0p050": {
+          "tons": {
+            "mean": 212977.0,
+            "sd": 1163.556707,
+            "ci95_low": 212432.441952,
+            "ci95_high": 213521.558048
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.01
+        },
+        "fixed_0p430": {
+          "tons": {
+            "mean": 212567.0,
+            "sd": 1014.054395,
+            "ci95_low": 212092.41077,
+            "ci95_high": 213041.58923
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.008
+        },
+        "layer12_robust": {
+          "tons": {
+            "mean": 212849.0,
+            "sd": 886.138281,
+            "ci95_low": 212434.276997,
+            "ci95_high": 213263.723003
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.006
+        }
+      },
+      "delta_vs_fixed_0p050": {
+        "rolling": {
+          "mean": -11134.0,
+          "sd": 1083.330148,
+          "ci95_low": -11641.011087,
+          "ci95_high": -10626.988913
+        },
+        "layer11_refined": {
+          "mean": -1975.0,
+          "sd": 1200.594151,
+          "ci95_low": -2536.892002,
+          "ci95_high": -1413.107998
+        },
+        "fixed_0p430": {
+          "mean": -410.0,
+          "sd": 1031.126109,
+          "ci95_low": -892.57899,
+          "ci95_high": 72.57899
+        },
+        "layer12_robust": {
+          "mean": -128.0,
+          "sd": 1047.370643,
+          "ci95_low": -618.181621,
+          "ci95_high": 362.181621
+        }
+      },
+      "retention_vs_nominal": {
+        "rolling": {
+          "mean": 98.959007,
+          "sd": 0.597529,
+          "ci95_low": 98.679357,
+          "ci95_high": 99.238658
+        },
+        "layer11_refined": {
+          "mean": 98.77313,
+          "sd": 0.443621,
+          "ci95_low": 98.565511,
+          "ci95_high": 98.98075
+        },
+        "fixed_0p050": {
+          "mean": 98.763722,
+          "sd": 0.593084,
+          "ci95_low": 98.486152,
+          "ci95_high": 99.041292
+        },
+        "fixed_0p430": {
+          "mean": 98.677341,
+          "sd": 0.430825,
+          "ci95_low": 98.47571,
+          "ci95_high": 98.878972
+        },
+        "layer12_robust": {
+          "mean": 98.784192,
+          "sd": 0.408448,
+          "ci95_low": 98.593033,
+          "ci95_high": 98.97535
+        }
+      }
+    },
+    "compound_severe": {
+      "policies": {
+        "rolling": {
+          "tons": {
+            "mean": 179300.0,
+            "sd": 1139.547463,
+            "ci95_low": 178766.678557,
+            "ci95_high": 179833.321443
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.031
+        },
+        "layer11_refined": {
+          "tons": {
+            "mean": 177261.0,
+            "sd": 4600.331681,
+            "ci95_low": 175107.991364,
+            "ci95_high": 179414.008636
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.012
+        },
+        "fixed_0p050": {
+          "tons": {
+            "mean": 183834.0,
+            "sd": 3086.787463,
+            "ci95_low": 182389.34763,
+            "ci95_high": 185278.65237
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.006
+        },
+        "fixed_0p430": {
+          "tons": {
+            "mean": 181967.0,
+            "sd": 3844.36854,
+            "ci95_low": 180167.79089,
+            "ci95_high": 183766.20911
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.008
+        },
+        "layer12_robust": {
+          "tons": {
+            "mean": 182869.0,
+            "sd": 3605.308805,
+            "ci95_low": 181181.673622,
+            "ci95_high": 184556.326378
+          },
+          "safe_rate": 1,
+          "minimum_soc_pct_mean": 19.005
+        }
+      },
+      "delta_vs_fixed_0p050": {
+        "rolling": {
+          "mean": -4534.0,
+          "sd": 3162.138517,
+          "ci95_low": -6013.917538,
+          "ci95_high": -3054.082462
+        },
+        "layer11_refined": {
+          "mean": -6573.0,
+          "sd": 4455.928163,
+          "ci95_low": -8658.426113,
+          "ci95_high": -4487.573887
+        },
+        "fixed_0p430": {
+          "mean": -1867.0,
+          "sd": 3811.971585,
+          "ci95_low": -3651.046959,
+          "ci95_high": -82.953041
+        },
+        "layer12_robust": {
+          "mean": -965.0,
+          "sd": 3985.224685,
+          "ci95_low": -2830.131421,
+          "ci95_high": 900.131421
+        }
+      },
+      "retention_vs_nominal": {
+        "rolling": {
+          "mean": 87.907528,
+          "sd": 0.662478,
+          "ci95_low": 87.59748,
+          "ci95_high": 88.217575
+        },
+        "layer11_refined": {
+          "mean": 82.978599,
+          "sd": 2.16135,
+          "ci95_low": 81.967062,
+          "ci95_high": 83.990136
+        },
+        "fixed_0p050": {
+          "mean": 85.251253,
+          "sd": 1.56836,
+          "ci95_low": 84.517243,
+          "ci95_high": 85.985264
+        },
+        "fixed_0p430": {
+          "mean": 84.469637,
+          "sd": 1.642235,
+          "ci95_low": 83.701052,
+          "ci95_high": 85.238222
+        },
+        "layer12_robust": {
+          "mean": 84.868897,
+          "sd": 1.596067,
+          "ci95_low": 84.121919,
+          "ci95_high": 85.615875
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 185400.0,
+      "truck_queue_min": 24532.796,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 172820.0,
+      "truck_queue_min": 18963.976,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 11,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 172900.0,
+      "truck_queue_min": 21039.346,
+      "minimum_soc_pct": 19.025,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 185460.0,
+      "truck_queue_min": 23059.873,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 179720.0,
+      "truck_queue_min": 39340.651,
+      "minimum_soc_pct": 19.042,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 180300.0,
+      "truck_queue_min": 22806.659,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 182300.0,
+      "truck_queue_min": 26367.326,
+      "minimum_soc_pct": 19.016,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 174040.0,
+      "truck_queue_min": 23018.872,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 181200.0,
+      "truck_queue_min": 24186.368,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 178740.0,
+      "truck_queue_min": 39786.173,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 185700.0,
+      "truck_queue_min": 27321.407,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 180860.0,
+      "truck_queue_min": 21652.136,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 179420.0,
+      "truck_queue_min": 23417.625,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 184060.0,
+      "truck_queue_min": 24501.077,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 180120.0,
+      "truck_queue_min": 40514.47,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 183400.0,
+      "truck_queue_min": 26276.947,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 181760.0,
+      "truck_queue_min": 24364.911,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 178640.0,
+      "truck_queue_min": 24709.982,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 182560.0,
+      "truck_queue_min": 25958.483,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 177480.0,
+      "truck_queue_min": 39795.821,
+      "minimum_soc_pct": 19.019,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 179240.0,
+      "truck_queue_min": 19595.868,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 182840.0,
+      "truck_queue_min": 23863.465,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 174720.0,
+      "truck_queue_min": 20679.933,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 187580.0,
+      "truck_queue_min": 25551.844,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 178060.0,
+      "truck_queue_min": 38763.837,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 183920.0,
+      "truck_queue_min": 25298.574,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 183740.0,
+      "truck_queue_min": 27254.346,
+      "minimum_soc_pct": 19.015,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 176380.0,
+      "truck_queue_min": 22663.36,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 11,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 182960.0,
+      "truck_queue_min": 24415.754,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 11,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 178400.0,
+      "truck_queue_min": 38485.361,
+      "minimum_soc_pct": 19.109,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 183760.0,
+      "truck_queue_min": 23642.833,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 180800.0,
+      "truck_queue_min": 24889.802,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 172020.0,
+      "truck_queue_min": 20910.359,
+      "minimum_soc_pct": 19.036,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 181780.0,
+      "truck_queue_min": 24677.515,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 178400.0,
+      "truck_queue_min": 39710.279,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 186320.0,
+      "truck_queue_min": 22884.039,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 185340.0,
+      "truck_queue_min": 24497.37,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 171780.0,
+      "truck_queue_min": 21150.251,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 10,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 175020.0,
+      "truck_queue_min": 19485.87,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 179480.0,
+      "truck_queue_min": 41574.141,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 178520.0,
+      "truck_queue_min": 20293.72,
+      "minimum_soc_pct": 19.019,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 181780.0,
+      "truck_queue_min": 25221.11,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 177240.0,
+      "truck_queue_min": 24465.902,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 181160.0,
+      "truck_queue_min": 24501.996,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 180540.0,
+      "truck_queue_min": 41274.548,
+      "minimum_soc_pct": 19.041,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 184120.0,
+      "truck_queue_min": 26985.034,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 179600.0,
+      "truck_queue_min": 24737.886,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 168300.0,
+      "truck_queue_min": 21529.887,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 10,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 181120.0,
+      "truck_queue_min": 23881.426,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 181360.0,
+      "truck_queue_min": 34668.947,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 187280.0,
+      "truck_queue_min": 28608.285,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 183580.0,
+      "truck_queue_min": 25950.48,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 179120.0,
+      "truck_queue_min": 24098.746,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 185780.0,
+      "truck_queue_min": 24588.24,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 10,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 180020.0,
+      "truck_queue_min": 39406.823,
+      "minimum_soc_pct": 19.041,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 185100.0,
+      "truck_queue_min": 25910.874,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 185520.0,
+      "truck_queue_min": 29037.647,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 177500.0,
+      "truck_queue_min": 24550.465,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 11,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 178520.0,
+      "truck_queue_min": 20634.518,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 179420.0,
+      "truck_queue_min": 45247.702,
+      "minimum_soc_pct": 19.063,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 182440.0,
+      "truck_queue_min": 22921.632,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 183500.0,
+      "truck_queue_min": 25806.29,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 181120.0,
+      "truck_queue_min": 24348.737,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 182460.0,
+      "truck_queue_min": 22289.172,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 181620.0,
+      "truck_queue_min": 41435.905,
+      "minimum_soc_pct": 19.082,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 184920.0,
+      "truck_queue_min": 24822.214,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 187060.0,
+      "truck_queue_min": 29232.913,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 178060.0,
+      "truck_queue_min": 24861.285,
+      "minimum_soc_pct": 19.032,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 180000.0,
+      "truck_queue_min": 22149.706,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 178860.0,
+      "truck_queue_min": 40186.868,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 178940.0,
+      "truck_queue_min": 23522.745,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 174120.0,
+      "truck_queue_min": 20629.897,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 177100.0,
+      "truck_queue_min": 24715.869,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 177580.0,
+      "truck_queue_min": 22933.906,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 178420.0,
+      "truck_queue_min": 41781.405,
+      "minimum_soc_pct": 19.024,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 188920.0,
+      "truck_queue_min": 24555.552,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 10,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 185180.0,
+      "truck_queue_min": 24289.004,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 187780.0,
+      "truck_queue_min": 29872.931,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 189320.0,
+      "truck_queue_min": 26252.669,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 180420.0,
+      "truck_queue_min": 41785.465,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 187120.0,
+      "truck_queue_min": 24491.594,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 181380.0,
+      "truck_queue_min": 22229.363,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 177880.0,
+      "truck_queue_min": 23229.462,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 188320.0,
+      "truck_queue_min": 29074.797,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 177680.0,
+      "truck_queue_min": 42626.387,
+      "minimum_soc_pct": 19.062,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 188200.0,
+      "truck_queue_min": 24398.238,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 188260.0,
+      "truck_queue_min": 26050.541,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 186580.0,
+      "truck_queue_min": 26392.919,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 184900.0,
+      "truck_queue_min": 24355.932,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 178960.0,
+      "truck_queue_min": 40351.83,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 181580.0,
+      "truck_queue_min": 20334.283,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 11,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 181100.0,
+      "truck_queue_min": 22936.279,
+      "minimum_soc_pct": 19.016,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 178760.0,
+      "truck_queue_min": 23995.928,
+      "minimum_soc_pct": 19.025,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 185220.0,
+      "truck_queue_min": 24134.62,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 178760.0,
+      "truck_queue_min": 43657.376,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 181500.0,
+      "truck_queue_min": 22164.246,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 12,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 177800.0,
+      "truck_queue_min": 20926.137,
+      "minimum_soc_pct": 19.026,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 175880.0,
+      "truck_queue_min": 24496.564,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 13,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 182380.0,
+      "truck_queue_min": 23690.233,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 14,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 179540.0,
+      "truck_queue_min": 40572.361,
+      "minimum_soc_pct": 19.055,
+      "realized_risk_event_count": 15,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 213620.0,
+      "truck_queue_min": 32683.218,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 214100.0,
+      "truck_queue_min": 33360.705,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 212200.0,
+      "truck_queue_min": 33683.566,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 215400.0,
+      "truck_queue_min": 35652.854,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 201740.0,
+      "truck_queue_min": 35345.72,
+      "minimum_soc_pct": 19.066,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214480.0,
+      "truck_queue_min": 35818.133,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 213380.0,
+      "truck_queue_min": 33721.055,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 212240.0,
+      "truck_queue_min": 32451.762,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 214220.0,
+      "truck_queue_min": 35517.381,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 202880.0,
+      "truck_queue_min": 34888.116,
+      "minimum_soc_pct": 19.086,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214720.0,
+      "truck_queue_min": 36329.212,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 214420.0,
+      "truck_queue_min": 35909.437,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 211180.0,
+      "truck_queue_min": 32347.709,
+      "minimum_soc_pct": 19.016,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 215100.0,
+      "truck_queue_min": 35387.254,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 202800.0,
+      "truck_queue_min": 36523.609,
+      "minimum_soc_pct": 19.032,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214460.0,
+      "truck_queue_min": 35863.556,
+      "minimum_soc_pct": 19.017,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214040.0,
+      "truck_queue_min": 35283.96,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 212560.0,
+      "truck_queue_min": 33244.525,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 214140.0,
+      "truck_queue_min": 34441.399,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 203380.0,
+      "truck_queue_min": 39221.292,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 4,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214580.0,
+      "truck_queue_min": 35653.888,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 214020.0,
+      "truck_queue_min": 35638.823,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 212980.0,
+      "truck_queue_min": 34148.696,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 215040.0,
+      "truck_queue_min": 36071.197,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 204240.0,
+      "truck_queue_min": 38084.456,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 214420.0,
+      "truck_queue_min": 34473.48,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 215640.0,
+      "truck_queue_min": 38246.909,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 213280.0,
+      "truck_queue_min": 37203.315,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 213780.0,
+      "truck_queue_min": 32576.33,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 4,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 203460.0,
+      "truck_queue_min": 38431.795,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 215060.0,
+      "truck_queue_min": 36704.213,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 215920.0,
+      "truck_queue_min": 38558.962,
+      "minimum_soc_pct": 19.025,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 212740.0,
+      "truck_queue_min": 34312.339,
+      "minimum_soc_pct": 19.093,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 214200.0,
+      "truck_queue_min": 36695.492,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 202640.0,
+      "truck_queue_min": 41711.259,
+      "minimum_soc_pct": 19.031,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 215800.0,
+      "truck_queue_min": 37978.215,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 4,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 214540.0,
+      "truck_queue_min": 37492.264,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 213040.0,
+      "truck_queue_min": 33554.246,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 213040.0,
+      "truck_queue_min": 31750.81,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 204180.0,
+      "truck_queue_min": 40957.871,
+      "minimum_soc_pct": 19.03,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214420.0,
+      "truck_queue_min": 35772.45,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 215320.0,
+      "truck_queue_min": 38091.09,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 213660.0,
+      "truck_queue_min": 35561.129,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 214780.0,
+      "truck_queue_min": 35132.333,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 204000.0,
+      "truck_queue_min": 40820.443,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 215320.0,
+      "truck_queue_min": 36533.761,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 213600.0,
+      "truck_queue_min": 35062.858,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 213240.0,
+      "truck_queue_min": 36673.082,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 214960.0,
+      "truck_queue_min": 35965.684,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 203240.0,
+      "truck_queue_min": 42097.89,
+      "minimum_soc_pct": 19.142,
+      "realized_risk_event_count": 4,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 214900.0,
+      "truck_queue_min": 35461.954,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 213400.0,
+      "truck_queue_min": 36177.336,
+      "minimum_soc_pct": 19.027,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 212900.0,
+      "truck_queue_min": 35727.607,
+      "minimum_soc_pct": 19.03,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 212580.0,
+      "truck_queue_min": 32720.166,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 203580.0,
+      "truck_queue_min": 40291.586,
+      "minimum_soc_pct": 19.069,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 214980.0,
+      "truck_queue_min": 35769.15,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 215220.0,
+      "truck_queue_min": 37346.695,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 213400.0,
+      "truck_queue_min": 33002.946,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 215480.0,
+      "truck_queue_min": 36350.009,
+      "minimum_soc_pct": 19.064,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 203620.0,
+      "truck_queue_min": 39454.413,
+      "minimum_soc_pct": 19.022,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 215500.0,
+      "truck_queue_min": 37705.217,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 214820.0,
+      "truck_queue_min": 38881.698,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 212780.0,
+      "truck_queue_min": 33557.523,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 215980.0,
+      "truck_queue_min": 37206.686,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 203180.0,
+      "truck_queue_min": 40647.688,
+      "minimum_soc_pct": 19.026,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214760.0,
+      "truck_queue_min": 36191.925,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214120.0,
+      "truck_queue_min": 35044.944,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 212740.0,
+      "truck_queue_min": 32903.111,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 214280.0,
+      "truck_queue_min": 33778.762,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 204080.0,
+      "truck_queue_min": 38240.266,
+      "minimum_soc_pct": 19.058,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 215440.0,
+      "truck_queue_min": 37423.776,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214340.0,
+      "truck_queue_min": 36852.295,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 213140.0,
+      "truck_queue_min": 34884.461,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 214640.0,
+      "truck_queue_min": 36165.663,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 204400.0,
+      "truck_queue_min": 36784.672,
+      "minimum_soc_pct": 19.031,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 213460.0,
+      "truck_queue_min": 31948.605,
+      "minimum_soc_pct": 19.015,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215560.0,
+      "truck_queue_min": 36619.645,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 213060.0,
+      "truck_queue_min": 33553.544,
+      "minimum_soc_pct": 19.025,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 215840.0,
+      "truck_queue_min": 35976.131,
+      "minimum_soc_pct": 19.038,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 204660.0,
+      "truck_queue_min": 38717.296,
+      "minimum_soc_pct": 19.066,
+      "realized_risk_event_count": 4,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215040.0,
+      "truck_queue_min": 36181.297,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 214540.0,
+      "truck_queue_min": 34436.282,
+      "minimum_soc_pct": 19.018,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 212460.0,
+      "truck_queue_min": 33801.221,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 215940.0,
+      "truck_queue_min": 37830.003,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 203420.0,
+      "truck_queue_min": 37805.324,
+      "minimum_soc_pct": 19.029,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 213920.0,
+      "truck_queue_min": 33479.116,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 214560.0,
+      "truck_queue_min": 36594.126,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 211600.0,
+      "truck_queue_min": 30322.367,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 215540.0,
+      "truck_queue_min": 38267.75,
+      "minimum_soc_pct": 19.033,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 202540.0,
+      "truck_queue_min": 31083.497,
+      "minimum_soc_pct": 19.039,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 215080.0,
+      "truck_queue_min": 37264.818,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 215220.0,
+      "truck_queue_min": 36656.702,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 212960.0,
+      "truck_queue_min": 34247.623,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 214400.0,
+      "truck_queue_min": 35362.781,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 203400.0,
+      "truck_queue_min": 40337.669,
+      "minimum_soc_pct": 19.111,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214800.0,
+      "truck_queue_min": 35176.236,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 214720.0,
+      "truck_queue_min": 37341.979,
+      "minimum_soc_pct": 19.018,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 213180.0,
+      "truck_queue_min": 35213.294,
+      "minimum_soc_pct": 19.03,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 215540.0,
+      "truck_queue_min": 36466.519,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 203460.0,
+      "truck_queue_min": 40225.762,
+      "minimum_soc_pct": 19.066,
+      "realized_risk_event_count": 5,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212760.0,
+      "truck_queue_min": 36208.462,
+      "minimum_soc_pct": 19.024,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 212880.0,
+      "truck_queue_min": 37625.686,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 211080.0,
+      "truck_queue_min": 34230.178,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 213940.0,
+      "truck_queue_min": 38183.052,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 201660.0,
+      "truck_queue_min": 39695.171,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212980.0,
+      "truck_queue_min": 35350.113,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212280.0,
+      "truck_queue_min": 36063.48,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212080.0,
+      "truck_queue_min": 36936.076,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 212600.0,
+      "truck_queue_min": 38199.419,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 200440.0,
+      "truck_queue_min": 39074.521,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 212880.0,
+      "truck_queue_min": 36156.37,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 211420.0,
+      "truck_queue_min": 34217.752,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 210320.0,
+      "truck_queue_min": 34697.463,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 212540.0,
+      "truck_queue_min": 34515.205,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 7,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 200420.0,
+      "truck_queue_min": 38377.894,
+      "minimum_soc_pct": 19.049,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 212140.0,
+      "truck_queue_min": 35449.235,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 211660.0,
+      "truck_queue_min": 37045.63,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 211080.0,
+      "truck_queue_min": 35692.891,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 213100.0,
+      "truck_queue_min": 37425.149,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 202980.0,
+      "truck_queue_min": 38752.05,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 214860.0,
+      "truck_queue_min": 37989.943,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 214060.0,
+      "truck_queue_min": 38087.567,
+      "minimum_soc_pct": 19.019,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 212180.0,
+      "truck_queue_min": 35173.849,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 213840.0,
+      "truck_queue_min": 36276.902,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 204460.0,
+      "truck_queue_min": 36996.848,
+      "minimum_soc_pct": 19.018,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212360.0,
+      "truck_queue_min": 35372.091,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 212500.0,
+      "truck_queue_min": 37789.037,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 209300.0,
+      "truck_queue_min": 34191.185,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 211520.0,
+      "truck_queue_min": 34543.125,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 200240.0,
+      "truck_queue_min": 41014.154,
+      "minimum_soc_pct": 19.101,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 214500.0,
+      "truck_queue_min": 37724.007,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213580.0,
+      "truck_queue_min": 37038.714,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 210840.0,
+      "truck_queue_min": 32625.384,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 213500.0,
+      "truck_queue_min": 36594.154,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 202700.0,
+      "truck_queue_min": 41231.67,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 210860.0,
+      "truck_queue_min": 32246.492,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 213180.0,
+      "truck_queue_min": 38475.349,
+      "minimum_soc_pct": 19.018,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 210660.0,
+      "truck_queue_min": 34346.204,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 211800.0,
+      "truck_queue_min": 33608.956,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 201040.0,
+      "truck_queue_min": 37221.73,
+      "minimum_soc_pct": 19.088,
+      "realized_risk_event_count": 7,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 212600.0,
+      "truck_queue_min": 35522.795,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 213780.0,
+      "truck_queue_min": 37473.939,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 211900.0,
+      "truck_queue_min": 35094.089,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 212440.0,
+      "truck_queue_min": 34277.799,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 201920.0,
+      "truck_queue_min": 41073.648,
+      "minimum_soc_pct": 19.027,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211340.0,
+      "truck_queue_min": 36249.686,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 210280.0,
+      "truck_queue_min": 34934.497,
+      "minimum_soc_pct": 19.019,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 210880.0,
+      "truck_queue_min": 37669.167,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 211060.0,
+      "truck_queue_min": 34513.598,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 201280.0,
+      "truck_queue_min": 38656.028,
+      "minimum_soc_pct": 19.043,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213740.0,
+      "truck_queue_min": 36620.258,
+      "minimum_soc_pct": 19.048,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 212820.0,
+      "truck_queue_min": 34811.347,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 210220.0,
+      "truck_queue_min": 31497.528,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 213740.0,
+      "truck_queue_min": 36431.797,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 201260.0,
+      "truck_queue_min": 42172.238,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 214720.0,
+      "truck_queue_min": 38295.462,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 213560.0,
+      "truck_queue_min": 38429.768,
+      "minimum_soc_pct": 19.021,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 212340.0,
+      "truck_queue_min": 35203.766,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 214180.0,
+      "truck_queue_min": 36573.94,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 203160.0,
+      "truck_queue_min": 37360.618,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211240.0,
+      "truck_queue_min": 34673.233,
+      "minimum_soc_pct": 19.015,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 211020.0,
+      "truck_queue_min": 36432.203,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 209880.0,
+      "truck_queue_min": 35973.379,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 213340.0,
+      "truck_queue_min": 39605.725,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 200980.0,
+      "truck_queue_min": 41302.449,
+      "minimum_soc_pct": 19.033,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 214080.0,
+      "truck_queue_min": 38279.125,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 213200.0,
+      "truck_queue_min": 37404.133,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 210500.0,
+      "truck_queue_min": 36321.268,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 212100.0,
+      "truck_queue_min": 35641.04,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 202280.0,
+      "truck_queue_min": 36631.115,
+      "minimum_soc_pct": 19.056,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 213760.0,
+      "truck_queue_min": 37730.974,
+      "minimum_soc_pct": 19.0,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 211940.0,
+      "truck_queue_min": 34516.568,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212000.0,
+      "truck_queue_min": 36742.562,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 212520.0,
+      "truck_queue_min": 35402.681,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 203900.0,
+      "truck_queue_min": 37408.81,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 212700.0,
+      "truck_queue_min": 33588.87,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 213840.0,
+      "truck_queue_min": 36201.925,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 211440.0,
+      "truck_queue_min": 33103.297,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 214000.0,
+      "truck_queue_min": 36093.247,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 201320.0,
+      "truck_queue_min": 39739.466,
+      "minimum_soc_pct": 19.026,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213420.0,
+      "truck_queue_min": 36953.572,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 213040.0,
+      "truck_queue_min": 37561.576,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 210920.0,
+      "truck_queue_min": 34753.981,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 212020.0,
+      "truck_queue_min": 33813.697,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 200440.0,
+      "truck_queue_min": 37024.523,
+      "minimum_soc_pct": 19.044,
+      "realized_risk_event_count": 7,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211540.0,
+      "truck_queue_min": 36349.711,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 211840.0,
+      "truck_queue_min": 35478.57,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 210980.0,
+      "truck_queue_min": 35017.433,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 212420.0,
+      "truck_queue_min": 37592.319,
+      "minimum_soc_pct": 19.016,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 200440.0,
+      "truck_queue_min": 31252.693,
+      "minimum_soc_pct": 19.015,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 213520.0,
+      "truck_queue_min": 36587.728,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212380.0,
+      "truck_queue_min": 35404.748,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 212060.0,
+      "truck_queue_min": 35005.901,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 213200.0,
+      "truck_queue_min": 36431.014,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 203540.0,
+      "truck_queue_min": 40623.88,
+      "minimum_soc_pct": 19.033,
+      "realized_risk_event_count": 8,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213540.0,
+      "truck_queue_min": 37388.106,
+      "minimum_soc_pct": 19.031,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 212080.0,
+      "truck_queue_min": 37229.043,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 209380.0,
+      "truck_queue_min": 32444.614,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 213120.0,
+      "truck_queue_min": 37866.548,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 202400.0,
+      "truck_queue_min": 40380.853,
+      "minimum_soc_pct": 19.059,
+      "realized_risk_event_count": 9,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215560.0,
+      "truck_queue_min": 35824.57,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 214140.0,
+      "truck_queue_min": 33199.364,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 213960.0,
+      "truck_queue_min": 35883.947,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 215780.0,
+      "truck_queue_min": 35338.306,
+      "minimum_soc_pct": 19.023,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 203940.0,
+      "truck_queue_min": 39188.992,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 216180.0,
+      "truck_queue_min": 36655.584,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 215580.0,
+      "truck_queue_min": 35888.47,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 213640.0,
+      "truck_queue_min": 33133.307,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 215360.0,
+      "truck_queue_min": 35747.209,
+      "minimum_soc_pct": 19.017,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 203760.0,
+      "truck_queue_min": 35244.626,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 216280.0,
+      "truck_queue_min": 36786.803,
+      "minimum_soc_pct": 19.049,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 215000.0,
+      "truck_queue_min": 34874.227,
+      "minimum_soc_pct": 19.023,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 212920.0,
+      "truck_queue_min": 33337.205,
+      "minimum_soc_pct": 19.049,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 215380.0,
+      "truck_queue_min": 34333.716,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 203200.0,
+      "truck_queue_min": 33802.049,
+      "minimum_soc_pct": 19.234,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 216440.0,
+      "truck_queue_min": 37980.276,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 215420.0,
+      "truck_queue_min": 35730.213,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 213200.0,
+      "truck_queue_min": 32723.852,
+      "minimum_soc_pct": 19.027,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 215220.0,
+      "truck_queue_min": 34804.215,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 204320.0,
+      "truck_queue_min": 38086.962,
+      "minimum_soc_pct": 19.094,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215600.0,
+      "truck_queue_min": 34550.851,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 215800.0,
+      "truck_queue_min": 36675.571,
+      "minimum_soc_pct": 19.031,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 213180.0,
+      "truck_queue_min": 31578.071,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 216200.0,
+      "truck_queue_min": 36702.838,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 204900.0,
+      "truck_queue_min": 38276.369,
+      "minimum_soc_pct": 19.05,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214120.0,
+      "truck_queue_min": 32721.927,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 216020.0,
+      "truck_queue_min": 38009.245,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 212680.0,
+      "truck_queue_min": 33645.592,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 214260.0,
+      "truck_queue_min": 32880.049,
+      "minimum_soc_pct": 19.015,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 202960.0,
+      "truck_queue_min": 38056.799,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 215480.0,
+      "truck_queue_min": 34414.369,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 216140.0,
+      "truck_queue_min": 37031.165,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 213280.0,
+      "truck_queue_min": 32190.731,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 214360.0,
+      "truck_queue_min": 33572.253,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 203400.0,
+      "truck_queue_min": 41044.565,
+      "minimum_soc_pct": 19.026,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 216680.0,
+      "truck_queue_min": 37591.173,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 215700.0,
+      "truck_queue_min": 36852.276,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 213840.0,
+      "truck_queue_min": 34231.824,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 214480.0,
+      "truck_queue_min": 32973.272,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 203340.0,
+      "truck_queue_min": 41372.26,
+      "minimum_soc_pct": 19.03,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215400.0,
+      "truck_queue_min": 34197.179,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215960.0,
+      "truck_queue_min": 37266.205,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 213240.0,
+      "truck_queue_min": 32543.299,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 215180.0,
+      "truck_queue_min": 34887.016,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 204940.0,
+      "truck_queue_min": 38760.115,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 215500.0,
+      "truck_queue_min": 35157.46,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 213600.0,
+      "truck_queue_min": 33099.017,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 213480.0,
+      "truck_queue_min": 34448.55,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 215760.0,
+      "truck_queue_min": 36242.672,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 203620.0,
+      "truck_queue_min": 39267.726,
+      "minimum_soc_pct": 19.16,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 214760.0,
+      "truck_queue_min": 33417.042,
+      "minimum_soc_pct": 19.018,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 214600.0,
+      "truck_queue_min": 33786.862,
+      "minimum_soc_pct": 19.009,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 212140.0,
+      "truck_queue_min": 31737.534,
+      "minimum_soc_pct": 19.011,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 215940.0,
+      "truck_queue_min": 36762.192,
+      "minimum_soc_pct": 19.032,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 203880.0,
+      "truck_queue_min": 39840.81,
+      "minimum_soc_pct": 19.163,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216140.0,
+      "truck_queue_min": 35161.564,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216080.0,
+      "truck_queue_min": 36408.227,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 214060.0,
+      "truck_queue_min": 33688.03,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 216360.0,
+      "truck_queue_min": 36035.69,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 203060.0,
+      "truck_queue_min": 38434.227,
+      "minimum_soc_pct": 19.059,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215400.0,
+      "truck_queue_min": 34665.468,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 215780.0,
+      "truck_queue_min": 36694.749,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 214500.0,
+      "truck_queue_min": 34540.706,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 216680.0,
+      "truck_queue_min": 37203.213,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 204620.0,
+      "truck_queue_min": 39075.997,
+      "minimum_soc_pct": 19.029,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 216520.0,
+      "truck_queue_min": 36795.134,
+      "minimum_soc_pct": 19.002,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 215320.0,
+      "truck_queue_min": 35949.826,
+      "minimum_soc_pct": 19.01,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 213660.0,
+      "truck_queue_min": 32948.902,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 215160.0,
+      "truck_queue_min": 34096.12,
+      "minimum_soc_pct": 19.016,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 204560.0,
+      "truck_queue_min": 38584.205,
+      "minimum_soc_pct": 19.054,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 216040.0,
+      "truck_queue_min": 36696.172,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214740.0,
+      "truck_queue_min": 34508.415,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214860.0,
+      "truck_queue_min": 35082.591,
+      "minimum_soc_pct": 19.017,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 214220.0,
+      "truck_queue_min": 32252.224,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 204400.0,
+      "truck_queue_min": 37528.161,
+      "minimum_soc_pct": 19.023,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 214820.0,
+      "truck_queue_min": 33286.869,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 216160.0,
+      "truck_queue_min": 37759.376,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 213540.0,
+      "truck_queue_min": 33113.854,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 215180.0,
+      "truck_queue_min": 34764.96,
+      "minimum_soc_pct": 19.005,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 202800.0,
+      "truck_queue_min": 35119.342,
+      "minimum_soc_pct": 19.028,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215440.0,
+      "truck_queue_min": 35071.656,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215040.0,
+      "truck_queue_min": 34393.992,
+      "minimum_soc_pct": 19.006,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 213800.0,
+      "truck_queue_min": 35069.623,
+      "minimum_soc_pct": 19.023,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 215120.0,
+      "truck_queue_min": 34986.227,
+      "minimum_soc_pct": 19.022,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 204060.0,
+      "truck_queue_min": 35685.678,
+      "minimum_soc_pct": 19.012,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 213940.0,
+      "truck_queue_min": 32045.758,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 216220.0,
+      "truck_queue_min": 37927.374,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 213720.0,
+      "truck_queue_min": 32442.34,
+      "minimum_soc_pct": 19.013,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 215940.0,
+      "truck_queue_min": 35794.136,
+      "minimum_soc_pct": 19.008,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 204900.0,
+      "truck_queue_min": 34908.925,
+      "minimum_soc_pct": 19.023,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215660.0,
+      "truck_queue_min": 36260.482,
+      "minimum_soc_pct": 19.004,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 215100.0,
+      "truck_queue_min": 35063.372,
+      "minimum_soc_pct": 19.001,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 214640.0,
+      "truck_queue_min": 35475.237,
+      "minimum_soc_pct": 19.02,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 216980.0,
+      "truck_queue_min": 37497.01,
+      "minimum_soc_pct": 19.007,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 204500.0,
+      "truck_queue_min": 39793.235,
+      "minimum_soc_pct": 19.014,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p050",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 216940.0,
+      "truck_queue_min": 37345.143,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "fixed_0p430",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 215940.0,
+      "truck_queue_min": 36273.681,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer11_refined",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 214140.0,
+      "truck_queue_min": 34244.134,
+      "minimum_soc_pct": 19.084,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "layer12_robust",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 215840.0,
+      "truck_queue_min": 35855.605,
+      "minimum_soc_pct": 19.003,
+      "realized_risk_event_count": 0,
+      "safe": true
+    },
+    {
+      "policy": "rolling",
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 204180.0,
+      "truck_queue_min": 42480.019,
+      "minimum_soc_pct": 19.05,
+      "realized_risk_event_count": 0,
+      "safe": true
+    }
+  ]
+}

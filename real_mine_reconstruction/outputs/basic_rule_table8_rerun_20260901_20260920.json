@@ -1,0 +1,548 @@
+{
+  "_schema_version": "layer12-basic-rule-table8-rerun.v1",
+  "metadata": {
+    "truck_count": 100,
+    "seeds": [
+      20260901,
+      20260902,
+      20260903,
+      20260904,
+      20260905,
+      20260906,
+      20260907,
+      20260908,
+      20260909,
+      20260910,
+      20260911,
+      20260912,
+      20260913,
+      20260914,
+      20260915,
+      20260916,
+      20260917,
+      20260918,
+      20260919,
+      20260920
+    ]
+  },
+  "summaries": {
+    "nominal": {
+      "tons": {
+        "mean": 189478.0,
+        "sd": 305.590025,
+        "ci95_low": 189334.980321,
+        "ci95_high": 189621.019679
+      },
+      "safe_rate": 0
+    },
+    "mild": {
+      "tons": {
+        "mean": 188914.0,
+        "sd": 449.940347,
+        "ci95_low": 188703.422694,
+        "ci95_high": 189124.577306
+      },
+      "safe_rate": 0
+    },
+    "moderate": {
+      "tons": {
+        "mean": 186388.0,
+        "sd": 1214.671712,
+        "ci95_low": 185819.519536,
+        "ci95_high": 186956.480464
+      },
+      "safe_rate": 0
+    },
+    "compound_severe": {
+      "tons": {
+        "mean": 164727.0,
+        "sd": 2338.296951,
+        "ci95_low": 163632.64988,
+        "ci95_high": 165821.35012
+      },
+      "safe_rate": 0
+    }
+  },
+  "runs": [
+    {
+      "profile": "compound_severe",
+      "seed": 20260901,
+      "total_tons": 166780.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260902,
+      "total_tons": 161780.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260903,
+      "total_tons": 164620.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260904,
+      "total_tons": 165120.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260905,
+      "total_tons": 164240.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260906,
+      "total_tons": 165760.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260907,
+      "total_tons": 168900.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260908,
+      "total_tons": 159840.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260909,
+      "total_tons": 163100.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260910,
+      "total_tons": 166060.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260911,
+      "total_tons": 166180.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260912,
+      "total_tons": 163660.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260913,
+      "total_tons": 165460.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260914,
+      "total_tons": 164600.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260915,
+      "total_tons": 164580.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260916,
+      "total_tons": 165680.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260917,
+      "total_tons": 164200.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260918,
+      "total_tons": 165280.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260919,
+      "total_tons": 168720.0,
+      "safe": false
+    },
+    {
+      "profile": "compound_severe",
+      "seed": 20260920,
+      "total_tons": 159980.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260901,
+      "total_tons": 187980.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260902,
+      "total_tons": 188340.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260903,
+      "total_tons": 188980.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260904,
+      "total_tons": 188860.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260905,
+      "total_tons": 189320.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260906,
+      "total_tons": 189240.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260907,
+      "total_tons": 188360.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260908,
+      "total_tons": 188840.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260909,
+      "total_tons": 188360.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260910,
+      "total_tons": 188380.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260911,
+      "total_tons": 189060.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260912,
+      "total_tons": 189260.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260913,
+      "total_tons": 189600.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260914,
+      "total_tons": 189360.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260915,
+      "total_tons": 188640.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260916,
+      "total_tons": 189360.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260917,
+      "total_tons": 189180.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260918,
+      "total_tons": 188660.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260919,
+      "total_tons": 189160.0,
+      "safe": false
+    },
+    {
+      "profile": "mild",
+      "seed": 20260920,
+      "total_tons": 189340.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260901,
+      "total_tons": 185420.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260902,
+      "total_tons": 186300.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260903,
+      "total_tons": 184400.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260904,
+      "total_tons": 185800.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260905,
+      "total_tons": 185700.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260906,
+      "total_tons": 186680.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260907,
+      "total_tons": 187180.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260908,
+      "total_tons": 185920.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260909,
+      "total_tons": 185280.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260910,
+      "total_tons": 185960.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260911,
+      "total_tons": 187840.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260912,
+      "total_tons": 187300.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260913,
+      "total_tons": 185940.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260914,
+      "total_tons": 186480.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260915,
+      "total_tons": 184680.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260916,
+      "total_tons": 186180.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260917,
+      "total_tons": 187040.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260918,
+      "total_tons": 186180.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260919,
+      "total_tons": 187660.0,
+      "safe": false
+    },
+    {
+      "profile": "moderate",
+      "seed": 20260920,
+      "total_tons": 189820.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260901,
+      "total_tons": 189680.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260902,
+      "total_tons": 188920.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260903,
+      "total_tons": 189560.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260904,
+      "total_tons": 189340.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260905,
+      "total_tons": 189580.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260906,
+      "total_tons": 189140.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260907,
+      "total_tons": 189520.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260908,
+      "total_tons": 189020.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260909,
+      "total_tons": 189240.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260910,
+      "total_tons": 189120.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260911,
+      "total_tons": 189500.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260912,
+      "total_tons": 189320.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260913,
+      "total_tons": 189920.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260914,
+      "total_tons": 189480.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260915,
+      "total_tons": 189440.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260916,
+      "total_tons": 189660.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260917,
+      "total_tons": 190200.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260918,
+      "total_tons": 189740.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260919,
+      "total_tons": 189540.0,
+      "safe": false
+    },
+    {
+      "profile": "nominal",
+      "seed": 20260920,
+      "total_tons": 189640.0,
+      "safe": false
+    }
+  ]
+}

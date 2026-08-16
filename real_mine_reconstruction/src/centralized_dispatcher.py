@@ -18,6 +18,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 TASK_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TASK_ROOT))
 
@@ -1339,6 +1341,731 @@ class LearnedAdaptiveBatchDispatcher(OpportunityCostAdaptiveBatchDispatcher):
         kpi["learned_score_count"] = self.learned_score_count
         kpi["learned_wait_count"] = self.learned_wait_count
         kpi["learned_clear_count"] = self.learned_clear_count
+        return kpi
+
+
+# ---------------------------------------------------------------------------
+# Layer12-robust: distributionally robust contextual clearing (DR-SS-AMBC).
+#
+# Three learned modules replace the legacy linear scorer while the
+# deterministic safety shield (return / SOC-urgency / endgame guards and all
+# MCF feasibility masks) is inherited unchanged:
+#
+#   * a causal arrival-time predictor (ETA net) that replaces the event
+#     calendar oracle used by the legacy learned features;
+#   * a nonlinear contextual wait/clear policy (small MLP) over 19 state
+#     features computed without reading future event times;
+#   * a learned cost-shaping head that scales a bounded subset of the MCF
+#     bid-cost components and adds bounded congestion surcharges, so the
+#     learner can reroute assignments under disruptions.
+# ---------------------------------------------------------------------------
+
+ROBUST_ETA_FEATURES = (
+    "remaining_shift",
+    "arrival_rate_5min",
+    "arrival_rate_15min",
+    "ema_gap_min",
+    "gap_cv",
+    "busy_fraction",
+    "available_fraction",
+    "resource_pressure",
+    "station_wait_mean",
+    "shovel_wait_mean",
+    "active_shovel_outages",
+    "active_station_outages",
+    "realized_breakdown_frac",
+    "soc_fleet_mean",
+    "soc_fleet_min",
+    "soc_frac_below_force_swap",
+)
+
+ROBUST_POLICY_FEATURES = (
+    "pred_gap_median",
+    "pred_gap_p80",
+    "marginal_hold_est",
+    "batch_len_over_target",
+    "underfill",
+    "soc_margin_min_batch",
+    "soc_spread_batch",
+    "urgent_frac_batch",
+    "resource_pressure",
+    "station_wait_mean",
+    "station_wait_max",
+    "shovel_wait_mean",
+    "active_shovel_outages",
+    "active_station_outages",
+    "realized_breakdown_frac",
+    "remaining_shift",
+    "endgame_frac",
+    "arrival_rate_15min",
+    "ema_gap_min",
+)
+
+ROBUST_SHAPE_FEATURES = (
+    "remaining_shift",
+    "resource_pressure",
+    "station_wait_mean",
+    "station_wait_max",
+    "shovel_wait_mean",
+    "active_station_outages",
+    "active_shovel_outages",
+    "realized_breakdown_frac",
+    "soc_frac_below_force_swap",
+    "arrival_rate_15min",
+)
+
+ROBUST_HIDDEN1 = 12
+ROBUST_HIDDEN2 = 6
+ROBUST_ETA_OUTPUTS = 2  # log-median and log-p80 of the next-arrival gap
+ROBUST_SHAPE_OUTPUTS = 5  # 3 log-multipliers + 2 surcharge scales
+ROBUST_SHAPE_LOG_MULT_CLIP = 0.70  # multiplier in [exp(-0.7), exp(0.7)] ~ [0.50, 2.01]
+ROBUST_SHAPE_SURCHARGE_MAX = 3.0
+
+
+def _mlp_forward(
+    x: np.ndarray,
+    w1: np.ndarray,
+    b1: np.ndarray,
+    w2: np.ndarray,
+    b2: np.ndarray,
+    w3: np.ndarray,
+    b3: np.ndarray,
+) -> np.ndarray:
+    hidden1 = np.tanh(x @ w1 + b1)
+    hidden2 = np.tanh(hidden1 @ w2 + b2)
+    return hidden2 @ w3 + b3
+
+
+def _as_matrix(values, rows: int, cols: int, name: str) -> np.ndarray | None:
+    if not values:
+        return None
+    array = np.asarray(values, dtype=float).reshape(rows, cols)
+    return array
+
+
+@dataclass(frozen=True)
+class RobustLearnedBatchConfig(LearnedBatchConfig):
+    """DR-SS-AMBC parameters: three small networks serialized as flat lists.
+
+    Empty weight lists are valid: the policy then falls back to the legacy
+    linear scorer (or clear-now behavior), and cost shaping is disabled, so
+    untrained configurations remain safe by construction.
+    """
+
+    name: str = "layer12_robust_contextual_batch"
+    robust_use_eta_prediction: bool = True
+    robust_use_cost_shaping: bool = True
+    robust_use_context_features: bool = True
+    robust_decision_mode: str = "mlp"  # mlp | linear | analytical
+    robust_log_features: bool = False
+    robust_mlp_w1: tuple[float, ...] = ()
+    robust_mlp_b1: tuple[float, ...] = ()
+    robust_mlp_w2: tuple[float, ...] = ()
+    robust_mlp_b2: tuple[float, ...] = ()
+    robust_mlp_w3: tuple[float, ...] = ()
+    robust_mlp_b3: tuple[float, ...] = ()
+    robust_eta_w1: tuple[float, ...] = ()
+    robust_eta_b1: tuple[float, ...] = ()
+    robust_eta_w2: tuple[float, ...] = ()
+    robust_eta_b2: tuple[float, ...] = ()
+    robust_eta_w3: tuple[float, ...] = ()
+    robust_eta_b3: tuple[float, ...] = ()
+    robust_shape_w1: tuple[float, ...] = ()
+    robust_shape_b1: tuple[float, ...] = ()
+    robust_shape_w2: tuple[float, ...] = ()
+    robust_shape_b2: tuple[float, ...] = ()
+    robust_shape_w3: tuple[float, ...] = ()
+    robust_shape_b3: tuple[float, ...] = ()
+    robust_window_w1: tuple[float, ...] = ()
+    robust_window_b1: tuple[float, ...] = ()
+    robust_window_w2: tuple[float, ...] = ()
+    robust_window_b2: tuple[float, ...] = ()
+    robust_window_w3: tuple[float, ...] = ()
+    robust_window_b3: tuple[float, ...] = ()
+    robust_window_min_min: float = 0.01
+    robust_window_max_min: float = 0.60
+
+    @classmethod
+    def from_mapping(cls, payload: dict[str, Any] | None) -> "RobustLearnedBatchConfig":
+        if payload is None:
+            return cls()
+        allowed = set(cls.__dataclass_fields__)
+        values = {key: value for key, value in payload.items() if key in allowed}
+        return cls(**values)
+
+
+class RobustLearnedBatchDispatcher(LearnedAdaptiveBatchDispatcher):
+    """Layer12-robust: causal contextual policy + learned MCF cost shaping."""
+
+    name = "layer12_robust_contextual_batch"
+
+    def __init__(
+        self,
+        policy_mod,
+        task_summary: dict[str, Any],
+        route_network: RealRouteNetwork,
+        seed: int | None = None,
+        scenario: dict[str, Any] | None = None,
+        truck_count: int = 20,
+        config: RobustLearnedBatchConfig | dict[str, Any] | None = None,
+    ):
+        robust_config = (
+            config
+            if isinstance(config, RobustLearnedBatchConfig)
+            else RobustLearnedBatchConfig.from_mapping(config)
+        )
+        super().__init__(
+            policy_mod,
+            task_summary,
+            route_network,
+            seed=seed,
+            scenario=scenario,
+            truck_count=truck_count,
+            config=robust_config,
+        )
+        self.config = robust_config
+        self.arrival_log: list[float] = []
+        self.arrival_ema_gap = 0.35
+        self.arrival_ema_gap_var = 0.10
+        self.robust_wait_count = 0
+        self.robust_clear_count = 0
+        self.robust_score_sum = 0.0
+        self.robust_score_count = 0
+        self.robust_eta_pred_sum = 0.0
+        self.robust_eta_pred_count = 0
+        self.robust_shape_log_mult_sum = [0.0, 0.0, 0.0]
+        self.robust_shape_surcharge_sum = [0.0, 0.0]
+        self.robust_shape_count = 0
+        self.robust_feature_log: list[dict[str, Any]] = []
+        self._eta_cache: dict[float, tuple[float, float]] = {}
+        self._window_cache: dict[float, float] = {}
+        self.robust_window_observed: list[float] = []
+        self._current_shape: tuple[np.ndarray, ...] | None = None
+        self._mlp_weights = self._pack_mlp()
+        self._eta_weights = self._pack_eta()
+        self._shape_weights = self._pack_shape()
+        self._window_weights = self._pack_window()
+
+    # -- network packing ---------------------------------------------------
+
+    def _pack_mlp(self) -> tuple[np.ndarray, ...] | None:
+        cfg = self.config
+        w1 = _as_matrix(cfg.robust_mlp_w1, len(ROBUST_POLICY_FEATURES), ROBUST_HIDDEN1, "mlp_w1")
+        if w1 is None:
+            return None
+        return (
+            w1,
+            np.asarray(cfg.robust_mlp_b1, dtype=float),
+            _as_matrix(cfg.robust_mlp_w2, ROBUST_HIDDEN1, ROBUST_HIDDEN2, "mlp_w2"),
+            np.asarray(cfg.robust_mlp_b2, dtype=float),
+            _as_matrix(cfg.robust_mlp_w3, ROBUST_HIDDEN2, 1, "mlp_w3"),
+            np.asarray(cfg.robust_mlp_b3, dtype=float),
+        )
+
+    def _pack_eta(self) -> tuple[np.ndarray, ...] | None:
+        cfg = self.config
+        w1 = _as_matrix(cfg.robust_eta_w1, len(ROBUST_ETA_FEATURES), ROBUST_HIDDEN1, "eta_w1")
+        if w1 is None:
+            return None
+        return (
+            w1,
+            np.asarray(cfg.robust_eta_b1, dtype=float),
+            _as_matrix(cfg.robust_eta_w2, ROBUST_HIDDEN1, ROBUST_HIDDEN2, "eta_w2"),
+            np.asarray(cfg.robust_eta_b2, dtype=float),
+            _as_matrix(cfg.robust_eta_w3, ROBUST_HIDDEN2, ROBUST_ETA_OUTPUTS, "eta_w3"),
+            np.asarray(cfg.robust_eta_b3, dtype=float),
+        )
+
+    def _pack_shape(self) -> tuple[np.ndarray, ...] | None:
+        cfg = self.config
+        w1 = _as_matrix(cfg.robust_shape_w1, len(ROBUST_SHAPE_FEATURES), ROBUST_HIDDEN1, "shape_w1")
+        if w1 is None:
+            return None
+        return (
+            w1,
+            np.asarray(cfg.robust_shape_b1, dtype=float),
+            _as_matrix(cfg.robust_shape_w2, ROBUST_HIDDEN1, ROBUST_HIDDEN2, "shape_w2"),
+            np.asarray(cfg.robust_shape_b2, dtype=float),
+            _as_matrix(cfg.robust_shape_w3, ROBUST_HIDDEN2, ROBUST_SHAPE_OUTPUTS, "shape_w3"),
+            np.asarray(cfg.robust_shape_b3, dtype=float),
+        )
+
+    def _pack_window(self) -> tuple[np.ndarray, ...] | None:
+        cfg = self.config
+        w1 = _as_matrix(cfg.robust_window_w1, len(ROBUST_SHAPE_FEATURES), ROBUST_HIDDEN1, "window_w1")
+        if w1 is None:
+            return None
+        return (
+            w1,
+            np.asarray(cfg.robust_window_b1, dtype=float),
+            _as_matrix(cfg.robust_window_w2, ROBUST_HIDDEN1, ROBUST_HIDDEN2, "window_w2"),
+            np.asarray(cfg.robust_window_b2, dtype=float),
+            _as_matrix(cfg.robust_window_w3, ROBUST_HIDDEN2, 1, "window_w3"),
+            np.asarray(cfg.robust_window_b3, dtype=float),
+        )
+
+    def context_window_max(self, now: float) -> float:
+        """Learned upper bound on the admission window, from causal context.
+
+        Maps the shared context features through a small network and a sigmoid
+        into [robust_window_min_min, robust_window_max_min].  Empty weights fall
+        back to the configured hard cap (no contextual effect).
+        """
+        cached = self._window_cache.get(now)
+        if cached is not None:
+            return cached
+        weights = self._window_weights
+        cfg = self.config
+        if weights is None:
+            value = float(cfg.batch_window_min)
+        else:
+            x = np.asarray(self.shape_features(now), dtype=float)
+            logit = float(_mlp_forward(x, *weights)[0])
+            span = max(1e-6, cfg.robust_window_max_min - cfg.robust_window_min_min)
+            fraction = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, logit))))
+            value = cfg.robust_window_min_min + fraction * span
+            value = min(value, float(cfg.batch_window_min))
+        if len(self._window_cache) > 512:
+            self._window_cache.clear()
+        self._window_cache[now] = value
+        self.robust_window_observed.append(value)
+        return value
+
+    def shape_features(self, now: float) -> list[float]:
+        shovel_outages, station_outages = self._active_facility_outages(now)
+        station_wait_mean, station_wait_max = self._station_wait_stats(now)
+        _soc_mean, _soc_min, soc_below = self._soc_fleet_stats()
+        return [
+            max(0.0, min(1.0, (self.base.shift_min - now) / self.base.shift_min)),
+            self.resource_pressure(now),
+            min(5.0, station_wait_mean),
+            min(8.0, station_wait_max),
+            min(5.0, self._shovel_wait_mean(now)),
+            float(station_outages),
+            float(shovel_outages),
+            self._realized_breakdown_frac(),
+            soc_below,
+            min(3.0, self._arrival_rate(now, 15.0)),
+        ]
+
+    # -- causal context features -------------------------------------------
+
+    def _record_arrival(self, time_min: float) -> None:
+        last = self.arrival_log[-1] if self.arrival_log else None
+        if last is not None and time_min > last:
+            gap = time_min - last
+            alpha = 0.05
+            delta = gap - self.arrival_ema_gap
+            self.arrival_ema_gap += alpha * delta
+            self.arrival_ema_gap_var = (1.0 - alpha) * (
+                self.arrival_ema_gap_var + alpha * delta * delta
+            )
+        if last is None or time_min > last:
+            self.arrival_log.append(time_min)
+
+    def _arrival_rate(self, now: float, window_min: float) -> float:
+        if not self.arrival_log:
+            return 0.0
+        count = 0
+        for time_min in reversed(self.arrival_log):
+            if time_min <= now - window_min:
+                break
+            if time_min <= now:
+                count += 1
+        return count / window_min
+
+    def _active_facility_outages(self, now: float) -> tuple[int, int]:
+        shovel_outages = 0
+        station_outages = 0
+        for event in self.base.risk_events:
+            if event["type"] not in {"shovel_outage", "station_outage"}:
+                continue
+            start = float(event["start_min"])
+            end = start + float(event["duration_min"])
+            if start <= now < end:
+                if event["type"] == "shovel_outage":
+                    shovel_outages += 1
+                else:
+                    station_outages += 1
+        return shovel_outages, station_outages
+
+    def _realized_breakdown_frac(self) -> float:
+        truck_ids = set(self.base.trucks)
+        realized = sum(
+            1
+            for event in self.base.risk_events
+            if event["type"] == "truck_breakdown"
+            and str(event["event_id"]) in self.base.realized_risk_event_ids
+        )
+        return realized / max(1, len(truck_ids))
+
+    def _station_wait_stats(self, now: float) -> tuple[float, float]:
+        waits = [
+            max(
+                0.0,
+                max(
+                    station.service_available_at,
+                    min(station.full_battery_ready),
+                )
+                - now,
+            )
+            for station in self.base.stations
+        ]
+        return (sum(waits) / max(1, len(waits)), max(waits))
+
+    def _shovel_wait_mean(self, now: float) -> float:
+        waits = [max(0.0, shovel.available_at - now) for shovel in self.base.shovels]
+        return sum(waits) / max(1, len(waits))
+
+    def _soc_fleet_stats(self) -> tuple[float, float, float]:
+        socs = [truck.soc for truck in self.base.trucks.values()]
+        force_swap = self.config.force_swap_soc
+        below = sum(1 for soc in socs if soc <= force_swap)
+        return (
+            sum(socs) / max(1, len(socs)) / 100.0,
+            min(socs) / 100.0,
+            below / max(1, len(socs)),
+        )
+
+    def eta_features(self, now: float) -> list[float]:
+        shovel_outages, station_outages = self._active_facility_outages(now)
+        station_wait_mean, _ = self._station_wait_stats(now)
+        soc_mean, _soc_min, soc_below = self._soc_fleet_stats()
+        truck_count = max(1, len(self.base.trucks))
+        busy = sum(
+            1
+            for truck in self.base.trucks.values()
+            if truck.active_until > now + 1e-9
+        )
+        gap_cv = math.sqrt(max(0.0, self.arrival_ema_gap_var)) / max(
+            0.05, self.arrival_ema_gap
+        )
+        return [
+            max(0.0, min(1.0, (self.base.shift_min - now) / self.base.shift_min)),
+            min(3.0, self._arrival_rate(now, 5.0)),
+            min(3.0, self._arrival_rate(now, 15.0)),
+            min(5.0, self.arrival_ema_gap),
+            min(3.0, gap_cv),
+            min(1.0, busy / truck_count),
+            min(1.0, (truck_count - busy) / truck_count),
+            self.resource_pressure(now),
+            min(5.0, station_wait_mean),
+            min(5.0, self._shovel_wait_mean(now)),
+            float(shovel_outages),
+            float(station_outages),
+            self._realized_breakdown_frac(),
+            soc_mean,
+            _soc_min,
+            soc_below,
+        ]
+
+    def predict_gap(self, now: float) -> tuple[float, float]:
+        """Predict (median, p80) of minutes until the next truck arrival."""
+        cached = self._eta_cache.get(now)
+        if cached is not None:
+            return cached
+        if self._eta_weights is None:
+            prediction = (self.arrival_ema_gap, 1.5 * self.arrival_ema_gap)
+        else:
+            x = np.asarray(self.eta_features(now), dtype=float)
+            out = _mlp_forward(x, *self._eta_weights)
+            prediction = (
+                max(0.0, math.expm1(float(out[0]))),
+                max(0.0, math.expm1(float(out[1]))),
+            )
+            self.robust_eta_pred_sum += prediction[0]
+            self.robust_eta_pred_count += 1
+        if len(self._eta_cache) > 512:
+            self._eta_cache.clear()
+        self._eta_cache[now] = prediction
+        return prediction
+
+    def policy_features(
+        self,
+        batch: list[tuple[float, str]],
+        decision_time: float,
+        true_gap: float,
+    ) -> list[float]:
+        if self.config.robust_use_eta_prediction:
+            gap_median, gap_p80 = self.predict_gap(decision_time)
+        else:
+            gap_median = max(0.0, true_gap)
+            gap_p80 = max(0.0, true_gap)
+        target = max(1.0, float(self.config.adaptive_target_batch_size))
+        socs = [self.base.trucks[item_id].soc for _t, item_id in batch]
+        urgent_cutoff = self.config.force_swap_soc + self.config.urgent_soc_margin_pct
+        shovel_outages, station_outages = self._active_facility_outages(decision_time)
+        station_wait_mean, station_wait_max = self._station_wait_stats(decision_time)
+        remaining = max(0.0, self.base.shift_min - decision_time)
+        horizon = max(1e-9, self.config.endgame_horizon_min)
+        endgame_frac = (
+            0.0
+            if remaining >= horizon
+            else max(0.0, min(1.0, (horizon - remaining) / horizon))
+        )
+        return [
+            min(5.0, gap_median),
+            min(8.0, gap_p80),
+            min(10.0, gap_median * len(batch)),
+            min(3.0, len(batch) / target),
+            max(-1.0, min(1.0, (target - len(batch)) / target)),
+            max(0.0, min(2.0, (min(socs) - self.config.force_swap_soc) / 10.0)),
+            max(0.0, min(2.0, (max(socs) - min(socs)) / 10.0)),
+            (sum(1 for soc in socs if soc <= urgent_cutoff) / max(1, len(socs))),
+            self.resource_pressure(decision_time),
+            min(5.0, station_wait_mean),
+            min(8.0, station_wait_max),
+            min(5.0, self._shovel_wait_mean(decision_time)),
+            float(shovel_outages),
+            float(station_outages),
+            self._realized_breakdown_frac(),
+            max(0.0, min(1.0, remaining / self.base.shift_min)),
+            endgame_frac,
+            min(3.0, self._arrival_rate(decision_time, 15.0)),
+            min(5.0, self.arrival_ema_gap),
+        ]
+
+    # -- learned cost shaping -----------------------------------------------
+
+    def _compute_shape(self, now: float) -> tuple[np.ndarray, ...] | None:
+        if not self.config.robust_use_cost_shaping or self._shape_weights is None:
+            return None
+        x = np.asarray(self.shape_features(now), dtype=float)
+        out = _mlp_forward(x, *self._shape_weights)
+        self.robust_shape_log_mult_sum = [
+            total + float(value)
+            for total, value in zip(self.robust_shape_log_mult_sum, out[:3])
+        ]
+        self.robust_shape_surcharge_sum = [
+            total + float(value)
+            for total, value in zip(self.robust_shape_surcharge_sum, out[3:])
+        ]
+        self.robust_shape_count += 1
+        return np.clip(out, -ROBUST_SHAPE_LOG_MULT_CLIP, ROBUST_SHAPE_SURCHARGE_MAX)
+
+    def clear_batch(self, trucks, now: float):
+        self._current_shape = self._compute_shape(now)
+        try:
+            return super().clear_batch(trucks, now)
+        finally:
+            self._current_shape = None
+
+    def _shape_values(self) -> tuple[float, float, float, float, float] | None:
+        shape = self._current_shape
+        if shape is None:
+            return None
+        return (
+            float(shape[0]),
+            float(shape[1]),
+            float(shape[2]),
+            max(0.0, float(shape[3])),
+            max(0.0, float(shape[4])),
+        )
+
+    def transport_bid(self, truck, shovel, now: float, duplicate_idx: int) -> dict[str, Any] | None:
+        shape = self._shape_values()
+        if shape is None:
+            return super().transport_bid(truck, shovel, now, duplicate_idx)
+        load_mult, dump_mult, soc_mult, shovel_surcharge, _station_surcharge = shape
+        cfg = self.config
+        estimate = self.base.estimate_cycle(
+            truck.loc_id,
+            truck.truck_type,
+            truck.soc,
+            shovel,
+            now,
+            safety_soc=cfg.safety_soc,
+        )
+        if estimate is None:
+            return None
+        avg_jobs = sum(s.jobs for s in self.base.shovels) / len(self.base.shovels)
+        duplicate_penalty = (
+            duplicate_idx * shovel.loading_min * cfg.duplicate_penalty_weight
+        )
+        queue_price = (
+            estimate["load_wait"] * cfg.load_wait_weight * math.exp(load_mult)
+            + estimate["dump_wait"] * cfg.dump_wait_weight * math.exp(dump_mult)
+        )
+        balance_price = max(0.0, shovel.jobs - avg_jobs) * cfg.shovel_balance_weight
+        soc_reward = (
+            min(estimate["remaining_soc"], cfg.preventive_swap_soc)
+            * cfg.soc_reward_weight
+            * math.exp(soc_mult)
+        )
+        payload_reward = (
+            self.policy_mod.TRUCK_TYPES[truck.truck_type]["payload_t"]
+            * cfg.payload_reward_weight
+        )
+        shovel_pressure = min(2.0, max(0.0, shovel.available_at - now) / 10.0)
+        cost = (
+            estimate["cycle_time"] * cfg.transport_time_weight
+            + queue_price
+            + balance_price
+            + duplicate_penalty
+            - soc_reward
+            - payload_reward
+            + shovel_surcharge * 0.5 * shovel_pressure
+        )
+        return {
+            "kind": "transport",
+            "task_id": f"{shovel.shovel_id}#{duplicate_idx}",
+            "shovel": shovel,
+            "cost": cost,
+        }
+
+    def swap_bid(self, truck, station, now: float, slot_idx: int = 0) -> dict[str, Any] | None:
+        bid = super().swap_bid(truck, station, now, slot_idx)
+        if bid is None:
+            return None
+        shape = self._shape_values()
+        if shape is None:
+            return bid
+        _load_mult, _dump_mult, _soc_mult, _shovel_surcharge, station_surcharge = shape
+        station_pressure = min(
+            2.0,
+            max(
+                0.0,
+                max(
+                    station.service_available_at,
+                    min(station.full_battery_ready),
+                )
+                - now,
+            )
+            / 10.0,
+        )
+        bid["cost"] += station_surcharge * 0.5 * station_pressure
+        return bid
+
+    # -- wait/clear decision -------------------------------------------------
+
+    def collect_batch(
+        self,
+        now: float,
+        truck_id: str,
+    ) -> list[tuple[float, str]]:
+        self._record_arrival(now)
+        return super().collect_batch(now, truck_id)
+
+    def can_include_batch_candidate(
+        self,
+        batch: list[tuple[float, str]],
+        candidate_time: float,
+        candidate_truck_id: str,
+        batch_start: float,
+    ) -> tuple[bool, str]:
+        mode = self.config.robust_decision_mode
+        self._record_arrival(candidate_time)
+        if self.config.robust_log_features:
+            current = batch_decision_time(batch)
+            self.robust_feature_log.append(
+                {
+                    "decision_time": round(current, 3),
+                    "batch_len": len(batch),
+                    "true_gap": round(max(0.0, candidate_time - current), 6),
+                    "eta_features": [round(value, 6) for value in self.eta_features(current)],
+                    "policy_features": [
+                        round(value, 6)
+                        for value in self.policy_features(batch, current, max(0.0, candidate_time - current))
+                    ],
+                }
+            )
+        if mode == "analytical":
+            return OpportunityCostAdaptiveBatchDispatcher.can_include_batch_candidate(
+                self, batch, candidate_time, candidate_truck_id, batch_start
+            )
+        if mode == "linear":
+            return LearnedAdaptiveBatchDispatcher.can_include_batch_candidate(
+                self, batch, candidate_time, candidate_truck_id, batch_start
+            )
+
+        if self.config.learned_use_return_guard:
+            parent_ok, parent_reason = CentralizedMinCostFlowDispatcher.can_include_batch_candidate(
+                self, batch, candidate_time, candidate_truck_id, batch_start
+            )
+            if not parent_ok:
+                self._record_close(parent_reason)
+                return False, parent_reason
+
+        permitted_window = (
+            self.effective_window(batch_start)
+            if self.config.learned_use_endgame_guard
+            else self.config.batch_window_min
+        )
+        permitted_window = min(permitted_window, self.context_window_max(batch_start))
+        if candidate_time - batch_start > permitted_window + 1e-9:
+            self._record_close("robust_window_limit")
+            return False, "robust_window_limit"
+
+        current_decision = batch_decision_time(batch)
+        marginal_delay = max(0.0, candidate_time - current_decision)
+        if marginal_delay <= 1e-12:
+            self.adaptive_include_count += 1
+            return True, "simultaneous_arrival"
+
+        urgent = any(
+            self.base.trucks[item_id].soc
+            <= self.config.force_swap_soc + self.config.urgent_soc_margin_pct
+            for _available_at, item_id in batch
+        )
+        if (
+            self.config.learned_use_soc_urgency_guard
+            and urgent
+            and marginal_delay > self.config.urgent_max_wait_min
+        ):
+            self.adaptive_hold_avoided_truck_min += marginal_delay * len(batch)
+            self._record_close("soc_urgency")
+            return False, "soc_urgency"
+
+        if len(batch) < self.config.adaptive_min_batch_size:
+            self.adaptive_include_count += 1
+            return True, "minimum_batch"
+
+        features = self.policy_features(batch, current_decision, marginal_delay)
+        if not self.config.robust_use_context_features or self._mlp_weights is None:
+            legacy = self.learned_features(batch, candidate_time)
+            score = self.learned_score(legacy)
+        else:
+            score = float(_mlp_forward(np.asarray(features, dtype=float), *self._mlp_weights)[0])
+        self.robust_score_sum += score
+        self.robust_score_count += 1
+        if score >= 0.0:
+            self.robust_wait_count += 1
+            self.adaptive_include_count += 1
+            return True, "robust_wait"
+
+        self.robust_clear_count += 1
+        self.adaptive_hold_avoided_truck_min += features[2]
+        self._record_close("robust_clear")
+        return False, "robust_clear"
+
+    def run(self) -> dict[str, Any]:
+        kpi = super().run()
+        kpi["robust_wait_count"] = self.robust_wait_count
+        kpi["robust_clear_count"] = self.robust_clear_count
+        kpi["robust_score_mean"] = round(
+            self.robust_score_sum / max(1, self.robust_score_count), 6
+        )
+        kpi["robust_eta_pred_mean_min"] = round(
+            self.robust_eta_pred_sum / max(1, self.robust_eta_pred_count), 6
+        )
+        if self.robust_window_observed:
+            kpi["robust_context_window_mean_min"] = round(
+                sum(self.robust_window_observed) / len(self.robust_window_observed), 6
+            )
+            kpi["robust_context_window_max_observed_min"] = round(
+                max(self.robust_window_observed), 6
+            )
+        if self.robust_shape_count:
+            kpi["robust_shape_log_mult_mean"] = [
+                round(total / self.robust_shape_count, 6)
+                for total in self.robust_shape_log_mult_sum
+            ]
+            kpi["robust_shape_surcharge_mean"] = [
+                round(total / self.robust_shape_count, 6)
+                for total in self.robust_shape_surcharge_sum
+            ]
+        if self.config.robust_log_features:
+            kpi["robust_feature_log"] = self.robust_feature_log
         return kpi
 
 
