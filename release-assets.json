@@ -44,6 +44,14 @@
       "files": 41
     },
     {
+      "name": "original-maps-02.zip",
+      "bytes": 38585827,
+      "sha256": "cc438cc8d2706f41a88b598fd8f817cb009d1b15c9947b17254c4225bdd078b8",
+      "group": "original-maps",
+      "format": "zip",
+      "files": 2
+    },
+    {
       "name": "projects-01.zip",
       "bytes": 245430983,
       "sha256": "ad345132aec4a42d1bc30ac29f02272bb80a369df7ad6ad877c644a36969ee55",
