@@ -1,0 +1,968 @@
+{
+  "schema": "grade-overlap-review.v1",
+  "mine_sha256": "057e7a3941f35f9cd9b067306b6ee86c70c617eb5d39d2ddcca70f58bac6f89b",
+  "roads": {
+    "S00179@213": {
+      "length_m": 66.84,
+      "junction_guard_m": [
+        10.03,
+        10.03
+      ],
+      "pass_counts": {
+        "ab": 378,
+        "ba": 278
+      },
+      "typical_station_ab_m": {
+        "ab": [
+          19.85,
+          56.78,
+          -7.42
+        ],
+        "ba": [
+          12.02,
+          57.8,
+          7.86
+        ]
+      },
+      "interval_m": [
+        18,
+        56
+      ],
+      "comparison": {
+        "directions": {
+          "ab": {
+            "n": 34,
+            "days": 6,
+            "vehicles": 10,
+            "day_keys": [
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 3.859,
+            "daily_iqr_pp": 0.118,
+            "median_lateral_m": -7.16
+          },
+          "ba": {
+            "n": 182,
+            "days": 6,
+            "vehicles": 10,
+            "day_keys": [
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 0.915,
+            "daily_iqr_pp": 0.022,
+            "median_lateral_m": 6.21
+          }
+        },
+        "paired_days": 6,
+        "direction_gap_pp": 2.944,
+        "lateral_gap_m": 13.37,
+        "half_grade_gap_pp": -2.426,
+        "ab_median_pct": 2.387,
+        "paired_vehicle_days": 24,
+        "paired_vehicle_day_ab_minus_ba_pp": 2.97,
+        "reason": "同一位置的方向或日期间坡度离散"
+      },
+      "including_junction_interval_m": [
+        19,
+        59
+      ],
+      "including_junction_comparison": {
+        "directions": {
+          "ab": {
+            "n": 12,
+            "days": 5,
+            "vehicles": 7,
+            "day_keys": [
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 3.368,
+            "daily_iqr_pp": 0.057,
+            "median_lateral_m": -7.54
+          },
+          "ba": {
+            "n": 99,
+            "days": 6,
+            "vehicles": 10,
+            "day_keys": [
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 0.704,
+            "daily_iqr_pp": 0.047,
+            "median_lateral_m": 5.74
+          }
+        },
+        "paired_days": 5,
+        "direction_gap_pp": 2.664,
+        "lateral_gap_m": 13.28,
+        "half_grade_gap_pp": -1.728,
+        "ab_median_pct": 2.036,
+        "paired_vehicle_days": 7,
+        "paired_vehicle_day_ab_minus_ba_pp": 2.681,
+        "reason": "同一位置的方向或日期间坡度离散"
+      },
+      "diagnostic_only": [
+        {
+          "section": "entrance_half",
+          "interval_m": [
+            18,
+            37.0
+          ],
+          "directions": {
+            "ab": {
+              "n": 66,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 6.889,
+              "daily_iqr_pp": 0.43,
+              "median_lateral_m": -7.42
+            },
+            "ba": {
+              "n": 269,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 2.125,
+              "daily_iqr_pp": 0.024,
+              "median_lateral_m": 7.26
+            }
+          },
+          "paired_days": 6,
+          "direction_gap_pp": 4.764,
+          "lateral_gap_m": 14.68,
+          "half_grade_gap_pp": -4.591,
+          "ab_median_pct": 4.507,
+          "paired_vehicle_days": 36,
+          "paired_vehicle_day_ab_minus_ba_pp": 4.707,
+          "reason": "同一位置的方向或日期间坡度离散"
+        },
+        {
+          "section": "middle_half",
+          "interval_m": [
+            27.5,
+            46.5
+          ],
+          "directions": {
+            "ab": {
+              "n": 375,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 3.027,
+              "daily_iqr_pp": 0.626,
+              "median_lateral_m": -7.42
+            },
+            "ba": {
+              "n": 272,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -0.433,
+              "daily_iqr_pp": 0.078,
+              "median_lateral_m": 7.38
+            }
+          },
+          "paired_days": 6,
+          "direction_gap_pp": 3.46,
+          "lateral_gap_m": 14.8,
+          "half_grade_gap_pp": -2.889,
+          "ab_median_pct": 1.297,
+          "paired_vehicle_days": 58,
+          "paired_vehicle_day_ab_minus_ba_pp": 3.428,
+          "reason": "同一位置的方向或日期间坡度离散"
+        },
+        {
+          "section": "exit_half",
+          "interval_m": [
+            37.0,
+            56
+          ],
+          "directions": {
+            "ab": {
+              "n": 242,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 0.8,
+              "daily_iqr_pp": 0.167,
+              "median_lateral_m": -7.44
+            },
+            "ba": {
+              "n": 187,
+              "days": 6,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -0.261,
+              "daily_iqr_pp": 0.032,
+              "median_lateral_m": 6.23
+            }
+          },
+          "paired_days": 6,
+          "direction_gap_pp": 1.061,
+          "lateral_gap_m": 13.67,
+          "half_grade_gap_pp": -0.549,
+          "ab_median_pct": 0.27,
+          "paired_vehicle_days": 53,
+          "paired_vehicle_day_ab_minus_ba_pp": 1.058,
+          "reason": ""
+        }
+      ],
+      "verified": false,
+      "approved_local": null
+    },
+    "S00043@57": {
+      "length_m": 44.34,
+      "junction_guard_m": [
+        0.0,
+        6.65
+      ],
+      "pass_counts": {
+        "ba": 5
+      },
+      "typical_station_ab_m": {
+        "ba": [
+          0.0,
+          37.73,
+          10.71
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [],
+      "verified": false,
+      "approved_local": null
+    },
+    "S00045@58": {
+      "length_m": 93.51,
+      "junction_guard_m": [
+        12.0,
+        12.0
+      ],
+      "pass_counts": {
+        "ab": 213,
+        "ba": 19
+      },
+      "typical_station_ab_m": {
+        "ab": [
+          34.28,
+          87.31,
+          -9.48
+        ],
+        "ba": [
+          8.17,
+          61.88,
+          13.98
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            30,
+            62
+          ],
+          "directions": {
+            "ab": {
+              "n": 15,
+              "days": 5,
+              "vehicles": 9,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12"
+              ],
+              "ab_median_pct": 0.052,
+              "daily_iqr_pp": 0.025,
+              "median_lateral_m": -10.6
+            },
+            "ba": {
+              "n": 9,
+              "days": 4,
+              "vehicles": 5,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11"
+              ],
+              "ab_median_pct": 0.118,
+              "daily_iqr_pp": 0.097,
+              "median_lateral_m": 13.74
+            }
+          },
+          "paired_days": 4,
+          "direction_gap_pp": 0.066,
+          "lateral_gap_m": 24.34,
+          "half_grade_gap_pp": 0.263,
+          "ab_median_pct": 0.085,
+          "paired_vehicle_days": 1,
+          "paired_vehicle_day_ab_minus_ba_pp": -0.119,
+          "reason": "双向轨迹的横向间距过大"
+        }
+      ],
+      "verified": false,
+      "approved_local": null
+    },
+    "S00176@207": {
+      "length_m": 248.06,
+      "junction_guard_m": [
+        12.0,
+        0.0
+      ],
+      "pass_counts": {
+        "ba": 1123,
+        "ab": 1136
+      },
+      "typical_station_ab_m": {
+        "ba": [
+          58.25,
+          246.17,
+          6.01
+        ],
+        "ab": [
+          126.66,
+          232.18,
+          -8.0
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            124,
+            236
+          ],
+          "directions": {
+            "ab": {
+              "n": 8,
+              "days": 5,
+              "vehicles": 4,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-10",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 5.077,
+              "daily_iqr_pp": 0.015,
+              "median_lateral_m": -7.79
+            },
+            "ba": {
+              "n": 838,
+              "days": 7,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 5.33,
+              "daily_iqr_pp": 0.012,
+              "median_lateral_m": 5.96
+            }
+          },
+          "paired_days": 5,
+          "direction_gap_pp": 0.253,
+          "lateral_gap_m": 13.75,
+          "half_grade_gap_pp": -6.253,
+          "ab_median_pct": 5.204,
+          "paired_vehicle_days": 7,
+          "paired_vehicle_day_ab_minus_ba_pp": -0.264,
+          "reason": "区间前后半段坡度差过大"
+        }
+      ],
+      "verified": false,
+      "approved_local": null
+    },
+    "S00193@142": {
+      "length_m": 110.27,
+      "junction_guard_m": [
+        12.0,
+        12.0
+      ],
+      "pass_counts": {
+        "ba": 416,
+        "ab": 51
+      },
+      "typical_station_ab_m": {
+        "ba": [
+          13.66,
+          109.16,
+          -7.84
+        ],
+        "ab": [
+          10.09,
+          54.73,
+          -14.28
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            12,
+            56
+          ],
+          "directions": {
+            "ab": {
+              "n": 10,
+              "days": 3,
+              "vehicles": 5,
+              "day_keys": [
+                "2026-06-09",
+                "2026-06-12",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 1.559,
+              "daily_iqr_pp": 0.004,
+              "median_lateral_m": -14.39
+            },
+            "ba": {
+              "n": 165,
+              "days": 7,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 1.266,
+              "daily_iqr_pp": 0.014,
+              "median_lateral_m": -7.41
+            }
+          },
+          "paired_days": 3,
+          "direction_gap_pp": 0.293,
+          "lateral_gap_m": 6.98,
+          "half_grade_gap_pp": 0.733,
+          "ab_median_pct": 1.413,
+          "paired_vehicle_days": 6,
+          "paired_vehicle_day_ab_minus_ba_pp": 0.264,
+          "reason": ""
+        }
+      ],
+      "verified": false,
+      "approved_local": {
+        "section": "short_overlap",
+        "interval_m": [
+          12,
+          56
+        ],
+        "directions": {
+          "ab": {
+            "n": 10,
+            "days": 3,
+            "vehicles": 5,
+            "day_keys": [
+              "2026-06-09",
+              "2026-06-12",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 1.559,
+            "daily_iqr_pp": 0.004,
+            "median_lateral_m": -14.39
+          },
+          "ba": {
+            "n": 165,
+            "days": 7,
+            "vehicles": 10,
+            "day_keys": [
+              "2026-06-08",
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 1.266,
+            "daily_iqr_pp": 0.014,
+            "median_lateral_m": -7.41
+          }
+        },
+        "paired_days": 3,
+        "direction_gap_pp": 0.293,
+        "lateral_gap_m": 6.98,
+        "half_grade_gap_pp": 0.733,
+        "ab_median_pct": 1.413,
+        "paired_vehicle_days": 6,
+        "paired_vehicle_day_ab_minus_ba_pp": 0.264,
+        "reason": ""
+      }
+    },
+    "S00194@143": {
+      "length_m": 176.29,
+      "junction_guard_m": [
+        12.0,
+        12.0
+      ],
+      "pass_counts": {
+        "ab": 117,
+        "ba": 117
+      },
+      "typical_station_ab_m": {
+        "ab": [
+          27.83,
+          133.84,
+          -2.03
+        ],
+        "ba": [
+          10.12,
+          92.85,
+          7.0
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            12,
+            97
+          ],
+          "directions": {
+            "ab": {
+              "n": 26,
+              "days": 3,
+              "vehicles": 5,
+              "day_keys": [
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -8.269,
+              "daily_iqr_pp": 0.182,
+              "median_lateral_m": -2.4
+            },
+            "ba": {
+              "n": 7,
+              "days": 2,
+              "vehicles": 4,
+              "day_keys": [
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -8.51,
+              "daily_iqr_pp": 0.004,
+              "median_lateral_m": 6.72
+            }
+          },
+          "paired_days": 2,
+          "direction_gap_pp": 0.241,
+          "lateral_gap_m": 9.12,
+          "half_grade_gap_pp": 1.743,
+          "ab_median_pct": -8.389,
+          "paired_vehicle_days": 5,
+          "paired_vehicle_day_ab_minus_ba_pp": 0.242,
+          "reason": ""
+        }
+      ],
+      "verified": false,
+      "approved_local": {
+        "section": "short_overlap",
+        "interval_m": [
+          12,
+          97
+        ],
+        "directions": {
+          "ab": {
+            "n": 26,
+            "days": 3,
+            "vehicles": 5,
+            "day_keys": [
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": -8.269,
+            "daily_iqr_pp": 0.182,
+            "median_lateral_m": -2.4
+          },
+          "ba": {
+            "n": 7,
+            "days": 2,
+            "vehicles": 4,
+            "day_keys": [
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": -8.51,
+            "daily_iqr_pp": 0.004,
+            "median_lateral_m": 6.72
+          }
+        },
+        "paired_days": 2,
+        "direction_gap_pp": 0.241,
+        "lateral_gap_m": 9.12,
+        "half_grade_gap_pp": 1.743,
+        "ab_median_pct": -8.389,
+        "paired_vehicle_days": 5,
+        "paired_vehicle_day_ab_minus_ba_pp": 0.242,
+        "reason": ""
+      }
+    },
+    "S00196@229": {
+      "length_m": 386.86,
+      "junction_guard_m": [
+        12.0,
+        12.0
+      ],
+      "pass_counts": {
+        "ab": 40,
+        "ba": 39
+      },
+      "typical_station_ab_m": {
+        "ab": [
+          19.15,
+          152.26,
+          -15.91
+        ],
+        "ba": [
+          45.81,
+          355.99,
+          5.09
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            44,
+            158
+          ],
+          "directions": {
+            "ab": {
+              "n": 7,
+              "days": 3,
+              "vehicles": 5,
+              "day_keys": [
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": 0.0,
+              "daily_iqr_pp": 0.021,
+              "median_lateral_m": -15.97
+            },
+            "ba": {
+              "n": 13,
+              "days": 2,
+              "vehicles": 7,
+              "day_keys": [
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -0.097,
+              "daily_iqr_pp": 0.019,
+              "median_lateral_m": 5.1
+            }
+          },
+          "paired_days": 2,
+          "direction_gap_pp": 0.097,
+          "lateral_gap_m": 21.07,
+          "half_grade_gap_pp": -0.593,
+          "ab_median_pct": -0.049,
+          "paired_vehicle_days": 3,
+          "paired_vehicle_day_ab_minus_ba_pp": 0.107,
+          "reason": ""
+        }
+      ],
+      "verified": false,
+      "approved_local": {
+        "section": "short_overlap",
+        "interval_m": [
+          44,
+          158
+        ],
+        "directions": {
+          "ab": {
+            "n": 7,
+            "days": 3,
+            "vehicles": 5,
+            "day_keys": [
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": 0.0,
+            "daily_iqr_pp": 0.021,
+            "median_lateral_m": -15.97
+          },
+          "ba": {
+            "n": 13,
+            "days": 2,
+            "vehicles": 7,
+            "day_keys": [
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": -0.097,
+            "daily_iqr_pp": 0.019,
+            "median_lateral_m": 5.1
+          }
+        },
+        "paired_days": 2,
+        "direction_gap_pp": 0.097,
+        "lateral_gap_m": 21.07,
+        "half_grade_gap_pp": -0.593,
+        "ab_median_pct": -0.049,
+        "paired_vehicle_days": 3,
+        "paired_vehicle_day_ab_minus_ba_pp": 0.107,
+        "reason": ""
+      }
+    },
+    "S00231@269": {
+      "length_m": 126.39,
+      "junction_guard_m": [
+        12.0,
+        12.0
+      ],
+      "pass_counts": {
+        "ba": 53,
+        "ab": 197
+      },
+      "typical_station_ab_m": {
+        "ba": [
+          65.32,
+          126.39,
+          -11.96
+        ],
+        "ab": [
+          10.94,
+          126.39,
+          11.46
+        ]
+      },
+      "interval_m": null,
+      "comparison": {
+        "reason": "避开路口后缺少足够长的双向重叠"
+      },
+      "including_junction_interval_m": null,
+      "including_junction_comparison": {
+        "reason": "缺少足够长的双向重叠"
+      },
+      "diagnostic_only": [
+        {
+          "section": "short_overlap",
+          "interval_m": [
+            64,
+            114
+          ],
+          "directions": {
+            "ab": {
+              "n": 191,
+              "days": 7,
+              "vehicles": 10,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -0.897,
+              "daily_iqr_pp": 0.016,
+              "median_lateral_m": 11.46
+            },
+            "ba": {
+              "n": 21,
+              "days": 7,
+              "vehicles": 8,
+              "day_keys": [
+                "2026-06-08",
+                "2026-06-09",
+                "2026-06-10",
+                "2026-06-11",
+                "2026-06-12",
+                "2026-06-13",
+                "2026-06-14"
+              ],
+              "ab_median_pct": -0.924,
+              "daily_iqr_pp": 0.03,
+              "median_lateral_m": -12.19
+            }
+          },
+          "paired_days": 7,
+          "direction_gap_pp": 0.027,
+          "lateral_gap_m": 23.65,
+          "half_grade_gap_pp": -1.77,
+          "ab_median_pct": -0.911,
+          "paired_vehicle_days": 19,
+          "paired_vehicle_day_ab_minus_ba_pp": 0.045,
+          "reason": ""
+        }
+      ],
+      "verified": false,
+      "approved_local": {
+        "section": "short_overlap",
+        "interval_m": [
+          64,
+          114
+        ],
+        "directions": {
+          "ab": {
+            "n": 191,
+            "days": 7,
+            "vehicles": 10,
+            "day_keys": [
+              "2026-06-08",
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": -0.897,
+            "daily_iqr_pp": 0.016,
+            "median_lateral_m": 11.46
+          },
+          "ba": {
+            "n": 21,
+            "days": 7,
+            "vehicles": 8,
+            "day_keys": [
+              "2026-06-08",
+              "2026-06-09",
+              "2026-06-10",
+              "2026-06-11",
+              "2026-06-12",
+              "2026-06-13",
+              "2026-06-14"
+            ],
+            "ab_median_pct": -0.924,
+            "daily_iqr_pp": 0.03,
+            "median_lateral_m": -12.19
+          }
+        },
+        "paired_days": 7,
+        "direction_gap_pp": 0.027,
+        "lateral_gap_m": 23.65,
+        "half_grade_gap_pp": -1.77,
+        "ab_median_pct": -0.911,
+        "paired_vehicle_days": 19,
+        "paired_vehicle_day_ab_minus_ba_pp": 0.045,
+        "reason": ""
+      }
+    }
+  }
+}

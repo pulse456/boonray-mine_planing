@@ -1,0 +1,87 @@
+{
+  "schema": "comparison-protocol.v1",
+  "frozen_on": "2026-10-23",
+  "paired_seeds": [
+    20885001,
+    20885002,
+    20885003,
+    20885004,
+    20885005,
+    20885006,
+    20885007,
+    20885008,
+    20885009,
+    20885010,
+    20885011,
+    20885012,
+    20885013,
+    20885014,
+    20885015,
+    20885016,
+    20885017,
+    20885018,
+    20885019,
+    20885020
+  ],
+  "exploration_seeds": [
+    20883001,
+    20883002,
+    20883003
+  ],
+  "validation_seeds": [
+    20884001,
+    20884002,
+    20884003,
+    20884004,
+    20884005
+  ],
+  "cases": [
+    "mixed",
+    "spoil"
+  ],
+  "resources": {
+    "truck_count": 100,
+    "shovel_count": 10,
+    "station_count": 5,
+    "battery_packs_per_station": 5,
+    "shift_min": 1260
+  },
+  "joint_noise_spec": {
+    "joint_noise_version": "joint-routine.v1",
+    "execution_travel_fraction": 0.1,
+    "forecast_travel_fraction": 0.05,
+    "energy_forecast_fraction": 0.1,
+    "loading_time_variation_pct": 0.1,
+    "unloading_time_variation_pct": 0.1,
+    "swap_time_variation_pct": 0.1,
+    "travel_field_bucket_min": 5.0,
+    "soc_observation_error_pct": 0.0,
+    "charging_time_variation_pct": 0.0,
+    "risk_events": []
+  },
+  "primary_comparators": [
+    "alns",
+    "ga",
+    "fixed_1min"
+  ],
+  "baseline_action": "archive_only_never_automatic_rerun",
+  "new_method_runs_only": true,
+  "test_set_status": "previously_viewed_reused_comparison_not_new_confirmation",
+  "incompatible_environment_action": "stop_and_request_user_direction",
+  "tune_on_paired_seeds": false,
+  "search_evaluation_budget": 512,
+  "source_archives": [
+    {
+      "case": "mixed",
+      "version": "v16",
+      "path": "D:\\论文电动汽车电池管理\\论文电动汽车电池管理\\大论文\\六策略独立元启发式比较_20261021\\实验归档\\formal\\mixed.json",
+      "sha256": "9ea7af9e8d6a6f46a8199f6fc2be931e93d7d4b690682f45daddb5eaa511917b"
+    },
+    {
+      "case": "spoil",
+      "version": "v16",
+      "path": "D:\\论文电动汽车电池管理\\论文电动汽车电池管理\\大论文\\六策略独立元启发式比较_20261021\\实验归档\\formal\\spoil.json",
+      "sha256": "f14abed5579c910447973792a431677d2e0fc96e7e48faa28e138e87f45b7078"
+    }
+  ]
+}

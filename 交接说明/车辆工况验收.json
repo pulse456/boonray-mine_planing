@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "version": "5.4.0",
+  "roads": 546,
+  "physical_roads": 273,
+  "speed_coverage": 113,
+  "soc_coverage": 55,
+  "grade_coverage": 30,
+  "partial_grade_coverage": 8,
+  "cluster_mean_grades": [
+    -7.527305528004053,
+    -0.09738616492764149,
+    -0.028536336558031207,
+    4.000801683249769,
+    9.142158592599841
+  ],
+  "representatives": {
+    "G01": "S00017@27 / AB",
+    "G02": "S00172@194 / BA",
+    "G03": "S00156@193 / AB",
+    "G04": "S00176@207 / AB",
+    "G05": "S00042@56 / BA"
+  },
+  "custom_vehicle": {
+    "curb_t": 72.0,
+    "payload_t": 80.0,
+    "box_m3": 55.0,
+    "battery_kwh": 800.0,
+    "speed_kmh": 45.0
+  },
+  "example": {
+    "load_t": 60,
+    "speed_kmh": 13.00578609108925,
+    "energy_kwh": 6.901828107900342,
+    "kwh_km": 33.578880948863116,
+    "soc_pp": 0.8627285134875428,
+    "travel_min": 0.9482275379168097
+  },
+  "mouse_clicks_verified": true,
+  "review_roads": 8,
+  "grade_trace_fragments": 5003,
+  "calculations_started": false
+}

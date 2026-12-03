@@ -1,0 +1,660 @@
+{
+  "schema": "desktop-research-snapshot.v1",
+  "files": [
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\joint_engine.py",
+      "relative": "research/mine_operations_v12_joint_20261021/joint_engine.py",
+      "source_sha256": "6dd57139afb2d4b34a843f6f28aa42fbe256020c29a775cc4ddb03cb5a06a3b7",
+      "snapshot_sha256": "6dd57139afb2d4b34a843f6f28aa42fbe256020c29a775cc4ddb03cb5a06a3b7",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\joint_simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/joint_simulator.py",
+      "source_sha256": "6bddac6e3641ab5bd770deb80194f3378f3ea0ec2e0cb86f833d212ede9c2fec",
+      "snapshot_sha256": "6bddac6e3641ab5bd770deb80194f3378f3ea0ec2e0cb86f833d212ede9c2fec",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\joint_fields.py",
+      "relative": "research/mine_operations_v12_joint_20261021/joint_fields.py",
+      "source_sha256": "1b201fb7e3b3790098687872e0256eca4a889d078cc075e6d8003fcff9bf4877",
+      "snapshot_sha256": "1b201fb7e3b3790098687872e0256eca4a889d078cc075e6d8003fcff9bf4877",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\causal_dispatch.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/causal_dispatch.py",
+      "source_sha256": "51062aab1552dd5fe8224e6cf0428a8641d6e66dd8d902d72139117530e08c1f",
+      "snapshot_sha256": "51062aab1552dd5fe8224e6cf0428a8641d6e66dd8d902d72139117530e08c1f",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\causal_simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/causal_simulator.py",
+      "source_sha256": "9e50f8b795c41f68ec2370f910c0861af71b20a447b353c0372dbe3ff4aad947",
+      "snapshot_sha256": "9e50f8b795c41f68ec2370f910c0861af71b20a447b353c0372dbe3ff4aad947",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\charging.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/charging.py",
+      "source_sha256": "d1ae4377d3ced75be13301ecebf8a7d628303a71f098cdf6d5330c50a6c4ccbb",
+      "snapshot_sha256": "d1ae4377d3ced75be13301ecebf8a7d628303a71f098cdf6d5330c50a6c4ccbb",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\charging_simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/charging_simulator.py",
+      "source_sha256": "68b6bd0ee24f244f888ff6b0b0c35c5957ba10f460eb83cd46d5e078eb9e586e",
+      "snapshot_sha256": "68b6bd0ee24f244f888ff6b0b0c35c5957ba10f460eb83cd46d5e078eb9e586e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\frozen_engine.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/frozen_engine.py",
+      "source_sha256": "cdc98499d71d39558579175046f15c74964cf028228b08459b7a4f4b205d6d30",
+      "snapshot_sha256": "cb629ca62723f5c9e4d68168607a379a4c9d85a17fb30cdeba794347ccde234b",
+      "adaptations": [
+        "source-relative assets instead of executable-relative assets"
+      ]
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\replay_io.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/replay_io.py",
+      "source_sha256": "dce150eee74fd2f0149a42e4ca4e0818538f0988f6da92a996997dadef447bd2",
+      "snapshot_sha256": "dce150eee74fd2f0149a42e4ca4e0818538f0988f6da92a996997dadef447bd2",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\training_agent_source.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/training_agent_source.py",
+      "source_sha256": "006c9fc73df1c966400e5179cb9524219be7265ab0153fe89382c2b23e44d5b1",
+      "snapshot_sha256": "006c9fc73df1c966400e5179cb9524219be7265ab0153fe89382c2b23e44d5b1",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\configs\\d3qn_retrained.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/configs/d3qn_retrained.json",
+      "source_sha256": "b63034a0704dde269f2f9140ebe166c4ff0ff96856996ac69c92659533a22ef8",
+      "snapshot_sha256": "b63034a0704dde269f2f9140ebe166c4ff0ff96856996ac69c92659533a22ef8",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\configs\\ss_d3qn_a.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/configs/ss_d3qn_a.json",
+      "source_sha256": "50e6a7b4cdfba8063535d5d8540e44ccd02a3e00bdb1dccd0d695332624b8a05",
+      "snapshot_sha256": "50e6a7b4cdfba8063535d5d8540e44ccd02a3e00bdb1dccd0d695332624b8a05",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\configs\\ss_d3qn_b.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/configs/ss_d3qn_b.json",
+      "source_sha256": "b28742c7ccbd0315e1e3278b32a5e56c4e3767ae1f7db715accf2d7899984cb5",
+      "snapshot_sha256": "b28742c7ccbd0315e1e3278b32a5e56c4e3767ae1f7db715accf2d7899984cb5",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\inputs\\design.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/inputs/design.json",
+      "source_sha256": "ce8c82c88749ab2655488be5be2370cedd31f47acb7443a8cecdf55f86d0a850",
+      "snapshot_sha256": "ce8c82c88749ab2655488be5be2370cedd31f47acb7443a8cecdf55f86d0a850",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\inputs\\parent_preservation.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/inputs/parent_preservation.json",
+      "source_sha256": "24b2aef039a707b1a88dd2e2ba681d98a9e33e5fdcb25ef5705ba5bbb3711702",
+      "snapshot_sha256": "24b2aef039a707b1a88dd2e2ba681d98a9e33e5fdcb25ef5705ba5bbb3711702",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\inputs\\task_type_summary.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/inputs/task_type_summary.json",
+      "source_sha256": "5a0a3553cc4fc37395dc3122a4bdbb81be03d33d934d56c3a033036e9710c3b8",
+      "snapshot_sha256": "5a0a3553cc4fc37395dc3122a4bdbb81be03d33d934d56c3a033036e9710c3b8",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\model\\mine.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/model/mine.json",
+      "source_sha256": "75844c2ac1f24727c857f26f62b4fcb0fb9fc91822e33981bee1f84d60faa4df",
+      "snapshot_sha256": "75844c2ac1f24727c857f26f62b4fcb0fb9fc91822e33981bee1f84d60faa4df",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\model\\query_joint_shrinkage_100.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/model/query_joint_shrinkage_100.json",
+      "source_sha256": "f03788aa1a5193f210d23c2a37eaaed316b3fd760aeeb66758a78bbf73945aec",
+      "snapshot_sha256": "f03788aa1a5193f210d23c2a37eaaed316b3fd760aeeb66758a78bbf73945aec",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\model\\scenario_defaults.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/model/scenario_defaults.json",
+      "source_sha256": "bb782bac44320119dca5a571decce6bc5bcc481ed30150932674924aab69f1ef",
+      "snapshot_sha256": "bb782bac44320119dca5a571decce6bc5bcc481ed30150932674924aab69f1ef",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\model\\shovel_plans.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/model/shovel_plans.json",
+      "source_sha256": "41d6dd479e26ad1c4f80a648e8861f8908b35c8a3c315e35595b5f1232178acd",
+      "snapshot_sha256": "41d6dd479e26ad1c4f80a648e8861f8908b35c8a3c315e35595b5f1232178acd",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\configs\\layer11_refined_loading_objective.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/configs/layer11_refined_loading_objective.json",
+      "source_sha256": "ff6a2044039ff57f214867f9943578361ad8acc5dcbd0b259dab037a680f819b",
+      "snapshot_sha256": "ff6a2044039ff57f214867f9943578361ad8acc5dcbd0b259dab037a680f819b",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\configs\\layer12_learned_active.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/configs/layer12_learned_active.json",
+      "source_sha256": "abb7c8e68a1dc3d618a54f54207b1f8b9e43831795201bfd5b7e104b3047c6e7",
+      "snapshot_sha256": "abb7c8e68a1dc3d618a54f54207b1f8b9e43831795201bfd5b7e104b3047c6e7",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\configs\\rh_alns.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/configs/rh_alns.json",
+      "source_sha256": "3bc34326e2abb8bb712c9e5a246e10a2a853dfba79e83138eb127fbec8fc13a4",
+      "snapshot_sha256": "3bc34326e2abb8bb712c9e5a246e10a2a853dfba79e83138eb127fbec8fc13a4",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\configs\\zhao_hrl_d3qn_mcf.json",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/configs/zhao_hrl_d3qn_mcf.json",
+      "source_sha256": "2a126b08ec55e053286071c5b9abe01fec2f25dc0601a8b3e94d63950170dd57",
+      "snapshot_sha256": "2a126b08ec55e053286071c5b9abe01fec2f25dc0601a8b3e94d63950170dd57",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\centralized_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/centralized_dispatcher.py",
+      "source_sha256": "120c4a786e20f9418d3101582720266c4005ba3220c9128bdc6859236df1cb0e",
+      "snapshot_sha256": "120c4a786e20f9418d3101582720266c4005ba3220c9128bdc6859236df1cb0e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\dispatch_contract.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/dispatch_contract.py",
+      "source_sha256": "18f7818de3b54e84665d9f46cdef74dc2f911ff7ae4fbbe517ed111cc80b1da3",
+      "snapshot_sha256": "18f7818de3b54e84665d9f46cdef74dc2f911ff7ae4fbbe517ed111cc80b1da3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\event_pool.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/event_pool.py",
+      "source_sha256": "6b36e80007152b381bde212854d482ec8953d9b1775809a249e08e09166f27f3",
+      "snapshot_sha256": "6b36e80007152b381bde212854d482ec8953d9b1775809a249e08e09166f27f3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\hrl_sota_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/hrl_sota_dispatcher.py",
+      "source_sha256": "76a286ca28bd7a783c64f575a640eeb999690bc4e21cdb82a31863be34d81470",
+      "snapshot_sha256": "76a286ca28bd7a783c64f575a640eeb999690bc4e21cdb82a31863be34d81470",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\independent_audit.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/independent_audit.py",
+      "source_sha256": "309ac2d44a11f23bb599893b06861f0209dc1b6aafe8bd38b135bb495a62c7e3",
+      "snapshot_sha256": "309ac2d44a11f23bb599893b06861f0209dc1b6aafe8bd38b135bb495a62c7e3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\real_route_network.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/real_route_network.py",
+      "source_sha256": "0e625118f0f4f92a73a22a58939d28b6f7e642878b1c213dd401fcbb9514d925",
+      "snapshot_sha256": "0e625118f0f4f92a73a22a58939d28b6f7e642878b1c213dd401fcbb9514d925",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\rh_alns_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/rh_alns_dispatcher.py",
+      "source_sha256": "c9816a5681f92f9c0fc9c8dc0b3cb72a8fb35d724729bb0b4289369362bf46f5",
+      "snapshot_sha256": "c9816a5681f92f9c0fc9c8dc0b3cb72a8fb35d724729bb0b4289369362bf46f5",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/simulator.py",
+      "source_sha256": "8338d537c7808f39d62301760d58266ba18b56d6e47ff544e7a0feb2fd7656be",
+      "snapshot_sha256": "8338d537c7808f39d62301760d58266ba18b56d6e47ff544e7a0feb2fd7656be",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\solver_provenance.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/solver_provenance.py",
+      "source_sha256": "e1dea33dfb020707339b07689b1d2479061aa065df3f4438d5ddc58f2d6a6b4c",
+      "snapshot_sha256": "e1dea33dfb020707339b07689b1d2479061aa065df3f4438d5ddc58f2d6a6b4c",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\stream_json.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/stream_json.py",
+      "source_sha256": "72c6de7ae7e8c28fc0fe5aeaa3d53e4ceeda59e5d362cd72b0a87b9d1a5b1295",
+      "snapshot_sha256": "dbaf672c16dc8cef14bf0249be3cb9e1668fd0873acb98d65151f9b86ac6ed08",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\mixed\\runtime\\src\\__init__.py",
+      "relative": "research/mine_operations_v12_joint_20261021/mixed/runtime/src/__init__.py",
+      "source_sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+      "snapshot_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\causal_dispatch.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/causal_dispatch.py",
+      "source_sha256": "51062aab1552dd5fe8224e6cf0428a8641d6e66dd8d902d72139117530e08c1f",
+      "snapshot_sha256": "51062aab1552dd5fe8224e6cf0428a8641d6e66dd8d902d72139117530e08c1f",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\causal_simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/causal_simulator.py",
+      "source_sha256": "9e50f8b795c41f68ec2370f910c0861af71b20a447b353c0372dbe3ff4aad947",
+      "snapshot_sha256": "9e50f8b795c41f68ec2370f910c0861af71b20a447b353c0372dbe3ff4aad947",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\charging.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/charging.py",
+      "source_sha256": "d1ae4377d3ced75be13301ecebf8a7d628303a71f098cdf6d5330c50a6c4ccbb",
+      "snapshot_sha256": "d1ae4377d3ced75be13301ecebf8a7d628303a71f098cdf6d5330c50a6c4ccbb",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\charging_simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/charging_simulator.py",
+      "source_sha256": "68b6bd0ee24f244f888ff6b0b0c35c5957ba10f460eb83cd46d5e078eb9e586e",
+      "snapshot_sha256": "68b6bd0ee24f244f888ff6b0b0c35c5957ba10f460eb83cd46d5e078eb9e586e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\frozen_engine.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/frozen_engine.py",
+      "source_sha256": "8babe6164799c54286d672eaf0cda8641a88e590adcc1c761a0673114173b26a",
+      "snapshot_sha256": "9ed4df6e8e7e395eecdb0bcba729acac26176122277233bc98b43befade5eaa0",
+      "adaptations": [
+        "source-relative assets instead of executable-relative assets"
+      ]
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\replay_io.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/replay_io.py",
+      "source_sha256": "dce150eee74fd2f0149a42e4ca4e0818538f0988f6da92a996997dadef447bd2",
+      "snapshot_sha256": "dce150eee74fd2f0149a42e4ca4e0818538f0988f6da92a996997dadef447bd2",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\training_agent_source.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/training_agent_source.py",
+      "source_sha256": "006c9fc73df1c966400e5179cb9524219be7265ab0153fe89382c2b23e44d5b1",
+      "snapshot_sha256": "006c9fc73df1c966400e5179cb9524219be7265ab0153fe89382c2b23e44d5b1",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\configs\\d3qn_retrained.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/configs/d3qn_retrained.json",
+      "source_sha256": "b63034a0704dde269f2f9140ebe166c4ff0ff96856996ac69c92659533a22ef8",
+      "snapshot_sha256": "b63034a0704dde269f2f9140ebe166c4ff0ff96856996ac69c92659533a22ef8",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\configs\\ss_d3qn_a.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/configs/ss_d3qn_a.json",
+      "source_sha256": "50e6a7b4cdfba8063535d5d8540e44ccd02a3e00bdb1dccd0d695332624b8a05",
+      "snapshot_sha256": "50e6a7b4cdfba8063535d5d8540e44ccd02a3e00bdb1dccd0d695332624b8a05",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\configs\\ss_d3qn_b.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/configs/ss_d3qn_b.json",
+      "source_sha256": "b28742c7ccbd0315e1e3278b32a5e56c4e3767ae1f7db715accf2d7899984cb5",
+      "snapshot_sha256": "b28742c7ccbd0315e1e3278b32a5e56c4e3767ae1f7db715accf2d7899984cb5",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\inputs\\facilities_user.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/inputs/facilities_user.json",
+      "source_sha256": "0d1f89a5d74104bb4b6faa47312d14f8d4a07d54c05f80a2469a35147d68f944",
+      "snapshot_sha256": "0d1f89a5d74104bb4b6faa47312d14f8d4a07d54c05f80a2469a35147d68f944",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\inputs\\manifest.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/inputs/manifest.json",
+      "source_sha256": "1ca6a89714f00b4060fbc5ffcba58e990a448d3feef3efbd4f568559822e09a8",
+      "snapshot_sha256": "1ca6a89714f00b4060fbc5ffcba58e990a448d3feef3efbd4f568559822e09a8",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\inputs\\task_type_summary.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/inputs/task_type_summary.json",
+      "source_sha256": "5a0a3553cc4fc37395dc3122a4bdbb81be03d33d934d56c3a033036e9710c3b8",
+      "snapshot_sha256": "5a0a3553cc4fc37395dc3122a4bdbb81be03d33d934d56c3a033036e9710c3b8",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\inputs\\v2_preservation_manifest.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/inputs/v2_preservation_manifest.json",
+      "source_sha256": "a348cae986e6064e52f8bb490a5c46ccd3826e31601334640a9bffbd3e389727",
+      "snapshot_sha256": "a348cae986e6064e52f8bb490a5c46ccd3826e31601334640a9bffbd3e389727",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\inputs\\v3_preservation_manifest.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/inputs/v3_preservation_manifest.json",
+      "source_sha256": "6421377aaf2fcf852f9b179777d1bc25f05417034f31ea0cb92d0a5f93aad14e",
+      "snapshot_sha256": "6421377aaf2fcf852f9b179777d1bc25f05417034f31ea0cb92d0a5f93aad14e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\model\\mine.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/model/mine.json",
+      "source_sha256": "c25ef531cc04169351a931eff16011df7c7a2a8337d04ce12f7fe060345e37c7",
+      "snapshot_sha256": "c25ef531cc04169351a931eff16011df7c7a2a8337d04ce12f7fe060345e37c7",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\model\\query_joint_shrinkage_100.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/model/query_joint_shrinkage_100.json",
+      "source_sha256": "a415bbc12adb1eb6aa5c619ae2b0b1f4ca5c93a60b0cd47c8ce9d9b16491a714",
+      "snapshot_sha256": "a415bbc12adb1eb6aa5c619ae2b0b1f4ca5c93a60b0cd47c8ce9d9b16491a714",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\model\\scenario_defaults.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/model/scenario_defaults.json",
+      "source_sha256": "5b6989c5802cb82a2af8cf40ab73a3afeb357cfb35e2d6bf06e8439f920617f4",
+      "snapshot_sha256": "5b6989c5802cb82a2af8cf40ab73a3afeb357cfb35e2d6bf06e8439f920617f4",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\model\\shovel_profiles.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/model/shovel_profiles.json",
+      "source_sha256": "bc4c3a183b8233ce75bff0a110a94f604d896d7021367aeb28c134a2b434ea79",
+      "snapshot_sha256": "bc4c3a183b8233ce75bff0a110a94f604d896d7021367aeb28c134a2b434ea79",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\configs\\layer11_refined_loading_objective.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/configs/layer11_refined_loading_objective.json",
+      "source_sha256": "ff6a2044039ff57f214867f9943578361ad8acc5dcbd0b259dab037a680f819b",
+      "snapshot_sha256": "ff6a2044039ff57f214867f9943578361ad8acc5dcbd0b259dab037a680f819b",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\configs\\layer12_learned_active.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/configs/layer12_learned_active.json",
+      "source_sha256": "abb7c8e68a1dc3d618a54f54207b1f8b9e43831795201bfd5b7e104b3047c6e7",
+      "snapshot_sha256": "abb7c8e68a1dc3d618a54f54207b1f8b9e43831795201bfd5b7e104b3047c6e7",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\configs\\rh_alns.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/configs/rh_alns.json",
+      "source_sha256": "3bc34326e2abb8bb712c9e5a246e10a2a853dfba79e83138eb127fbec8fc13a4",
+      "snapshot_sha256": "3bc34326e2abb8bb712c9e5a246e10a2a853dfba79e83138eb127fbec8fc13a4",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\configs\\zhao_hrl_d3qn_mcf.json",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/configs/zhao_hrl_d3qn_mcf.json",
+      "source_sha256": "2a126b08ec55e053286071c5b9abe01fec2f25dc0601a8b3e94d63950170dd57",
+      "snapshot_sha256": "2a126b08ec55e053286071c5b9abe01fec2f25dc0601a8b3e94d63950170dd57",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\centralized_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/centralized_dispatcher.py",
+      "source_sha256": "120c4a786e20f9418d3101582720266c4005ba3220c9128bdc6859236df1cb0e",
+      "snapshot_sha256": "120c4a786e20f9418d3101582720266c4005ba3220c9128bdc6859236df1cb0e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\dispatch_contract.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/dispatch_contract.py",
+      "source_sha256": "18f7818de3b54e84665d9f46cdef74dc2f911ff7ae4fbbe517ed111cc80b1da3",
+      "snapshot_sha256": "18f7818de3b54e84665d9f46cdef74dc2f911ff7ae4fbbe517ed111cc80b1da3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\event_pool.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/event_pool.py",
+      "source_sha256": "6b36e80007152b381bde212854d482ec8953d9b1775809a249e08e09166f27f3",
+      "snapshot_sha256": "6b36e80007152b381bde212854d482ec8953d9b1775809a249e08e09166f27f3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\hrl_sota_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/hrl_sota_dispatcher.py",
+      "source_sha256": "76a286ca28bd7a783c64f575a640eeb999690bc4e21cdb82a31863be34d81470",
+      "snapshot_sha256": "76a286ca28bd7a783c64f575a640eeb999690bc4e21cdb82a31863be34d81470",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\independent_audit.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/independent_audit.py",
+      "source_sha256": "309ac2d44a11f23bb599893b06861f0209dc1b6aafe8bd38b135bb495a62c7e3",
+      "snapshot_sha256": "309ac2d44a11f23bb599893b06861f0209dc1b6aafe8bd38b135bb495a62c7e3",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\real_route_network.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/real_route_network.py",
+      "source_sha256": "0e625118f0f4f92a73a22a58939d28b6f7e642878b1c213dd401fcbb9514d925",
+      "snapshot_sha256": "0e625118f0f4f92a73a22a58939d28b6f7e642878b1c213dd401fcbb9514d925",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\rh_alns_dispatcher.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/rh_alns_dispatcher.py",
+      "source_sha256": "c9816a5681f92f9c0fc9c8dc0b3cb72a8fb35d724729bb0b4289369362bf46f5",
+      "snapshot_sha256": "c9816a5681f92f9c0fc9c8dc0b3cb72a8fb35d724729bb0b4289369362bf46f5",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\simulator.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/simulator.py",
+      "source_sha256": "6f2fa1bd947ca01c7c00b03b8a809e00f07220adc73208473f1d8ddf9ad44e43",
+      "snapshot_sha256": "6f2fa1bd947ca01c7c00b03b8a809e00f07220adc73208473f1d8ddf9ad44e43",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\solver_provenance.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/solver_provenance.py",
+      "source_sha256": "e1dea33dfb020707339b07689b1d2479061aa065df3f4438d5ddc58f2d6a6b4c",
+      "snapshot_sha256": "e1dea33dfb020707339b07689b1d2479061aa065df3f4438d5ddc58f2d6a6b4c",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\stream_json.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/stream_json.py",
+      "source_sha256": "72c6de7ae7e8c28fc0fe5aeaa3d53e4ceeda59e5d362cd72b0a87b9d1a5b1295",
+      "snapshot_sha256": "dbaf672c16dc8cef14bf0249be3cb9e1668fd0873acb98d65151f9b86ac6ed08",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v12_joint_20261021\\spoil\\runtime\\src\\__init__.py",
+      "relative": "research/mine_operations_v12_joint_20261021/spoil/runtime/src/__init__.py",
+      "source_sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+      "snapshot_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v16_six_20261021\\meta_search.py",
+      "relative": "research/mine_operations_v16_six_20261021/meta_search.py",
+      "source_sha256": "d748b2104c49fef161841d2acfac3c2ab08e6a8440d5558045fe99f648f509ce",
+      "snapshot_sha256": "d748b2104c49fef161841d2acfac3c2ab08e6a8440d5558045fe99f648f509ce",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v17_mixed_chain_20261021\\mixed_dispatch.py",
+      "relative": "research/mine_operations_v17_mixed_chain_20261021/mixed_dispatch.py",
+      "source_sha256": "d02f6c0f2a2c04533104dc487a876afa53a0e4c92b7ae889aeae3d60f7dce358",
+      "snapshot_sha256": "d02f6c0f2a2c04533104dc487a876afa53a0e4c92b7ae889aeae3d60f7dce358",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v18_fair_chain_20261021\\fair_dispatch.py",
+      "relative": "research/mine_operations_v18_fair_chain_20261021/fair_dispatch.py",
+      "source_sha256": "045ddaec887c8826497911b0c884626dd7f5ef3db4c48d5835f7b92cfb9d4200",
+      "snapshot_sha256": "045ddaec887c8826497911b0c884626dd7f5ef3db4c48d5835f7b92cfb9d4200",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v19_intent_20261021\\intent_dispatch.py",
+      "relative": "research/mine_operations_v19_intent_20261021/intent_dispatch.py",
+      "source_sha256": "3422aa957a730b610eaad4e0d26474d8c2be2387702a7ddd70313544690b0ce9",
+      "snapshot_sha256": "3422aa957a730b610eaad4e0d26474d8c2be2387702a7ddd70313544690b0ce9",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v20_consistent_20261021\\consistent_dispatch.py",
+      "relative": "research/mine_operations_v20_consistent_20261021/consistent_dispatch.py",
+      "source_sha256": "48eff08387a644a2f5e824bb7d6dfd6629e05038470b697099233eac13452b5f",
+      "snapshot_sha256": "48eff08387a644a2f5e824bb7d6dfd6629e05038470b697099233eac13452b5f",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\continuity_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/continuity_dispatch.py",
+      "source_sha256": "0d3e9a3163a04a01f238b811fc0b922ca8443ecbf22e71b79a4bd90c0126ea02",
+      "snapshot_sha256": "0d3e9a3163a04a01f238b811fc0b922ca8443ecbf22e71b79a4bd90c0126ea02",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision10_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision10_dispatch.py",
+      "source_sha256": "67fecb6859d8ba6134b37d5168ee7544e470136829c4dc70cbe153aae5e04416",
+      "snapshot_sha256": "67fecb6859d8ba6134b37d5168ee7544e470136829c4dc70cbe153aae5e04416",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision11_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision11_dispatch.py",
+      "source_sha256": "498de7b1c32b073cc057bfa3548d488e2a06d0ed0812a7bebac6c359764fb636",
+      "snapshot_sha256": "498de7b1c32b073cc057bfa3548d488e2a06d0ed0812a7bebac6c359764fb636",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision12_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision12_dispatch.py",
+      "source_sha256": "9e226de27af84285cf989ba6d6b9e5d62ab50209333c3fff52a3f03d99929a22",
+      "snapshot_sha256": "9e226de27af84285cf989ba6d6b9e5d62ab50209333c3fff52a3f03d99929a22",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision13_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision13_dispatch.py",
+      "source_sha256": "42225da0164a1c0887aa2cbd1c7b656f22024a990f5b00ff8181278e23ea6b0e",
+      "snapshot_sha256": "42225da0164a1c0887aa2cbd1c7b656f22024a990f5b00ff8181278e23ea6b0e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision14_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision14_dispatch.py",
+      "source_sha256": "632b02476bb28805a40eb2251d76d7e1255014fd4993d50130bfd0e1b3eb635e",
+      "snapshot_sha256": "632b02476bb28805a40eb2251d76d7e1255014fd4993d50130bfd0e1b3eb635e",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision2_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision2_dispatch.py",
+      "source_sha256": "6fac4c059551caf800e380ccdd08814d9e3405f20b18f20b0dcf7b9026b3f856",
+      "snapshot_sha256": "6fac4c059551caf800e380ccdd08814d9e3405f20b18f20b0dcf7b9026b3f856",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision3_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision3_dispatch.py",
+      "source_sha256": "afdbb0624044822f9c6abd7f466e698da6253f8e1e85765ef766afe8c6d2dc29",
+      "snapshot_sha256": "afdbb0624044822f9c6abd7f466e698da6253f8e1e85765ef766afe8c6d2dc29",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision4_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision4_dispatch.py",
+      "source_sha256": "bce2b4a809a4443f9c800f1221c1efe9ea771b0ae3a9e2ce9f407412863eac33",
+      "snapshot_sha256": "bce2b4a809a4443f9c800f1221c1efe9ea771b0ae3a9e2ce9f407412863eac33",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision5_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision5_dispatch.py",
+      "source_sha256": "627f9d2ad642c0f5e2d3521161e0b8db3da381cc6abe328cf8469d71d27c7a24",
+      "snapshot_sha256": "627f9d2ad642c0f5e2d3521161e0b8db3da381cc6abe328cf8469d71d27c7a24",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision6_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision6_dispatch.py",
+      "source_sha256": "d769c79aaddbc10fb186bf8e3ed9b3da9036d56253a75f4f899cd276ca088d45",
+      "snapshot_sha256": "d769c79aaddbc10fb186bf8e3ed9b3da9036d56253a75f4f899cd276ca088d45",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision7_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision7_dispatch.py",
+      "source_sha256": "f60f92d45baa5f4c64c1c97caf32aef9b6e4bf7e378eaaeb0958c778f09ec6d2",
+      "snapshot_sha256": "f60f92d45baa5f4c64c1c97caf32aef9b6e4bf7e378eaaeb0958c778f09ec6d2",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision8_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision8_dispatch.py",
+      "source_sha256": "f627015821ed5d8f94fa0f4a3691848ad5ac93f03d814c8cc45b60076fd5addd",
+      "snapshot_sha256": "f627015821ed5d8f94fa0f4a3691848ad5ac93f03d814c8cc45b60076fd5addd",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v21_production_20261022\\revision9_dispatch.py",
+      "relative": "research/mine_operations_v21_production_20261022/revision9_dispatch.py",
+      "source_sha256": "70d9805554adde2745142983cdd573b4e15109f761ad04714871122f9deaa4db",
+      "snapshot_sha256": "70d9805554adde2745142983cdd573b4e15109f761ad04714871122f9deaa4db",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v25_case_refine_20261023\\tuned_dispatch.py",
+      "relative": "research/mine_operations_v25_case_refine_20261023/tuned_dispatch.py",
+      "source_sha256": "d078294514118602e6d528604fd618f8c4274457d864a68e70f6108edfad29a4",
+      "snapshot_sha256": "d078294514118602e6d528604fd618f8c4274457d864a68e70f6108edfad29a4",
+      "adaptations": []
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v26_cached_refine_20261023\\tuned_dispatch.py",
+      "relative": "research/mine_operations_v26_cached_refine_20261023/tuned_dispatch.py",
+      "source_sha256": "b0574aaa50e4713e51f38f9b8e77f02c6f57fb1cd9a3e4f403967f1a081ed3c1",
+      "snapshot_sha256": "f9eb850a5d4f00ffa3fa02903d73272b6bf80ee9dfc62ef5b8ae76fffed2a803",
+      "adaptations": [
+        "relocatable parent-module lookup"
+      ]
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\mine_operations_v27_memo_refine_20261023\\tuned_dispatch.py",
+      "relative": "research/mine_operations_v27_memo_refine_20261023/tuned_dispatch.py",
+      "source_sha256": "e26e3ba3dcd2294e64de96163f199ba1eb373fe31a31adb77d678d6286feb674",
+      "snapshot_sha256": "ae8ea617b2bc53285ee836b8df68694c1169d52fd4b432457ae88f013022c6a7",
+      "adaptations": [
+        "relocatable parent-module lookup"
+      ]
+    },
+    {
+      "source": "D:\\boonray_codex_worktrees\\5931\\boonray\\experiment_protocol_20261023\\protocol.json",
+      "relative": "protocol.json",
+      "source_sha256": "0968535a031fabaca666c6de047a1dfec984ebbe7d61c77dd56c95928736af82",
+      "snapshot_sha256": "0968535a031fabaca666c6de047a1dfec984ebbe7d61c77dd56c95928736af82",
+      "adaptations": []
+    }
+  ],
+  "adaptations_change_policy_math": false,
+  "source_preserved": true,
+  "bundle_id": "6294afe1806d3535022ba9d4253818b58a69986e2f741928f34cebfa4bc5262f"
+}

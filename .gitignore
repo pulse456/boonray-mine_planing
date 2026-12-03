@@ -1,32 +1,33 @@
-# Python/cache
+# Local development
+.venv/
 __pycache__/
-*.py[cod]
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Local/editor/runtime state
-.agents/
-.codex/
-.tmp_lo_profile/
+build/
+.release-cache/
+*.py[cod]
 *.log
-*.pid
-
-# Raw private/large data
-gps_data(1)/
-资源文件.json
-
-# Generated heavy simulation animations
-real_mine_reconstruction/outputs/small_scale_policy_animation*.json
-
-# Generated browser animation payloads can be regenerated
-real_mine_reconstruction/web/policy_animation_data*.json
-
-# Office render scratch
-real_mine_reconstruction/docs/_render_problem_definition_math/
-
-# Optional external paper copy
-Energy consumption prediction of electric vehicles for data-scarce.pdf
-
-# Local handoff bundles
-*.bundle
+*.writing
+# Downloaded Release assets
+/工作台/
+/原始数据/
+/论文冻结基线/
+/开发环境/
+/交接说明/接口与复现说明/
+/交接说明/历史操作资料/
+/交接说明/软件设计/*
+!/交接说明/软件设计/最终桌面软件设计建议.md
+/源码/experiment_protocol_20261023/baseline_registry.json
+# Generated and downloaded data in research trees
+*.csv
+*.tsv
+*.json.gz
+*.zip
+*.mp4
+*.pdf
+*.png
+*.docx
+*.json
+!/release-assets.json
+!/交接说明/*验收.json
+!/源码/experiment_protocol_20261023/protocol.json
+!/源码/desktop_app/assets/*.json

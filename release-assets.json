@@ -1,0 +1,343 @@
+{
+  "repo": "pulse456/boonray-mine_planing",
+  "tag": "v5.4.0",
+  "version": "5.4.0",
+  "assets": [
+    {
+      "name": "desktop-assets-01.zip",
+      "bytes": 20669273,
+      "sha256": "fcc356b057d9568365cd39b4ca2e61c9c909fb881a242266ac56e7a6cdfb1a5e",
+      "group": "desktop-assets",
+      "format": "zip",
+      "files": 177
+    },
+    {
+      "name": "docs-media-01.zip",
+      "bytes": 27857361,
+      "sha256": "bd3517200c190b359e039550ef269c5ed9dee96cd7736bdaba109d540877979c",
+      "group": "docs-media",
+      "format": "zip",
+      "files": 178
+    },
+    {
+      "name": "frozen-baseline-01.zip",
+      "bytes": 324155719,
+      "sha256": "b78cb41e93789a0734ee0aff0e652d9d24b30ce36cfad4a2c08a03f190038ad6",
+      "group": "frozen-baseline",
+      "format": "zip",
+      "files": 247
+    },
+    {
+      "name": "offline-dev-01.zip",
+      "bytes": 366374316,
+      "sha256": "23bd95960119e1cfb23fbda21fbc8e567eefb79b7083750d5314f9e5e8a17e42",
+      "group": "offline-dev",
+      "format": "zip",
+      "files": 40
+    },
+    {
+      "name": "original-maps-01.zip",
+      "bytes": 18244382,
+      "sha256": "8d6236fe4cd7c06e2df2cb91671c79696f86509478fbb5151d09c16a404897c3",
+      "group": "original-maps",
+      "format": "zip",
+      "files": 41
+    },
+    {
+      "name": "projects-01.zip",
+      "bytes": 245430983,
+      "sha256": "ad345132aec4a42d1bc30ac29f02272bb80a369df7ad6ad877c644a36969ee55",
+      "group": "projects",
+      "format": "zip",
+      "files": 362
+    },
+    {
+      "name": "projects-02.zip",
+      "bytes": 326052288,
+      "sha256": "b2200167b0638db24e83c221f553426b816e32e675bf86b40d9076c0e723d07d",
+      "group": "projects",
+      "format": "zip",
+      "files": 288
+    },
+    {
+      "name": "projects-03.zip",
+      "bytes": 29327470,
+      "sha256": "9f98ef3f3d96a2ee52b7ce7be37d6f56823bb222d4e98fee325b9f76706a7d68",
+      "group": "projects",
+      "format": "zip",
+      "files": 80
+    },
+    {
+      "name": "telemetry-01.json.gz",
+      "bytes": 15743183,
+      "sha256": "5ccca5d980c2f55faffe24242fa5c1da6d57df27ed2992de6b959ed69b20fc30",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00860CR1450020_data.json",
+      "original_sha256": "23b870b0eaab87dac9c970782abf98cb1290cb1216645e21c9e59d205960d1e4",
+      "original_bytes": 185921829
+    },
+    {
+      "name": "telemetry-02.json.gz",
+      "bytes": 16577437,
+      "sha256": "ee23ece1d8f118c05e415aa32c6052b92724dc4a17ad7bb30274c05a81aa7721",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00860ER1450011_data.json",
+      "original_sha256": "092abba644224594611d0f3317f14bb1169693ef844fdc0badeca4367a1ff3a2",
+      "original_bytes": 198009598
+    },
+    {
+      "name": "telemetry-03.json.gz",
+      "bytes": 16825258,
+      "sha256": "b95708dc90d6ffb656765fb219077c1e33622dd2257cb7468a072b6e9f77e39b",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00860HR1450010_data.json",
+      "original_sha256": "96991d7929723cfcaf4f354bdd7393c8f98c296bb0d82a7479a8aa04740ce767",
+      "original_bytes": 201119784
+    },
+    {
+      "name": "telemetry-04.json.gz",
+      "bytes": 15248669,
+      "sha256": "9e617a0361cc7f68005bd6824b7957b6527beb9196b18a0fb854ac37cf38c8af",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00860VR1450004_data.json",
+      "original_sha256": "7e862d40a8a7945406c13e298a1db6fe0c75eaeefb9b559151b707316efcf93e",
+      "original_bytes": 182632176
+    },
+    {
+      "name": "telemetry-05.json.gz",
+      "bytes": 17319595,
+      "sha256": "b8a5c5f97b4dc78d567912669a98ad7da6586804b410cbc7bb6b306cdf48cfbd",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00860VR1450018_data.json",
+      "original_sha256": "a07592f5f2042d768a7ea1624a52948b49f0f55c59ca5d6c24c557718ce63cff",
+      "original_bytes": 202354608
+    },
+    {
+      "name": "telemetry-06.json.gz",
+      "bytes": 16813002,
+      "sha256": "e48dff19db2816d323661a8924eb58c8b21ffef806613f973377ef2d6ad0f29d",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00900AR1450049_data.json",
+      "original_sha256": "8d59e76938591afe862be5a9fbcc65a794a8511a25b5463040964045a2605c8e",
+      "original_bytes": 197447895
+    },
+    {
+      "name": "telemetry-07.json.gz",
+      "bytes": 15479439,
+      "sha256": "e609f0e03cfe6b94c038b83c301dedeff43a4eaeb705a7d1bb9a8619de646d67",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00900AR1450052_data.json",
+      "original_sha256": "c560172355003057025b66b6e4f0a2d1594051a4505ac234bc91bd1757412218",
+      "original_bytes": 183638806
+    },
+    {
+      "name": "telemetry-08.json.gz",
+      "bytes": 16494366,
+      "sha256": "1436e5497f1999fd8c733de2ed48bc9156146a7e931de86a23be661cc3bf718a",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00900CR1450050_data.json",
+      "original_sha256": "bb618b3ed5c0b96adece0805ff46eece513498db7881bbc003043e4a7f9804e8",
+      "original_bytes": 194657310
+    },
+    {
+      "name": "telemetry-09.json.gz",
+      "bytes": 15860087,
+      "sha256": "6432a49897802c546c2c85ba8f9c92ea19819a60ad7719aa7301b5f41d0fb9e0",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00900JR1450046_data.json",
+      "original_sha256": "afaf032c94fafc412001efb150c6fbe634197414d2c461855c4d0ac1192a8c04",
+      "original_bytes": 188817093
+    },
+    {
+      "name": "telemetry-10.json.gz",
+      "bytes": 17561171,
+      "sha256": "97b65071833aacf3fe5a18123667d62c2859f00aede3ee86f3ea7af38c1f2f79",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/gps_data/TLE00900VR1450048_data.json",
+      "original_sha256": "809078732d66a9c23ea856c876f6bb68c098bbdfc0e1ff1c7678257042f2219f",
+      "original_bytes": 206615074
+    },
+    {
+      "name": "telemetry-11.json.gz",
+      "bytes": 59175961,
+      "sha256": "a54daddeff36b5f33a337f550149615089a5f14e7116f51c3770213a854428c4",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00860CR1450020_data.json",
+      "original_sha256": "5a142f0893292d71c4eee76c7ea9f70a92e6b558643667ffa4dd1fead16c4fff",
+      "original_bytes": 608239145
+    },
+    {
+      "name": "telemetry-12.json.gz",
+      "bytes": 59281783,
+      "sha256": "6b035b00f81ecab8b948badb98d4301243dd70a33601e9c30c4e089d12908faa",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00860ER1450011_data.json",
+      "original_sha256": "3a4ef344b30740bc41e17e18b8bc33a4d0d7bcca08b7a74cbe81d2fc48b8ed2b",
+      "original_bytes": 608677170
+    },
+    {
+      "name": "telemetry-13.json.gz",
+      "bytes": 59345773,
+      "sha256": "a04225b66df4cb3712fa8ad74769a3e2df6f8711a9d918a848dd16d837977c26",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00860HR1450010_data.json",
+      "original_sha256": "d1444021a0af2f01c0825de31a0ff2331d22dfd028b59607d2b86969cf14442a",
+      "original_bytes": 611062268
+    },
+    {
+      "name": "telemetry-14.json.gz",
+      "bytes": 57017698,
+      "sha256": "c20abc4b9e880b913352d30eda8d69d5018e79598e1a9e51b3a11f86d311bc4c",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00860VR1450004_data.json",
+      "original_sha256": "322e58fe571369fc52763cf4670762c103e1f95856f6764fe5730e21755ea5f2",
+      "original_bytes": 584024003
+    },
+    {
+      "name": "telemetry-15.json.gz",
+      "bytes": 57459257,
+      "sha256": "619230c8aafed31523492b45faa45f35de67ff128a1a42f428ff9d21732a34ad",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00860VR1450018_data.json",
+      "original_sha256": "294271aae7da8bc5b5a9bf74b1c1b3389c4b6ed3d7835903b28f8f056b592119",
+      "original_bytes": 591880430
+    },
+    {
+      "name": "telemetry-16.json.gz",
+      "bytes": 60274013,
+      "sha256": "c371741abfc7ac3f605fd28c4514a89501f009e84f05e3703dba06e9b548fd66",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00900AR1450049_data.json",
+      "original_sha256": "0d9f346d55657f1cb3bde70af7a2d6ba32c7108ee399d22d20f35a20bcca70e8",
+      "original_bytes": 619186730
+    },
+    {
+      "name": "telemetry-17.json.gz",
+      "bytes": 59636983,
+      "sha256": "b131c77f6ea14894bf4f125605d96176f727cd378da0ae3758215a6cb72272e4",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00900AR1450052_data.json",
+      "original_sha256": "cfdd5b5de200e19ff07889ef7c35073f6a8d018bed688934531807fec6118e24",
+      "original_bytes": 605315463
+    },
+    {
+      "name": "telemetry-18.json.gz",
+      "bytes": 59999542,
+      "sha256": "b3cd6ae481d03cebad8aa5178a9616f0b540c550edb80f5471019e9d87fb21ee",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00900CR1450050_data.json",
+      "original_sha256": "dbdd44da3d6c8a3951e26ca71dbdc2e9120529cbd10025cec8202587e3bcbd9b",
+      "original_bytes": 612829943
+    },
+    {
+      "name": "telemetry-19.json.gz",
+      "bytes": 58401873,
+      "sha256": "89dfca2f1acc242dffdbac48ea58d65bf80edaa3af0f6edab087da9e4043eec9",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00900JR1450046_data.json",
+      "original_sha256": "6fc22da268523b8010bb3ae49f5ec624b4dd1f3c3c5964457f7837dc73e560b5",
+      "original_bytes": 594251311
+    },
+    {
+      "name": "telemetry-20.json.gz",
+      "bytes": 60762814,
+      "sha256": "86a380def9158caf49878f07f4c3dd03916fc0a98456da3033c76377bb028937",
+      "group": "raw-gps",
+      "format": "gzip",
+      "target": "原始数据/车辆GPS_SOC/批量下载-车辆数据6.14-7.8等10个文件/车辆数据6.14-7.8/TLE00900VR1450048_data.json",
+      "original_sha256": "ea86b9c3357e4a8c8b9b6bed29808945f476be67f7d61f10369bc28f35d9c4f7",
+      "original_bytes": 620609560
+    },
+    {
+      "name": "research-data-01.zip",
+      "bytes": 1107322564,
+      "sha256": "3e21e2b48b242722232bc4adff35cf4f44f02d90e250c6c60d91397d938ea1b9",
+      "group": "research-data",
+      "format": "zip",
+      "files": 1064
+    },
+    {
+      "name": "research-data-02.zip",
+      "bytes": 1299085244,
+      "sha256": "99eea385d0d23191c50ab421b4d7250bce1f9c86d5f4984342b3969df76c3e8c",
+      "group": "research-data",
+      "format": "zip",
+      "files": 2229
+    },
+    {
+      "name": "research-data-03.zip",
+      "bytes": 557459309,
+      "sha256": "a1669d31af713161f749ece0ba9c42344866ae252518a3b29ad1be395f142836",
+      "group": "research-data",
+      "format": "zip",
+      "files": 789
+    },
+    {
+      "name": "research-data-04.zip",
+      "bytes": 886068661,
+      "sha256": "eb26efde70c44b31f014fa1933c39c8cae8698874df9593ec5aa29620cafa4ac",
+      "group": "research-data",
+      "format": "zip",
+      "files": 232
+    },
+    {
+      "name": "research-data-05.zip",
+      "bytes": 1157907537,
+      "sha256": "fdba05bc1bdec646100ead6e47c0c6976a9690bec7beee2a97302146280bf7b8",
+      "group": "research-data",
+      "format": "zip",
+      "files": 406
+    },
+    {
+      "name": "research-data-06.zip",
+      "bytes": 728140069,
+      "sha256": "a7c6f5008f56610c5cfa0cb82e51002827ff59f5e17275e4e21a9f7f40994c30",
+      "group": "research-data",
+      "format": "zip",
+      "files": 331
+    },
+    {
+      "name": "windows-01.zip",
+      "bytes": 290613678,
+      "sha256": "4be6c2ee124c08c8a7099855b363169e270a83d4f26525d8614c089aaa6c4bb5",
+      "group": "windows",
+      "format": "zip",
+      "files": 3083
+    },
+    {
+      "name": "workbench-runs-01.zip",
+      "bytes": 1006249576,
+      "sha256": "76e8676fa1c1486c9a35319a93d078d973ee4c06b8c67239c0eb096a8afc3c41",
+      "group": "workbench-runs",
+      "format": "zip",
+      "files": 1937
+    },
+    {
+      "name": "workbench-runs-02.zip",
+      "bytes": 835572427,
+      "sha256": "d0607f2764d4483480acf843f71c7d411b03b27d3793330cfa1b6472f462c30d",
+      "group": "workbench-runs",
+      "format": "zip",
+      "files": 123
+    }
+  ]
+}
