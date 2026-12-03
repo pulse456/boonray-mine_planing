@@ -47,3 +47,7 @@ Python 安装程序和固定哈希的离线依赖在 offline-dev 附件内。机
 
 原始轨迹含实车位置和矿区资料。仓库维持私有，需按项目授权共享。
 
+
+核查原项目、工作台 696 条回放和论文冻结文件，可在取得开发材料并安装依赖后运行：
+
+    .\.venv\Scripts\python.exe -X utf8 .\tools\verify_reproduction.py
