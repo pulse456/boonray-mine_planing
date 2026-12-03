@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "version": "5.4.0",
+  "condition_groups": 5,
+  "directed_roads": 546,
+  "verified_replays": 696,
+  "replay_families": {
+    "resource": 500,
+    "traffic": 59,
+    "recovery": 120,
+    "local_traffic": 11,
+    "main": 4,
+    "engineering": 2
+  },
+  "frozen_source_and_replays": 242,
+  "runtime_assets_verified": 5,
+  "new_simulations": 0
+}

@@ -51,3 +51,5 @@ Python 安装程序和固定哈希的离线依赖在 offline-dev 附件内。机
 核查原项目、工作台 696 条回放和论文冻结文件，可在取得开发材料并安装依赖后运行：
 
     .\.venv\Scripts\python.exe -X utf8 .\tools\verify_reproduction.py
+
+[完整复刻验收](交接说明/完整复刻验收.json) 记录从独立检出还原后的文件与回放校验。运行版和数据均可从 V5.4.0 的版本附件取得。
