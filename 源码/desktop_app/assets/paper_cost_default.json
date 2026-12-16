@@ -1,0 +1,9 @@
+{
+  "working_days_per_year": 315,
+  "shifts_per_day": 1,
+  "shifts_per_year": 315,
+  "custom_fees": [
+    {"group": "fixed", "name": "车辆人工", "scope": "truck", "period": "hour", "rate": 25},
+    {"group": "fixed", "name": "车辆保险", "scope": "truck", "period": "year", "rate": 25000}
+  ]
+}

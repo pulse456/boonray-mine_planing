@@ -34,8 +34,8 @@ class Mesh(QQuick3DGeometry):
             colors[:,:3]*=np.array([1.1,1.08,1.04])
         if self.kind=='road':
             main=colors[:,:3].max(axis=1)<.3
-            colors[main,:3]=[.34,.325,.29]
-            colors[~main,:3]=[.43,.38,.30]
+            colors[main,:3]=[.256,.239,.218]
+            colors[~main,:3]*=1.18
         # Dominant-plane UVs and matching tangent frames provide fine detail
         # without displacing a single terrain or road vertex.
         floor=np.abs(normal[:,1])>.6;wall_x=(~floor)&(np.abs(normal[:,0])>np.abs(normal[:,2]))
@@ -55,7 +55,7 @@ class Mesh(QQuick3DGeometry):
             bitangent=np.cross(normal,tangent)
         vertex_colors=np.repeat(colors,3,axis=0)
         if self.kind=='terrain':
-            p=a.reshape(-1,3);variation=.98+.028*np.sin(p[:,0]*.023+p[:,2]*.011)+.025*np.cos(p[:,2]*.037-p[:,0]*.008)
+            p=a.reshape(-1,3);variation=.93+.09*np.sin(p[:,0]*.023+p[:,2]*.011)+.03*np.cos(p[:,2]*.087-p[:,0]*.018+np.sin(p[:,0]*.068)*2)+.045*np.sin(.24*p[:,2]+.13*p[:,0]+np.sin(p[:,2]*.19)*2)
             vertex_colors[:,:3]*=variation[:,None]
         v=np.concatenate([a.reshape(-1,3),np.repeat(normal,3,axis=0),vertex_colors,uv.reshape(-1,2),np.repeat(tangent,3,axis=0),np.repeat(bitangent,3,axis=0)],axis=1).astype(np.float32)
         self.setStride(72);self.setVertexData(QByteArray(v.tobytes()))
@@ -64,6 +64,37 @@ class Mesh(QQuick3DGeometry):
         self.setPrimitiveType(QQuick3DGeometry.PrimitiveType.Triangles)
         self.setBounds(QVector3D(*a.reshape(-1,3).min(axis=0)),QVector3D(*a.reshape(-1,3).max(axis=0)));self.update()
 
+
+def material_bank(coal):
+    # Shared deterministic display mesh in shovel-local coordinates.
+    rng=np.random.default_rng(611 if coal else 615)
+    triangles=[];colors=[]
+    tone=np.array([.052,.058,.068] if coal else [.39,.20,.095])
+    def facet(a,b,c,tint):
+        triangles.append([a,b,c]);colors.append([*(tone*tint*rng.uniform(.78,1.22)),1.])
+    def mound(x,z,width,depth,height,n):
+        last=None
+        for rad,level,tint in [(1,-.27,.73),(.82,.30,.96),(.63,.58,.53),(.57,.66,.97),(.22,.94,1.24),(0,1,1.1)]:
+            ring=[]
+            for angle in np.linspace(0,math.tau,n,endpoint=False):
+                r=rng.uniform(.88,1.12)*rad
+                ring.append([x+width*r*math.cos(angle),height*(level+rad*rng.uniform(-.065,.065)),z+depth*r*math.sin(angle)])
+            if last:
+                for k in range(n):
+                    facet(last[k-1],ring[k-1],last[k],tint)
+                    if rad:facet(last[k],ring[k-1],ring[k],tint)
+            last=ring
+    # Flared footing supports the working pad on stepped terrain.
+    def pad(angle,down):
+        return [2+(14+down*6)*math.cos(angle),-.14-16*down,(13+down*6)*math.sin(angle)]
+    for a,b in zip(np.linspace(0,math.tau,33)[:-1],np.linspace(0,math.tau,33)[1:]):
+        A,B,C,D=pad(a,0),pad(b,0),pad(b,1),pad(a,1)
+        triangles.extend([[[2,-.14,0],B,A],[A,B,C],[A,C,D]])
+        colors.extend([[.23,.20,.16,1],[.27,.215,.162,1],[.27,.215,.162,1]])
+    for j in range(4):mound(7.6+j*.6,-7+j*5,4.8,6.4,rng.uniform(3.4,6.1),18)
+    for j in range(72):mound(rng.uniform(2.8,6.6),rng.uniform(-10,11),rng.uniform(.19,.78),rng.uniform(.35,.95),rng.uniform(.22,1),5)
+    mesh=Mesh();mesh.set_triangles(triangles,colors)
+    return mesh
 
 class VehicleModel(QAbstractListModel):
     """Update positions without rebuilding 100 vehicle meshes on each replay tick."""
@@ -84,10 +115,12 @@ class SceneData(QObject):
     changed=Signal();vehiclesChanged=Signal();selectionChanged=Signal();facilitySelectionChanged=Signal();trafficChanged=Signal()
     picked=Signal(dict)
     def __init__(self):
-        super().__init__();self.terrain=Mesh('terrain');self.roads=Mesh('road');self.markings=Mesh();self.detailsGeometry=Mesh();self._fac=[];self._all_fac=[];self._show_reserved=False;self._vehicles=[];self.vehicle_model=VehicleModel();self._selected='';self._selected_facility=None;self._facility_counts={};self.mine=None;self.radius=450.;self._index={};self.path_cache={};self.terrain_stats={}
+        super().__init__();self.coal=material_bank(True);self.spoil=material_bank(False);self.terrain=Mesh('terrain');self.roads=Mesh('road');self.markings=Mesh();self.detailsGeometry=Mesh();self._fac=[];self._all_fac=[];self._show_reserved=False;self._vehicles=[];self.vehicle_model=VehicleModel();self._selected='';self._selected_facility=None;self._facility_counts={};self.mine=None;self.radius=450.;self._index={};self.path_cache={};self.terrain_stats={}
         self._traffic_markers=[];self._traffic_stations={}
         self._swap_yard={};self._yard_layout=None
         self._motion_paths=[];self._motion={};self._moving_roads={}
+    coalGeometry=Property(QObject,lambda s:s.coal,constant=True)
+    spoilGeometry=Property(QObject,lambda s:s.spoil,constant=True)
     terrainGeometry=Property(QObject,lambda s:s.terrain,constant=True)
     roadGeometry=Property(QObject,lambda s:s.roads,constant=True)
     markingGeometry=Property(QObject,lambda s:s.markings,constant=True)
@@ -96,6 +129,7 @@ class SceneData(QObject):
     swapYard=Property('QVariantMap',lambda s:s._swap_yard,notify=changed)
     shovelPaths=Property('QVariantList',lambda s:s._motion_paths,notify=changed)
     vehicles=Property(QObject,lambda s:s.vehicle_model,constant=True)
+    workPhase=Property('QVariantMap',lambda s:{v['location']:v['phase'] for v in s._vehicles if v.get('state')=='loading' and 'phase' in v},notify=vehiclesChanged)
     vehicleSnapshot=Property('QVariantList',lambda s:s._vehicles,notify=vehiclesChanged)
     sceneRadius=Property(float,lambda s:s.radius,notify=changed)
     pitCenter=Property(QVector3D,lambda s:getattr(s,'_pit_center',QVector3D()),notify=changed)
@@ -182,7 +216,7 @@ class SceneData(QObject):
         self._display_infill=infill if patch and patch.get('align_display_roads') else None
         low_samples=self.samples[self.samples[:,2]<=np.percentile(self.samples[:,2],22)]
         low_center=np.median(low_samples,axis=0);self._pit_center=QVector3D(*self.xyz(low_center[:2],low_center[2]))
-        road_tri=[];road_colors=[];road_uv=[];marks=[];detail_tri=[];detail_colors=[]
+        formation=[];road_tri=[];road_colors=[];road_uv=[];marks=[];detail_tri=[];detail_colors=[]
         def ribbon(a,b,width,raise_y,tri,colors=None,color=None):
             a=np.array(a,dtype=float);b=np.array(b,dtype=float);a[1]+=raise_y;b[1]+=raise_y
             delta=b-a;side=np.array([-delta[2],0,delta[0]]);side*=width/2/max(np.linalg.norm(side),1e-8)
@@ -208,6 +242,7 @@ class SceneData(QObject):
             cumulative=0.
             for a,b in zip(path,path[1:]):
                 aa=np.array(self.xyz(a[:2],a[2]));bb=np.array(self.xyz(b[:2],b[2]))
+                formation.extend(np.linspace(aa,bb,max(2,math.ceil(np.linalg.norm(bb-aa)/.45)+1)))
                 ribbon(aa,bb,shoulder,.18,road_tri,road_colors,shoulder_color)
                 ribbon(aa,bb,width,.22,road_tri,road_colors,[.14,.18,.21,1])
                 # Compacted tracks, shoulder edges and low safety berms are
@@ -216,9 +251,15 @@ class SceneData(QObject):
                 # Wheel compaction is in the longitudinal PBR texture, not a
                 # flat, untextured stripe laid over the gravel.
                 for sign in [-1,1]:
-                    for offset in [-.09,.09]:
-                        edge_offset=width/2+.22
-                        ribbon(aa+side*(sign*edge_offset+offset),bb+side*(sign*edge_offset+offset),.12,.255,detail_tri,detail_colors,shoulder_color)
+                    # Compacted shoulder rolls over into a sloping gravel bank.
+                    profile=[(0,.212),(.11,.31),(.20,.31),(.31,.165),(3.52,-3.85)]
+                    for i,((d,h),(e,k)) in enumerate(zip(profile,profile[1:])):
+                        left=side*sign*(width*.5+d)+[0,h,0]
+                        right=side*sign*(width*.5+e)+[0,k,0]
+                        pts=[aa+left,bb+left,bb+right,aa+right]
+                        if sign<0:pts.reverse()
+                        detail_tri.extend([pts[:3],[pts[0],pts[2],pts[3]]])
+                        detail_colors.extend([[c*[.88,1.14,.81,.94][i] for c in shoulder_color[:3]]+[1]]*2)
                 length=float(np.linalg.norm(bb-aa));direction=(bb-aa)/max(length,1e-8)
                 # Repeating center dashes continue across vertices. Widths and paint
                 # are display conventions, not measured road engineering attributes.
@@ -240,20 +281,20 @@ class SceneData(QObject):
                         b=c+[math.cos(angle)*radius,0,math.sin(angle)*radius];d=c+[math.cos(angle+math.pi/6)*radius,0,math.sin(angle+math.pi/6)*radius]
                         road_tri.append([c,d,b]);road_colors.append(color);road_uv.append([[.5,0],[.5+(d[0]-c[0])/(radius*2),(d[2]-c[2])/6],[.5+(b[0]-c[0])/(radius*2),(b[2]-c[2])/6]])
         self.roads.set_triangles(road_tri,road_colors,road_uv);self.markings.set_triangles(marks);self.detailsGeometry.set_triangles(detail_tri,detail_colors)
-        cache_key=hashlib.sha256(('bench-render.v3.4:'+json.dumps(mine,sort_keys=True,separators=(',',':'))+json.dumps(patch,sort_keys=True)).encode()).hexdigest()
-        cache=SOFTWARE_HOME/'显示缓存/v3_1'/('terrain_'+cache_key+'.npz')
+        cache_key=hashlib.sha256(('bench-render.v6.1:'+json.dumps(mine,sort_keys=True,separators=(',',':'))+json.dumps(patch,sort_keys=True)).encode()).hexdigest()
+        cache=SOFTWARE_HOME/'显示缓存/v6'/('terrain_'+cache_key+'.npz')
         cached=False
         if cache.exists():
             try:
                 with np.load(cache,allow_pickle=False) as saved:
                     tri=saved['tri'];colors=saved['colors'];self.terrain_stats=json.loads(str(saved['stats'].item()))
-                    assert len(tri)<300000 and np.isfinite(tri).all()
+                    assert len(tri)<600000 and np.isfinite(tri).all()
                     self.terrain.set_triangles(tri,colors);cached=True
             except (OSError,ValueError,KeyError,AssertionError):pass
         if not cached:
             # Terrain is a visualization-only interpolation of scenario road heights.
             # It is never fed back to routing, grade estimates or energy calculations.
-            n=115;margin=max(hi-lo)*.045;xs=np.linspace(lo[0]-margin,hi[0]+margin,n);ys=np.linspace(lo[1]-margin,hi[1]+margin,n)
+            n=154;margin=max(hi-lo)*.045;xs=np.linspace(lo[0]-margin,hi[0]+margin,n);ys=np.linspace(lo[1]-margin,hi[1]+margin,n)
             xx,yy=np.meshgrid(xs,ys);xy=np.column_stack([xx.ravel(),yy.ravel()]);dist,idx=self.tree.query(xy,k=min(6,len(samples)))
             w=1/np.maximum(dist,1)**2;zz=(w*self.samples[idx,2]).sum(axis=1)/w.sum(axis=1)
             surface_model=mine['metadata'].get('terrain_surface')
@@ -275,25 +316,47 @@ class SceneData(QObject):
                     if ina!=inb:
                         t=(level-a[1])/(b[1]-a[1]);out.append(a+t*(b-a))
                 return out
+            zz_min=float(zz.min())
             def surface(poly):
                 nonlocal wall_count
+                min_z=min(v[1] for v in poly);max_z=max(v[1] for v in poly)
                 low=math.floor(min(p[1] for p in poly)/15);high=math.floor(max(p[1] for p in poly)/15)
                 for band in range(low,high+1):
                     lower=band*15;upper=lower+15;p=clip(clip(poly,lower,True),upper,False)
                     if len(p)<3:continue
                     levels.add(band);y=(lower-self.zbase)*.22
-                    points=[np.array([v[0],y,v[2]]) for v in p]
-                    h=(lower-zz.min())/zrange;col=[.36+.20*h,.30+.18*h,.22+.15*h,1]
-                    for k in range(1,len(p)-1):tri.append([points[0],points[k],points[k+1]]);colors.append(col)
-                    for a,b in zip(p,p[1:]+p[:1]):
-                        if abs(a[1]-upper)<1e-6 and abs(b[1]-upper)<1e-6 and np.linalg.norm(a-b)>1e-6:
-                            a0=np.array([a[0],y,a[2]]);b0=np.array([b[0],y,b[2]]);a1=a0+[0,3.3,0];b1=b0+[0,3.3,0]
-                            tri.extend([[a0,b0,b1],[a0,b1,a1]]);colors.extend([[c*.70 if i<3 else 1 for i,c in enumerate(col)]]*2);wall_count+=2
+                    h=(lower-zz_min)/zrange
+                    dust=np.array([.25,.215,.18])+h*np.array([.31,.225,.145])
+                    rock=dust*np.array([.79,.7,.61])*(.86+.14*math.cos(band*2.7))
+                    # Map each contour to a tread, talus, darker seam and exposed face.
+                    cuts=(0,10.4,11.9,12.45,15)
+                    heights=(0,0,.72,1.26,3.3)
+                    for i,base in enumerate([dust,rock*.86,rock*.46,rock]):
+                        if min_z>=lower+cuts[i+1] or max_z<lower+cuts[i]:continue
+                        q=clip(clip(p,lower+cuts[i],True),lower+cuts[i+1],False)
+                        if len(q)<3:continue
+                        ratio=(heights[i+1]-heights[i])/(cuts[i+1]-cuts[i])
+                        points=[[v[0],y+heights[i]+(v[1]-lower-cuts[i])*ratio,v[2]] for v in q]
+                        for k in range(1,len(q)-1):
+                            tri.append([points[0],points[k],points[k+1]])
+                            colors.append([*base,1])
+                            if i:wall_count+=1
             for j in range(n-1):
                 for i in range(n-1):
                     a,b,c,d=verts[j,i],verts[j,i+1],verts[j+1,i+1],verts[j+1,i]
-                    surface([a,c,b]);surface([a,d,c])
-            self.terrain_stats={'bench_height_m':15,'horizontal_treads':True,'vertical_riser_triangles':wall_count,'levels':len(levels),'triangles':len(tri),'surveyed':False,'surface_revision':mine['metadata'].get('elevation_revision','legacy_interpolation'),'local_fill':patch_stats}
+                    surface([a,b,c]);surface([a,c,d])
+            # Blend only the display surface around road centreline samples.
+            # The original assignment network, road mesh and recorded Z remain untouched.
+            if formation:
+                road=np.asarray(formation)
+                xyz=np.asarray(tri).reshape(-1,3)
+                d,ix=cKDTree(road[:,[0,2]]).query(xyz[:,[0,2]],k=3)
+                weights=1/(.01+d*d)
+                bed=(road[ix,1]*weights).sum(axis=1)/weights.sum(axis=1)-.23
+                blend=np.clip((6.8-d[:,0])/5.4,0,1)
+                xyz[:,1]+=np.maximum(0,bed-xyz[:,1])*blend**2*(3-2*blend)
+                tri=xyz.reshape(-1,3,3)
+            self.terrain_stats={'bench_height_m' :15,'horizontal_treads':True,'roadside_blend':True,'vertical_riser_triangles':0,'inclined_faces':wall_count,'levels':len(levels),'triangles':len(tri),'surveyed':False,'surface_revision':mine['metadata'].get('elevation_revision','legacy_interpolation'),'local_fill':patch_stats}
             self.terrain.set_triangles(tri,colors)
             try:
                 cache.parent.mkdir(parents=True,exist_ok=True);temporary=cache.with_name(cache.name+'.'+uuid.uuid4().hex+'.writing')
@@ -431,6 +494,7 @@ class SceneData(QObject):
         heights=[entry[2] for entry in prepared]
         if prepared and self._display_infill:
             heights=self._display_infill.apply(np.asarray([entry[1] for entry in prepared]),np.asarray(heights))[0]
+        fac_by_id={f['id']:f for f in self._fac}
         for (r,xy,_),height in zip(prepared,heights):
             x,y,z=self.xyz(xy,height)
             slot=slots.get(r.get('location'))
@@ -450,6 +514,16 @@ class SceneData(QObject):
             if r.get('state') in {'to_loader','loaded_haul','to_swap','returning'} and not r.get('single_lane'):
                 angle=math.radians(r.get('heading',0));x-=math.cos(angle)*.6;z+=math.sin(angle)*.6
             item={k:v for k,v in r.items() if not k.startswith('_') and k!='point'}
+            facility=fac_by_id.get(r.get('location'))
+            if facility and state in ('loading','unloading','dumping'):
+                # Staging offset is local to the rendered scene, not the logged position.
+                heading=facility['heading']
+                a=math.radians(heading)
+                dx,dz=(-2.43,.36) if state=='loading' else (0,2.78)
+                x=facility['x']+dx*math.cos(a)+dz*math.sin(a)
+                z=facility['z']-dx*math.sin(a)+dz*math.cos(a)
+                y=facility['y']-.233
+                item['material']='coal' if facility['kind'].startswith('coal') else 'spoil'
             item.update(x=x,y=y+(.015 if in_yard else .27),z=z,heading=heading,inYard=in_yard)
             out.append(item)
         self._vehicles=out;self.vehicle_model.replace(out);self._index={v['id']:v for v in out};self.vehiclesChanged.emit()
@@ -517,9 +591,9 @@ class Mine3DView(QWidget):
         self.equipment=EquipmentLibrary()
         row=QHBoxLayout();row.setContentsMargins(10,5,10,5)
         row.addWidget(QLabel('视角'));self.preset=QComboBox()
-        for label,mode in [('全景','overview'),('台阶近景','pit'),('填补区域','repair'),('设施近景','facility'),('开放式换电场','yard'),('俯视','top'),('跟随车辆','follow')]:self.preset.addItem(label,mode)
+        for label,mode in [('全景','overview'),('台阶近景','pit'),('坑内作业','bench'),('西侧边坡','repair'),('设施近景','facility'),('开放式换电场','yard'),('俯视','top'),('跟随车辆','follow')]:self.preset.addItem(label,mode)
         self.preset.currentIndexChanged.connect(lambda:self.camera(self.preset.currentData()));row.addWidget(self.preset)
-        self.labels=QCheckBox('车辆编号');self.labels.setChecked(True);self.labels.toggled.connect(lambda v:self.quick.rootObject().setProperty('showLabels',v) if self.quick.rootObject() else None);row.addWidget(self.labels)
+        self.labels=QCheckBox('车辆编号');self.labels.setChecked(False);self.labels.toggled.connect(lambda v:self.quick.rootObject().setProperty('showLabels',v) if self.quick.rootObject() else None);row.addWidget(self.labels)
         self.reserved=QCheckBox('备用设施');self.reserved.toggled.connect(self.scene.show_reserved);row.addWidget(self.reserved)
         self.expand=QPushButton('展开三维');self.expand.clicked.connect(self.focusRequested);row.addWidget(self.expand)
         self.find_device=QPushButton('定位设备');self.find_device.setEnabled(False)
@@ -543,9 +617,15 @@ class Mine3DView(QWidget):
         self.road_lines.toggled.connect(lambda enabled:self.quick.rootObject().setProperty('showRoadLines',enabled) if self.quick.rootObject() else None);appearance.addWidget(self.road_lines)
         self.inspect=QCheckBox('设备检视');self.inspect.setToolTip('仅显示选中的设备，避免其他车辆遮挡；不改变节点、时间线、SOC或运行结果')
         self.inspect.toggled.connect(lambda enabled:self.quick.rootObject().setProperty('inspectEquipment',enabled) if self.quick.rootObject() else None);appearance.addWidget(self.inspect)
+        self.effects=QCheckBox('浮尘');self.effects.setChecked(True)
+        self.effects.toggled.connect(lambda b:self.quick.rootObject().setProperty('effects',b))
+        appearance.addWidget(self.effects)
         appearance.addStretch()
         row.addStretch()
-        layout.addLayout(row);layout.addLayout(appearance);self.quick=QQuickWidget();self.quick.setResizeMode(QQuickWidget.ResizeMode.SizeRootObjectToView)
+        self.layers=QPushButton('图层与画质');self.layers.setCheckable(True)
+        panel=QWidget();panel.setLayout(appearance);panel.hide()
+        self.layers.toggled.connect(panel.setVisible);row.addWidget(self.layers)
+        layout.addLayout(row);layout.addWidget(panel);self.quick=QQuickWidget();self.quick.setResizeMode(QQuickWidget.ResizeMode.SizeRootObjectToView)
         self.quick.rootContext().setContextProperty('mineScene',self.scene)
         self.quick.rootContext().setContextProperty('equipmentMeshes',self.equipment)
         self.quick.statusChanged.connect(self.check_status)
@@ -570,7 +650,7 @@ class Mine3DView(QWidget):
             self.info.setText('左键按“拖动”模式操作 · 中/右键平移 · 滚轮缩放 | 局部地表显示修补，SOC、任务与计算结果不变。')
         else:self.info.setText('左键按“拖动”模式操作 · 中/右键平移 · 滚轮缩放 | 情景地形外观不参与计算。')
     def camera(self,mode):
-        if mode in {'pit','facility','repair','yard'}:self.scene.selectVehicle('')
+        if mode in {'pit','bench','facility','repair','yard'}:self.scene.selectVehicle('')
         if mode=='yard':
             self.inspect.setChecked(False)
             self.scene._selected_facility=None;self.scene.facilitySelectionChanged.emit()

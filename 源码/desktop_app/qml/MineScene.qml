@@ -10,7 +10,8 @@ Rectangle {
     property real panX: 0
     property real panZ: 0
     property real panY: 18
-    property bool showLabels: true
+    property bool effects:true
+    property bool showLabels: false
     property bool dayMode: true
     property bool socColors: false
     property bool highQuality: true
@@ -96,12 +97,12 @@ Rectangle {
             let yardMode=root.cameraMode==="yard" && f.yardSlot!==undefined
             let width=yardMode ? 62 : Math.min(154,f.label.length*11+16)
             let inside=p.z>0 && p.x>30 && p.x<root.width-width && p.y>100 && p.y<root.height-45 && (yardMode || root.distance>=45 || f.id===mineScene.selectedFacility.id) && (!root.inspectEquipment || (mineScene.selectedId==="" && (mineScene.selectedFacility.id===undefined || mineScene.selectedFacility.id===f.id)))
-            let show=inside && facilityCount<12 && !overlaps(p.x,p.y-19,width,21)
+            let show=inside && facilityCount<8 && !overlaps(p.x,p.y-19,width,21)
             fl[f.id]={sx:p.x,sy:p.y,shown:show,w:width}
             if(show){boxes.push({x:p.x,y:p.y-19,w:width,h:21});facilityCount++}
         }
         root.facilityLayout=fl
-        let result={},vehicles=mineScene.vehicleSnapshot,count=0,inFrame=0,limit=root.distance<90 ? 35 : 20
+        let result={},vehicles=mineScene.vehicleSnapshot,count=0,inFrame=0,limit=root.distance<90 ? 26 : 12
         let ordered=vehicles.slice().sort((a,b)=>(a.id===mineScene.selectedId ? -1 : b.id===mineScene.selectedId ? 1 : (a.soc<25 ? -1 : b.soc<25 ? 1 : 0)))
         for(let t of ordered) {
             let center=view.mapFrom3DScene(Qt.vector3d(t.x,t.y,t.z))
@@ -132,6 +133,11 @@ Rectangle {
         if (mode === "repair") {
             yaw=-84.7683;pitch=-70.6755;distance=200
             panX=23.2984;panY=-4.1629;panZ=63.8978
+            return
+        }
+        if (mode === "bench") {
+            let p=mineScene.pitCenter
+            panX=p.x;panZ=p.z;panY=p.y+6;yaw=-34;pitch=-34;distance=mineScene.sceneRadius*.43
             return
         }
         if (mode === "pit") {
@@ -169,7 +175,7 @@ Rectangle {
             antialiasingMode: SceneEnvironment.MSAA
             antialiasingQuality: SceneEnvironment.High
             aoEnabled: root.highQuality
-            aoStrength: 18
+            aoStrength: 32
             aoDistance: .65
             aoSoftness: 35
             aoBias: .12
@@ -186,15 +192,15 @@ Rectangle {
             PerspectiveCamera { id: camera; z: root.cameraMode === "follow" ? Math.min(root.distance,45) : root.distance; clipNear: .35; clipFar: Math.max(2000,root.distance*3+mineScene.sceneRadius*2); fieldOfView: root.inspectEquipment ? 35 : 48 }
         }
         camera: camera
-        DirectionalLight { eulerRotation: Qt.vector3d(-48,-35,0); brightness: root.dayMode ? 1.1 : .7; ambientColor: root.dayMode ? "#707d84" : "#425671";castsShadow:root.highQuality && root.distance<120;shadowFactor:55;shadowMapFar:Math.max(30,Math.min(1800,root.distance*3));shadowMapQuality:root.distance<60 ? DirectionalLight.ShadowMapQualityHigh : DirectionalLight.ShadowMapQualityMedium;shadowBias:.025 }
+        DirectionalLight { eulerRotation: Qt.vector3d(-48,-35,0); brightness: root.dayMode ? 1.26 : .7; ambientColor: root.dayMode ? "#637180" : "#425671";castsShadow:root.highQuality && root.distance<120;shadowFactor:55;shadowMapFar:Math.max(30,Math.min(1800,root.distance*3));shadowMapQuality:root.distance<60 ? DirectionalLight.ShadowMapQualityHigh : DirectionalLight.ShadowMapQualityMedium;shadowBias:.025 }
         DirectionalLight { eulerRotation: Qt.vector3d(-30,140,0); brightness: root.dayMode ? .32 : .4;color:root.dayMode ? "#dceafa" : "#8caed0" }
-        Texture {id:rockColor;source:"textures/strata_albedo.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
-        Texture {id:rockNormal;source:"textures/strata_normal.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
-        Texture {id:gravelColor;source:"textures/gravel_albedo.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
-        Texture {id:gravelNormal;source:"textures/gravel_normal.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
+        Texture {id:rockColor;source:"textures/bench61.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
+        Texture {id:rockNormal;source:"textures/bench61_normal.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
+        Texture {id:gravelColor;source:"textures/track61.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
+        Texture {id:gravelNormal;source:"textures/track61_normal.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
         Texture {id:gravelRough;source:"textures/gravel_roughness.png";tilingModeHorizontal:Texture.Repeat;tilingModeVertical:Texture.Repeat;generateMipmaps:true;mipFilter:Texture.Linear}
-        Model { geometry: mineScene.terrainGeometry; materials: PrincipledMaterial { baseColor: "#ffffff";baseColorMap:rockColor;normalMap:root.highQuality ? rockNormal : null;normalStrength:.28;vertexColorsEnabled: true; roughness: .96;specularAmount:.12;cullMode: Material.NoCulling } }
-        Model { geometry: mineScene.roadGeometry; materials: PrincipledMaterial { baseColor: "#ffffff";baseColorMap:gravelColor;normalMap:root.highQuality ? gravelNormal : null;normalStrength:.38;vertexColorsEnabled: true; roughness: .98;roughnessMap:gravelRough;specularAmount:.12;cullMode: Material.NoCulling } }
+        Model { geometry: mineScene.terrainGeometry; materials: PrincipledMaterial { baseColor: "#ffffff";baseColorMap:rockColor;normalMap:root.highQuality ? rockNormal : null;normalStrength:.52;vertexColorsEnabled: true; roughness: .96;specularAmount:.12;cullMode: Material.NoCulling } }
+        Model { geometry: mineScene.roadGeometry; materials: PrincipledMaterial { baseColor: "#ffffff";baseColorMap:gravelColor;normalMap:root.highQuality ? gravelNormal : null;normalStrength:.62;vertexColorsEnabled: true; roughness: .98;roughnessMap:gravelRough;specularAmount:.12;cullMode: Material.NoCulling } }
         Model {geometry:mineScene.detailGeometry;materials:PrincipledMaterial {baseColor:"#ffffff";vertexColorsEnabled:true;roughness:1;cullMode:Material.NoCulling}}
         Model { visible:root.showRoadLines;geometry: mineScene.markingGeometry; materials: PrincipledMaterial { baseColor:"#dfd4b5";roughness:1;cullMode:Material.NoCulling } }
         SwapYard { record: mineScene.swapYard }
@@ -215,7 +221,7 @@ Rectangle {
         }
         Repeater3D {
             model: mineScene.vehicles
-            delegate: HaulTruck { required property var modelData;record:modelData;chosen:mineScene.selectedId===modelData.id;socColors:root.socColors;detailed:root.detailAt(modelData.x,modelData.z) || (root.highQuality && chosen);visible:root.truckShown(modelData.id) }
+            delegate: HaulTruck { required property var modelData;effects:root.effects;record:modelData;chosen:mineScene.selectedId===modelData.id;socColors:root.socColors;detailed:root.detailAt(modelData.x,modelData.z) || (root.highQuality && chosen);visible:root.truckShown(modelData.id) }
         }
         Model {
             visible:mineScene.selectedFacility.id !== undefined
@@ -256,7 +262,7 @@ Rectangle {
             required property var modelData
             property var projected: root.facilityLayout[modelData.id] || {sx:-100,sy:-100,shown:false}
             x:projected.sx;y:projected.sy-19;width:projected.w || 130;height:21;visible:projected.shown && root.distance<mineScene.sceneRadius*1.6
-            Rectangle {anchors.fill:parent;radius:4;color:"#d41c3042";border.color:"#667b87"}
+            Rectangle {anchors.fill:parent;radius:4;color:"#db102b37";border.color:"#667b87"}
             Rectangle {x:5;y:7;width:6;height:6;radius:3;color:parent.modelData.color}
             Text {x:16;anchors.verticalCenter:parent.verticalCenter;text:root.cameraMode==="yard" && parent.modelData.yardSlot!==undefined ?
                     "工位 "+parent.modelData.yardSlot : parent.modelData.label;color:"#ecf0ec";font.pixelSize:10}
@@ -317,14 +323,26 @@ Rectangle {
         function onSelectionChanged() { root.selectedTruck=null;for(let t of mineScene.vehicleSnapshot) if(t.id===mineScene.selectedId)root.selectedTruck=t }
     }
     Rectangle {
-        x:16;y:14;width:300;height:67;radius:8;color:"#df192f46";border.color:"#416381"
-        Text { x:12;y:9;text:"矿区三维运营回放";color:"#e9f1fa";font.pixelSize:16;font.bold:true }
-        Text { x:12;y:34;text:"回放车辆 "+mineScene.fleetSummary.total+"  ·  重载 "+mineScene.fleetSummary.loaded+"  ·  SOC<25% "+mineScene.fleetSummary.low;color:"#a9d6df";font.pixelSize:11 }
-        Text { x:12;y:50;text:root.socColors ? "车身状态带：红 <25% · 黄 <50% · 绿 ≥50%" : "状态带：黄 空载 · 橙 重载　|　编号框显示 SOC";color:"#9fb9cd";font.pixelSize:10 }
+        x:14;y:14;width:291;height:76;radius:7;color:"#ed0d2834";border.color:"#395563"
+        Rectangle {x:0;y:14;width:4;height:48;radius:2;color:"#38d7b7"}
+        Text { x:14;y:9;text:root.cameraMode==="yard" ? "换电场    /    工位总览" : "矿区运行    /    班次回放";color:"#7ce6d1";font.pixelSize:12;font.bold:true }
+        Row {
+            x:14;y:32;spacing:12
+            Repeater {
+                model:[["车辆",mineScene.fleetSummary.total],["重载",mineScene.fleetSummary.loaded],["SOC < 25%",mineScene.fleetSummary.low]]
+                delegate:Row {
+                    required property var modelData
+                    spacing:6
+                    Text {text:parent.modelData[0];font.pixelSize:11;color:"#bdd0d7";y:6}
+                    Text {text:parent.modelData[1];font.pixelSize:18;font.bold:true;color:"#ffffff"}
+                }
+            }
+        }
+        Text {x:14;y:56;text:root.socColors ? "电量    红 <25%     黄 <50%     绿 ≥50%" : "车身标识    黄 · 空载      橙 · 重载";font.pixelSize:11;color:"#a4bbca"}
     }
     Rectangle {
         visible:mineScene.selectedFacility.id !== undefined
-        anchors.right:parent.right;anchors.top:parent.top;anchors.margins:14;width:260;height:mineScene.selectedFacility.full===undefined ? 130 : 158;radius:8;color:"#e0192a3f";border.color:"#486179"
+        anchors.right:parent.right;anchors.top:parent.top;anchors.margins:14;width:260;height:mineScene.selectedFacility.full===undefined ? 130 : 158;radius:8;color:"#ed0d2834";border.color:"#378c91"
         Text { anchors.fill:parent;anchors.margins:14;color:"#e6f1fb";font.pixelSize:13;wrapMode:Text.Wrap
             text: (mineScene.selectedFacility.label || "")+"\n"+(mineScene.selectedFacility.id || "")+"\n当前服务 "+(mineScene.selectedFacility.service || 0)+"  ·  排队 "+(mineScene.selectedFacility.queue || 0)
                   +(mineScene.selectedFacility.full===undefined ? "\n在途车辆 "+(mineScene.selectedFacility.inbound || 0) :
@@ -334,16 +352,26 @@ Rectangle {
         }
     }
     Rectangle {
+        property var unit:root.selectedTruck
+        visible:unit!==null && ["loading","dumping","unloading","swapping"].indexOf(unit.state)>=0
+        anchors.horizontalCenter:parent.horizontalCenter;anchors.bottom:parent.bottom;anchors.bottomMargin:18
+        width:285;height:54;radius:6;color:"#ed0d2834"
+        Text {x:14;y:8;font.pixelSize:13;color:"#e9f8f6";text:parent.unit ? parent.unit.id+"    "+parent.unit.location+"    "+parent.unit.stateLabel+"    "+Math.round(100*(parent.unit.phase || 0))+"%" : ""}
+        Rectangle { x:14;y:34;width:257;height:5;radius:2;color:"#396073"
+            Rectangle {width:parent.width*(root.selectedTruck ? (root.selectedTruck.phase || 0) : 0);height:5;radius:2;color:"#49ddba"}
+        }
+    }
+    Rectangle {
         anchors.left:parent.left;anchors.bottom:parent.bottom;anchors.margins:14;width:300;height:28;radius:5;color:"#d4192a3f"
         Text { anchors.centerIn:parent;text:"左键："+(root.navigationMode==="pan" ? "平移" : "旋转")+"   ·   中/右键：平移   ·   滚轮：缩放";font.pixelSize:11;color:"#c2d7e7" }
     }
     Rectangle {
-        anchors.right:parent.right;anchors.bottom:parent.bottom;anchors.margins:16;width:54;height:54;radius:27;color:"#df192f46";border.color:"#5b7993"
+        anchors.right:parent.right;anchors.bottom:parent.bottom;anchors.margins:16;width:54;height:54;radius:27;color:"#ed0d2834";border.color:"#5b7993"
         Text { anchors.centerIn:parent;text:"N ↑";rotation:-root.yaw;color:"#b9e7ee";font.pixelSize:15;font.bold:true }
     }
     Rectangle {
         visible: root.selectedTruck !== null
-        anchors.right:parent.right;anchors.top:parent.top;anchors.margins:14;width:245;height:126;radius:6;color:"#e0192a3f";border.color:"#486179"
+        anchors.right:parent.right;anchors.top:parent.top;anchors.margins:14;width:245;height:126;radius:6;color:"#ed0d2834";border.color:"#378c91"
         Text { anchors.fill:parent;anchors.margins:12;color:"#e6f1fb";font.pixelSize:13;wrapMode:Text.Wrap
             text: root.selectedTruck ? root.selectedTruck.id+"   SOC "+root.selectedTruck.soc.toFixed(2)+"%\n"+root.selectedTruck.stateLabel
                 +(typeof root.selectedTruck.speed_kmh==="number" ? "  "+root.selectedTruck.speed_kmh.toFixed(1)+" km/h" : "")

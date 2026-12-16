@@ -310,6 +310,8 @@ class TrafficReplay:
                 label = '班末未返场 · ' + label
             margin = f"最近一次退出 SOC 裕度 {certificate['exit']['soc_margin']:.2f} 个百分点" if certificate else '暂无退出证书'
             vehicles.append(dict(id=vid, point=point, height_m=height, heading=heading,
+                phase=(time-service['start_s'])/max(.001,service['end_s']-service['start_s']) if service and state in ('loading','unloading') else 0.,
+                clockSec=time,
                 soc=soc['after_soc'] if soc else 100., state=state, stateLabel=label, location=location,
                 task=f"固定返场点 {home['id']} · {margin}", loaded=loaded, material=vehicle['material'],
                 trafficKind=traffic_kind, single_lane=bool(lane), speed_kmh=speed_kmh,

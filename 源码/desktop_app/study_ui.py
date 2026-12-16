@@ -141,6 +141,11 @@ class StudyWorkspace(QWidget):
         if data['schema'] != 'mine-study-archive.v1':
             raise ValueError('研究归档版本不受支持')
         self.data = data
+        from paper_cost import PAPER_DIR
+        if (PAPER_DIR / 'campaign.json').is_file():
+            from paper_cost_ui import PaperComparison
+            self.paper_cost = PaperComparison(self.window)
+            self.pages.addTab(self.paper_cost,'论文五策略与成本')
         self.build_cycle()
         self.build_traffic()
         self.build_road()

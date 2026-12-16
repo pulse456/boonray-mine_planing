@@ -64,8 +64,9 @@ class LoadPlot(QWidget):
         has_loaded=any(state=='loaded' for state,*_ in self.points)
         rect=QRectF(56,44,self.width()-(93 if has_loaded else 72),self.height()-85)
         painter.setFont(QFont('Microsoft YaHei UI',9))
-        max_load=self.rows[-1]['load_t']
-        bounds=[row[self.key] for row in self.rows]+[value for _,_,_,lower,upper in self.points for value in (lower,upper)]
+        prior=getattr(self,'comparison',[])
+        max_load=max((prior or self.rows)[-1]['load_t'],self.rows[-1]['load_t'])
+        bounds=[row[self.key] for row in self.rows+prior]+[value for _,_,_,lower,upper in self.points for value in (lower,upper)]
         low,high=min(0.,min(bounds)),max(0.,max(bounds))
         high=max(high,low+1.)
         span=high-low
@@ -94,6 +95,9 @@ class LoadPlot(QWidget):
             painter.setPen(QPen(QColor('#98aaba'),1,Qt.PenStyle.DashLine))
             zero=point(0.,0.).y()
             painter.drawLine(QLineF(rect.left(),zero,rect.right(),zero))
+        if prior:
+            painter.setPen(QPen(QColor('#aa661f'),2,Qt.PenStyle.DashLine))
+            painter.drawPolyline(QPolygonF([point(r['load_t'],r[self.key]) for r in prior]))
         painter.setPen(QPen(self.color,2.5))
         painter.drawPolyline(QPolygonF([point(row['load_t'],row[self.key]) for row in self.rows]))
         dot=point(self.marker['load_t'],self.marker[self.key])
@@ -206,6 +210,13 @@ class VehicleConditionsView(QScrollArea):
         map_filters.addWidget(self.review_road)
         map_filters.addWidget(QLabel('地图叠加'))
         map_filters.addWidget(self.gps_layer)
+        self.reference=None
+        self.compare_button=QPushButton('固定参数对照')
+        self.compare_button.clicked.connect(self.freeze_parameters);map_filters.addWidget(self.compare_button)
+        locate=QPushButton('查看道路纵断面')
+        locate.clicked.connect(lambda:self.window.guarded(self.locate_road));map_filters.addWidget(locate)
+        origin=QPushButton('依据与样本')
+        origin.clicked.connect(self.source_info);map_filters.addWidget(origin)
         map_filters.addStretch()
         detail.addLayout(map_filters)
         panel=QHBoxLayout();detail.addLayout(panel)
@@ -231,6 +242,23 @@ class VehicleConditionsView(QScrollArea):
                                    '有足够历史记录时对相应载荷状态进行校准。净电量为负表示净回收。'))
         layout.addStretch()
 
+    def freeze_parameters(self):
+        self.reference=None if self.reference else (self.profile(),self.material.currentData())
+        self.compare_button.setText('清除虚线对照' if self.reference else '固定参数对照')
+        self.refresh_curves()
+
+    def locate_road(self):
+        r=self.chosen_road()
+        if not r:return
+        w=self.window;w.tabs.setCurrentIndex(0)
+        w.load.setCurrentIndex(1 if self.load.value()==0 else 0)
+        w.route_panel.road(r['road'],r['way'])
+        w.route_summary.setText(w.route_summary.text()+' · 使用内置空载/重载库，非本页连续载荷曲线')
+
+    def source_info(self):
+        from PySide6.QtWidgets import QMessageBox
+        if self.chosen_road():
+            QMessageBox.information(self,'道路依据与样本','\n\n'.join([self.road_note.text(),self.road_note.toolTip(),self.observation.text(),self.observation.toolTip(),self.measured.text()]))
     def select_review_road(self,*_):
         key=self.review_road.currentData()
         if self.loading or key is None:
@@ -304,6 +332,7 @@ class VehicleConditionsView(QScrollArea):
         identity=(project.file,project.current_revision)
         if self.identity==identity:
             return
+        self.reference=None;self.compare_button.setText('固定参数对照')
         self.loading=True
         try:
             if not self.identity or self.identity[0]!=identity[0]:
@@ -402,6 +431,12 @@ class VehicleConditionsView(QScrollArea):
             else:
                 note+='，SOC 样本不足'
             observations.append(note)
+        prior=[]
+        if self.reference:
+            ref,material=self.reference
+            prior=[estimate(road,ref,effective_payload(ref,material)*i/40) for i in range(41)]
+            self.compare_button.setToolTip('棕色虚线为固定参数，按相同道路与吨位轴展示。'+str(ref))
+        self.speed.comparison=prior;self.energy.comparison=prior
         self.speed.show_curve(curve,marker,speeds)
         self.energy.show_curve(curve,marker,energies)
         self.speed.setToolTip('实车方点和菱点为速度中位数，竖线为四分位区间。')

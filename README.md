@@ -1,10 +1,39 @@
-# 矿山运营决策工作台 V5.4.0
+# 矿山运营决策工作台 V6.2.1
+
+main 分支提供 V6.2.1 源码。Windows 预编译附件保留在 V5.4.0。使用新版请在独立目录中执行以下步骤。
+
+## 运行 V6.2.1
+
+在 Windows x64 安装 Git、GitHub CLI 和 Python 3.12，打开 PowerShell。
+
+    gh auth login
+    git clone https://github.com/pulse456/boonray-mine_planing.git D:\Mine621
+    cd D:\Mine621
+    py -3.12 -X utf8 .\tools\fetch_release_assets.py --only desktop-assets offline-dev projects
+    .\安装开发环境.cmd
+    .\启动源码调试.cmd
+
+沿用 V5.4.0 的基础资产和示例项目。查看原工作台归档可另取 --only workbench-runs。新增论文五策略对照班次与论文表格未随本次源码发布，缺少该归档时相应面板隐藏。运行“构建Windows版.cmd”可在“工作台\开发构建”生成 V6.2.1 程序。
+
+## 车速曲线
+
+在“矿场与路线”查询路线后，打开纵断面。勾选“动力平滑”查看估速，取消勾选还原区间均速。左轴选择“空重车速”可比较同一路线两种载荷。在“作业复盘”选装载或卸料，打开“本趟运输”查看起步、停车和等待。
+
+![路线纵断面](docs/v621/route.png)
+
+[原始均速](docs/v621/raw.png) · [空重载车速](docs/v621/load.png) · [本趟运输](docs/v621/trip.png) · [读图说明](docs/v621/guide.txt)
+
+估速按三次 B 样条核平滑，结合坡度、质量、功率、滚动阻力和空气阻力限制加减速。曲线与归档时刻对齐，仅供显示，积分里程可能与记录有差异。用时、SOC、能耗及费用仍取原记录。数值检查可运行以下命令。
+
+    .\.venv\Scripts\python.exe .\源码\desktop_app\check_speed_trace.py
+
+## 历史版本 V5.4.0
 
 面向纯电动矿卡露天矿运输运营的 Windows 工作台。V5.4.0 包含道路与设施编辑，百车运营方案及资源矩阵，二维与三维回放，实车 GPS/SOC 对照，以及五类工况和按载重显示的车速、净电量曲线。
 
 ## 获取运行版
 
-本仓库为私有仓库。需要有访问权限的 GitHub 账号、GitHub CLI 和 Windows x64 Python 3.12 来取得数据。请把仓库克隆到 D 盘短路径。下载完成后，Windows 运行版可离线启动。
+使用 GitHub CLI 和 Windows x64 Python 3.12 获取历史版本数据。请把仓库克隆到 D 盘短路径。下载完成后，Windows 运行版可离线启动。
 
     gh auth login
     git clone --branch v5.4.0 https://github.com/pulse456/boonray-mine_planing.git D:\MineWorkbench
@@ -45,7 +74,7 @@ Python 安装程序和固定哈希的离线依赖在 offline-dev 附件内。机
 
 在开发配置下，源码/desktop_app 的构建命令可重复生成 Windows 程序，构建产物默认输出到 工作台/开发构建。包内仅为移机调整了工作台与冻结档案的路径解析。旧主分支内容保留在历史提交和 pre-v5.4.0-legacy 标签。
 
-原始轨迹含实车位置和矿区资料。仓库维持私有，需按项目授权共享。
+原始轨迹含实车位置和矿区资料。请按项目授权使用，注意数据保护。
 
 
 核查原项目、工作台 696 条回放和论文冻结文件，可在取得开发材料并安装依赖后运行：

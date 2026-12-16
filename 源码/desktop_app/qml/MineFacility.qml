@@ -11,9 +11,31 @@ Node {
     scale:record.yardSlot!==undefined ? Qt.vector3d(.115,.17,.11) :
           record.kind==="swap_station" ? Qt.vector3d(.18,.24,.16) : Qt.vector3d(.30,.30,.30)
     opacity:record.active ? 1 : .25
+    Model {
+        visible: facility.shovel || facility.record.kind==="spoil_dump"
+        geometry: facility.record.kind==="coal_shovel" ? mineScene.coalGeometry : mineScene.spoilGeometry
+        materials: PrincipledMaterial { vertexColorsEnabled:true; roughness:1; cullMode:Material.NoCulling }
+    }
+    Repeater3D {
+        model:facility.record.kind==="coal_unload" && facility.detailed ? 1 : 0
+        delegate:Node {
+            Model {source:"#Cube";position:Qt.vector3d(0,2.4,-6);scale:Qt.vector3d(.019,.004,.085);eulerRotation.x:10;materials:m.darkMetal}
+            Repeater3D {model:[-1,1];delegate:Node {
+                required property real modelData
+                property real side:modelData*.97
+                StructuralBeam {a:Qt.vector3d(side,1.8,-10);b:Qt.vector3d(side,3.3,-2);thickness:.18;paint:"#355462"}
+                StructuralBeam {a:Qt.vector3d(side,2.5,-10);b:Qt.vector3d(side,4,-2);thickness:.085;paint:"#eaba48"}
+                Repeater3D {model:5;delegate:Node {
+                    required property int index
+                    x:parent.side; z:-10+index*2
+                    StructuralBeam {a:Qt.vector3d(0,0,0);b:Qt.vector3d(0,2.5+index*.375,0);thickness:.12;paint:"#53707c"}
+                }}
+            }}
+        }
+    }
     IndustrialMaterials {id:m;bodyColor:facility.record.kind==="coal_unload" ? "#919a99" : "#b99e62"}
     Model {visible:!facility.detailed && (facility.shovel || facility.record.kind==="swap_station");geometry:facility.shovel ? equipmentMeshes.shovelLod : equipmentMeshes.stationLod;materials:PrincipledMaterial {baseColor:"#ffffff";vertexColorsEnabled:true;roughness:.87}pickable:true;property string facilityId:facility.record.id}
-    Repeater3D {model:facility.shovel && facility.detailed ? 1 : 0;delegate:ElectricShovel {facilityId:facility.record.id;detailed:facility.detailed}}
+    Repeater3D {model:facility.shovel && facility.detailed ? 1 : 0;delegate:ElectricShovel {coal:facility.record.kind==="coal_shovel";progress:mineScene.workPhase[facility.record.id] ?? -1;facilityId:facility.record.id;detailed:facility.detailed}}
     Repeater3D {model:facility.record.kind==="swap_station" && facility.detailed ? 1 : 0;delegate:SwapStation {facilityId:facility.record.id}}
     Node {
         visible:facility.record.kind==="coal_unload"

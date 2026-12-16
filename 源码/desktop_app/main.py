@@ -48,6 +48,7 @@ def main():
     automated=automated or '--verify-vehicle-conditions' in sys.argv
     automated=automated or '--verify-shovel-yard' in sys.argv
     automated=automated or '--verify-rerun-matrix' in sys.argv
+    automated=automated or '--verify-paper-cost' in sys.argv
     if not automated:
         from desktop_instance import DesktopInstance
         instance=DesktopInstance(app);app.desktop_instance=instance
@@ -87,6 +88,12 @@ def main():
     if '--current-mine' in sys.argv:window.tabs.setCurrentIndex(3);window.replay_mode.setCurrentIndex(1)
     if '--history-demo' in sys.argv:window.guarded(window.history_compare.load_demo)
     if '--history-batch-demo' in sys.argv:window.guarded(window.history_compare.load_batch)
+    if '--verify-paper-cost' in sys.argv:
+        from paper_cost_acceptance import verify_ui
+        from PySide6.QtCore import QTimer
+        target=Path(sys.argv[sys.argv.index('--verify-paper-cost')+1])
+        window.show();QTimer.singleShot(700,lambda:verify_ui(window,app,target))
+        return app.exec()
     if '--verify-rerun-matrix' in sys.argv:
         from rerun_matrix_acceptance import verify
         from PySide6.QtCore import QTimer

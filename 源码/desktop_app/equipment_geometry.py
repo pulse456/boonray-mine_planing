@@ -158,7 +158,7 @@ def truck_body(detailed):
     for z in TRUCK_AXLES:
         b.box((4.04,.30,.35),(0,1.02,z))
     b.color=ivory
-    b.add(bed(),(.91,1.19,1.29),(0,.08,-.02))
+
     b.extrude([(2.10,2.95),(2.10,4.55),(2.55,4.94),(4.03,4.94),(4.49,4.23),(4.49,2.95)],-2.23,-.36,axis=0)
     b.box((2.45,1.3,2.08),(.93,2.6,3.65))
     b.box((4.57,.18,1.45),(0,2.09,3.65))
@@ -270,13 +270,14 @@ def station_body(detailed):
 class EquipmentLibrary(QObject):
     def __init__(self,parent=None):
         super().__init__(parent);self.items={};self.stats={}
-        builders=[('box',chamfer_box),('crawler',track),('load',load),('bucket',bucket),('ring',ring),
+        builders=[('tipBox',bed),('box',chamfer_box),('crawler',track),('load',load),('bucket',bucket),('ring',ring),
                   ('truckLod',lambda:truck_body(False)),('truckDetail',lambda:truck_body(True)),('shovelLod',shovel_lod),
                   ('stationLod',lambda:station_body(False)),('stationDetail',lambda:station_body(True))]
         for name,fn in builders:
             g=Geometry(fn(),self);self.items[name]=g;self.stats[name]=g.triangles
     box=Property(QObject,lambda s:s.items['box'],constant=True)
     crawler=Property(QObject,lambda s:s.items['crawler'],constant=True)
+    tipBox=Property(QObject,lambda s:s.items['tipBox'],constant=True)
     load=Property(QObject,lambda s:s.items['load'],constant=True)
     bucket=Property(QObject,lambda s:s.items['bucket'],constant=True)
     ring=Property(QObject,lambda s:s.items['ring'],constant=True)

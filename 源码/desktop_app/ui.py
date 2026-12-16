@@ -392,6 +392,8 @@ class MainWindow(QMainWindow):
         fit=QPushButton('全图');fit.clicked.connect(lambda:self.map.fit());row.addWidget(fit);layout.addLayout(row)
         self.route_summary=QLabel('车型：电牛145 / 800 kWh。请选择设施查询路线。');self.route_summary.setWordWrap(True);layout.addWidget(self.route_summary)
         self.map=MapView();self.map.selected.connect(self.show_details);layout.addWidget(self.map,1)
+        from route_lens import RoutePanel
+        self.route_panel=RoutePanel(self,layout,row)
         legend=QLabel('　'.join(f'<span style="color:{color}">●</span> {KINDS[kind]}' for kind,color in COLORS.items())+'　橙色：查询路线　青色：减速会车　金色：单车道');legend.setWordWrap(True);legend.setStyleSheet('color:#5b6f82;font-size:9pt');layout.addWidget(legend)
         note=QLabel('地图支持缩放、拖动和对象查询。扩展道路参数含迁移估计，高程为情景值；SOC与当前容量换算电量分开保存。');note.setWordWrap(True);layout.addWidget(note)
         self.tabs.addTab(panel,'矿场与路线')
@@ -520,7 +522,12 @@ class MainWindow(QMainWindow):
         splitter=QSplitter(Qt.Orientation.Horizontal);layout.addWidget(splitter,1)
         left=QWidget();ll=QVBoxLayout(left);self.result_status=QLabel('运行完成后显示结果');self.result_status.setWordWrap(True);ll.addWidget(self.result_status)
         self.result_table=table(['指标','数值']);ll.addWidget(self.result_table);splitter.addWidget(left)
-        right=QWidget();rl=QVBoxLayout(right);cost_group=QGroupBox('费用参数与目标（可留空）');form=QFormLayout(cost_group);self.costs={}
+        right=QWidget();rl=QVBoxLayout(right)
+        self.detailed_cost_button=QPushButton('固定与可变费用（论文口径）')
+        self.detailed_cost_button.setProperty('primary',True)
+        self.detailed_cost_button.clicked.connect(lambda:self.guarded(self.show_detailed_cost))
+        rl.addWidget(self.detailed_cost_button)
+        cost_group=QGroupBox('简式费用与运量目标（可留空）');form=QFormLayout(cost_group);self.costs={}
         for key,label in [('energy_price_per_kwh','电价 / kWh'),('vehicle_fee_per_hour','车辆费 / 车·h'),('shovel_fee_per_hour','电铲费 / 台·h'),
                           ('station_fee_per_hour','站点费 / 站·h'),('turnover_slot_fee_per_hour','周转名额费 / 名额·h'),
                           ('swap_service_fee_per_event','换电服务费 / 次'),('maintenance_fee_per_km','维护费 / km')]:
@@ -542,6 +549,12 @@ class MainWindow(QMainWindow):
         self.tyre_summary=QLabel();self.tyre_summary.setWordWrap(True);layout.addWidget(self.tyre_summary)
         self.tyre_group.hide();self.tyre_summary.hide()
         self.tabs.addTab(panel,'结果与费用')
+
+    def show_detailed_cost(self):
+        if not self.result:
+            raise ValueError('请先选择已经保存的班次')
+        from paper_cost_ui import CostDialog
+        CostDialog(self,self.project,self.result).exec()
 
     def build_replay(self):
         panel=QWidget();layout=QVBoxLayout(panel);layout.setContentsMargins(14,14,14,14)
@@ -569,6 +582,17 @@ class MainWindow(QMainWindow):
         split=QSplitter(Qt.Orientation.Vertical);layout.addWidget(split,1);self.replay_map=MapView();self.replay_map.selected.connect(self.show_details)
         from view3d import Mine3DView
         self.replay_3d=Mine3DView();self.replay_3d.setMinimumHeight(330);self.replay_3d.selected.connect(self.show_details);self.replay_3d.focusRequested.connect(self.toggle_3d_focus)
+        from work_review import WorkReview
+        self.work_review=WorkReview(self)
+        self.replay_3d.layout().insertWidget(1,self.work_review)
+        self.review_toggle=QPushButton('作业复盘')
+        self.review_toggle.setCheckable(True)
+        self.review_toggle.toggled.connect(self.work_review.setVisible)
+        self.review_toggle.toggled.connect(lambda b:None if b else self.work_review.loop.setChecked(False))
+        self.review_toggle.clicked.connect(lambda b:self.work_review.sync() if b else None)
+        self.replay_3d.layout().itemAt(0).layout().insertWidget(2,self.review_toggle)
+        from route_lens import setup_review
+        setup_review(self)
         self.replay_views=QTabWidget();self.replay_views.addTab(self.replay_3d,'三维矿区');self.replay_views.addTab(self.replay_map,'二维回放');split.addWidget(self.replay_views)
         self.history_compare=HistoryComparison(self,MapView,table,fill)
         self.history_tab=self.replay_views.addTab(self.history_compare,'实车与仿真对照')
@@ -700,6 +724,7 @@ class MainWindow(QMainWindow):
         archive_view=self.rerun_replay and self.tabs.currentIndex()==3
         for key in ['audit','export']:self.actions[key].setEnabled(self.result is not None and not busy and not archive_view)
         self.actions['cancel'].setEnabled(busy)
+        self.detailed_cost_button.setEnabled(self.result is not None and not busy and not archive_view)
         if hasattr(self,'editor'):self.editor.setEnabled(self.project is not None and not busy)
         if hasattr(self,'product'):
             self.tabs.widget(1).setEnabled(self.project is not None and not busy)
@@ -732,7 +757,7 @@ class MainWindow(QMainWindow):
         self.project_lock=new_lock;self.project=new_project;p=self.project
         self.reload_model()
         self.setWindowTitle(p.meta['name']+f' — 矿山运营决策工作台 V{APP_VERSION}');self.project_title.setText(CASE_NAMES[p.meta['case']]+'模板 · 矿场地图与路线需求')
-        self.map.load(self.mine);self.replay_map.load(self.mine);self.replay_3d.load(self.mine);self.replay_3d.scene.set_resources(p.meta.get('scenario',{}));self.update_tree()
+        self.route_panel.reset();self.map.load(self.mine);self.replay_map.load(self.mine);self.replay_3d.load(self.mine);self.replay_3d.scene.set_resources(p.meta.get('scenario',{}));self.update_tree()
         for combo in [self.from_id,self.to_id]:
             combo.clear()
             for f in self.mine['facilities']:combo.addItem(f['label']+' / '+f['id'],f['id'])
@@ -756,7 +781,7 @@ class MainWindow(QMainWindow):
     def reload_model(self):
         p=self.project;self.mine=read(p.model_dir()/'mine.json')
         self.query_lookup={r['segment_id']:r for r in read(p.model_dir()/'query_joint_shrinkage_100.json')['rows'] if r['truck_type']=='dn145' and r['direction']=='ab' and r['payload_state']=='loaded'}
-        self.map.load(self.mine)
+        self.route_panel.reset();self.map.load(self.mine)
         for combo in [self.from_id,self.to_id]:
             current=combo.currentData();combo.clear()
             for f in self.mine['facilities']:combo.addItem(f['label']+' / '+f['id'],f['id'])
@@ -775,6 +800,8 @@ class MainWindow(QMainWindow):
 
     def query_route(self):
         if not self.project:raise ValueError('请先打开项目')
+        if self.process:raise ValueError('请等待当前查询完成')
+        self.last_payload=self.load.currentData()
         self.submit('route',{'from_id':self.from_id.currentData(),'to_id':self.to_id.currentData(),'payload_state':self.load.currentData()})
 
     def run_scenario(self):
@@ -822,7 +849,7 @@ class MainWindow(QMainWindow):
             self.progress.setValue(100)
             if j['kind']=='route':
                 r=read(self.project.root/j['output']);self.map.path(r['points']);self.route_summary.setText(f'距离 {r["distance_km"]:.3f} km　移动时间 {r["travel_time_min"]:.2f} min　SOC需求 {r["soc_delta_pct"]:.3f} 个百分点　800 kWh容量换算 {r["equivalent_energy_kwh_assumed"]:.2f} kWh')
-                self.show_details(r);self.tabs.setCurrentIndex(0)
+                self.show_details(r);self.tabs.setCurrentIndex(0);self.guarded(lambda:self.route_panel.result(r))
             elif j['kind']=='run':
                 self.project.meta=read(self.project.file)
                 if self.product.current_row is None:self.refresh_results();self.tabs.setCurrentIndex(2)
@@ -998,7 +1025,15 @@ class MainWindow(QMainWindow):
         audit='通过' if result['audit']['passed'] else '未通过'
         archive_info=(f'工作台重跑归档 · {result["display_method"]} · 种子 {result["parameters"]["seed"]}'
                       f' · 已保存审计：{audit}。') if self.rerun_replay else ''
+        self.review_toggle.setChecked(False)
+        self.review_toggle.setEnabled(True)
+        self.review_data=data
+        from route_lens import prefs
+        import hashlib
+        self.review_key=str(result.get('replay_sha256') or result.get('run_id') or hashlib.sha256(str(result).encode()).hexdigest())+'_'+str(result.get('mine_revision',0))
+        self.review_saved.setText('书签 ('+str(len(prefs(self).get('marks',{}).get(self.review_key,[])))+')')
         if result.get('engine')==VERSION:
+            self.work_review.load((r['start_s'],r['end_s'],r['kind'],r['vehicle'],r['resource']) for r in data['services'])
             from traffic_replay import TrafficReplay
             self.traffic_replay=TrafficReplay(data,replay_mine);self.replay={'research':True}
             self.replay_map.load(replay_mine);self.replay_3d.load(replay_mine);self.replay_3d.scene.set_resources(result['parameters'])
@@ -1009,6 +1044,7 @@ class MainWindow(QMainWindow):
         log=data.get('log',data)
         for row in log.get('trace_segments',[]):
             if 'path_catalog_ref' in row:row.update(data['catalog'][row['path_catalog_ref']])
+        self.work_review.load((r['start']*60,r['end']*60,r['state'],r['truck_id'],r.get('to')) for r in log['trace_segments'])
         self.replay=log;self.by_truck={}
         for row in log['trace_segments']:self.by_truck.setdefault(str(row['truck_id']),[]).append(row)
         self.return_times={str(e['truck_id']):e['time'] for e in log.get('return_events',[])}
@@ -1027,6 +1063,7 @@ class MainWindow(QMainWindow):
         self.audit_summary.setText(archive_info or '保存审计：'+audit+'。可点击“独立审计”重新核查同一执行记录。')
 
     def clear_replay_lists(self):
+        self.review_toggle.setChecked(False);self.review_toggle.setEnabled(False)
         self.bottleneck_button.setEnabled(False)
         self.vehicle_table.setRowCount(0);self.wait_model.set_events([])
         if self.replay_views.currentIndex()==self.history_tab:self.replay_views.setCurrentIndex(0)
@@ -1062,9 +1099,12 @@ class MainWindow(QMainWindow):
         now=time.monotonic();elapsed=now-self.play_last;self.play_last=now
         lower,upper=self.replay_bounds()
         self.play_head=min(upper/6,self.play_head+elapsed*self.speed.currentData()/6)
+        clip=self.work_review.clip()
+        if clip and self.work_review.loop.isChecked() and not clip[0]<=self.play_head*6<clip[1]:
+            self.play_head=clip[0]/6
         done=self.play_head>=upper/6
         value=self.slider.maximum() if done else int(self.play_head)
-        if done or value!=int(self.replay_time_s/6):
+        if done or value!=int(self.replay_time_s/6) or self.replay_views.currentIndex()==0:
             self.slider.blockSignals(True);self.slider.setValue(value);self.slider.blockSignals(False)
             self.render_replay_at(upper if done else max(lower,self.play_head*6))
         if done:self.play_timer.stop();self.play_button.setText('播放')
@@ -1081,6 +1121,9 @@ class MainWindow(QMainWindow):
     def render_replay_at(self,time_s):
         if not self.replay or self.replay_mode.currentIndex()==1:return
         self.replay_time_s=time_s
+        if self.work_review.isVisible() and not self.work_review.loop.isChecked():
+            e=self.work_review.clip()
+            if not e or not e[0]<=time_s<e[1]:self.work_review.sync()
         now=time_s/60;self.replay_clock.setText(replay_clock(time_s));vehicles=[];facilities={f['id']:f for f in self.replay_map.mine['facilities']}
         shovel_positions=self.replay_3d.scene.update_shovels(now)
         self.replay_map.move_shovels(shovel_positions)
@@ -1141,7 +1184,7 @@ class MainWindow(QMainWindow):
             if returned:state='parked'
             vehicles.append(dict(id=str(tid),point=point,heading=heading,soc=soc,state=state,stateLabel=STATE_NAMES.get(state,state),task=task,location=location,
                                  loaded=bool(tr and tr['state'] in {'loaded_haul','unloading','queue_dump','dumping','queue_unload'}),
-                                 material=(tr or {}).get('material',''),returned=returned,_trace=tr))
+                                 phase=fraction if tr else 0.,clockSec=time_s,material=(tr or {}).get('material',''),returned=returned,_trace=tr))
         self.show_replay_fleet(vehicles)
 
     def show_replay_fleet(self,vehicles):

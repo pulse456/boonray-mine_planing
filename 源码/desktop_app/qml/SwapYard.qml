@@ -68,4 +68,31 @@ Node {
     Surface { span: 1.0; depth: .68; height: .53; x: 7.0; z: 3.13; y: .30; tint: "#d8d6bf" }
     Surface { span: 1.10; depth: .79; height: .10; x: 7.0; z: 3.13; y: .59; tint: "#345366" }
     Surface { span: .61; depth: .02; height: .20; x: 7.0; z: 3.48; y: .38; tint: "#597988" }
+
+    Surface { span:15.12; depth:1.3; z:-4.27; height:.3; y:-.082; tint:"#727e80" }
+    Repeater3D {
+        model:yard.visible ? 5 : 0
+        delegate:Node {
+            required property int index
+            x:-5.6+index*2.8; z:-4.25
+            Surface {span:2.52;depth:.88;height:.13;y:.14;tint:"#bdbbb1"}
+            Surface {span:2.3;depth:.68;height:.68;y:.52;tint:"#234556"}
+            Surface {span:2.42;depth:.78;height:.08;y:.90;tint:"#a7bbc0"}
+            Surface {span:2.3;depth:.04;height:.07;y:.79;z:.35;tint:"#37cab7"}
+            Repeater3D {model:6;delegate:Node {
+                required property int index
+                x:-.93+index*.37
+                Surface {span:.32;depth:.042;height:.48;y:.47;z:.35;tint:"#c4cfd1"}
+                Surface {span:.19;depth:.02;height:.10;y:.57;z:.38;tint:"#42545c"}
+            }}
+            Surface {span:.06;depth:.06;height:1.95;y:1.02;x:-1.25;tint:"#415363"}
+            Surface {span:.42;depth:.22;height:.09;y:2;x:-1.25;tint:"#e7ebea"}
+        }
+    }
+    Repeater3D { model:yard.visible ? 6 : 0; delegate: Node {
+        required property int index
+        x:-7+index*2.8
+        Surface {span:.73;depth:1.62;height:.1;z:.24;y:.13;tint:"#dbad42"}
+        Repeater3D {model:6;delegate:Surface {required property int index;span:.66;depth:.115;height:.018;y:.19;z:-.38+index*.25;eulerRotation.y:-13;tint:"#343c42"}}
+    }}
 }

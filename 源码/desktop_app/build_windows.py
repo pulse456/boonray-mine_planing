@@ -14,7 +14,7 @@ NAME='矿山运营决策工作台_V'+APP_VERSION.replace('.','_')
 
 def main():
     DEST.mkdir(parents=True,exist_ok=True)
-    code_files=['core.py','worker.py','worker_io.py','model_runtime.py','mine_editor.py','ui.py','editor_ui.py','main.py','locations.py','view3d.py','terrain_model.py','terrain_patch.py','desktop_instance.py','startup_acceptance.py','update_acceptance.py','interaction_acceptance.py','qml/MineScene.qml','qml/HaulTruck.qml','qml/MineFacility.qml','acceptance3d.py','assets/render/local_fill_20261106.json']
+    code_files=['speed_trace.py','lens_check.py','route_lens.py','replay_film.py','work_review.py','core.py','worker.py','worker_io.py','model_runtime.py','mine_editor.py','ui.py','editor_ui.py','main.py','locations.py','view3d.py','terrain_model.py','terrain_patch.py','desktop_instance.py','startup_acceptance.py','update_acceptance.py','interaction_acceptance.py','qml/MineScene.qml','qml/HaulTruck.qml','qml/MineFacility.qml','acceptance3d.py','assets/render/local_fill_20261106.json']
     code_files+=['operations.py','product_ui.py','data_intake.py','product_acceptance.py','product_runtime_acceptance.py']
     code_files+=['operations_insights.py','operations_insights_acceptance.py','bottlenecks.py','research_matrix.py']
     code_files+=['operations_charts.py','operations_charts_acceptance.py','build_recovery_archive.py']
@@ -22,6 +22,8 @@ def main():
     code_files+=['vehicle_load.py','vehicle_conditions.py','vehicle_conditions_ui.py','vehicle_conditions_acceptance.py',
                  'vehicle_curve_calibration.py','assets/vehicle_curve_evidence.json']
     code_files+=['assets/vehicle_road_evidence.json','assets/vehicle_grade_overlap.json','assets/车辆与工况数据说明.md']
+    code_files+=['paper_cost.py','paper_cost_ui.py','paper_cost_acceptance.py',
+                 'assets/paper_cost_settings.json','assets/paper_cost_default.json']
     code_files+=['vehicle_grade_trace_ui.py','assets/vehicle_grade_trace_view.json']
     code_files+=['shovel_mobility.py','shovel_runtime.py','swap_yard.py','qml/SwapYard.qml','shovel_yard_acceptance.py']
     code_files+=['resource_decision.py','resource_detail_ui.py','resource_decision_acceptance.py','enrich_resource_archive.py']

@@ -1,0 +1,77 @@
+{
+  "valuation_scope": "固定车队与矿场下的币值情景测算；无现场发票或合同；单位为人民币；各班次单位费用等权平均",
+  "scenarios": {
+    "base": {
+      "shifts_per_year": 330,
+      "electricity_cny_kwh": 0.5,
+      "charge_efficiency": 0.9,
+      "body_asset_cny": 2000000,
+      "body_years": 5,
+      "asset_residual_fraction": 0.05,
+      "battery_rent_cny_pack_month": 12000,
+      "shovel_asset_cny": 18850000,
+      "shovel_years": 15,
+      "shovel_standing_cny_h": 60,
+      "shovel_active_kw": 350,
+      "shovel_idle_kw": 50,
+      "station_asset_cny": 5000000,
+      "station_years": 10,
+      "station_standing_cny_h": 70,
+      "station_capacity_kva": 4000,
+      "capacity_cny_kva_month": 20,
+      "tyre_price_cny": 10000,
+      "tyre_life_h": 4000,
+      "tyre_ref_kmh": 20,
+      "tyre_load_exponent": 2,
+      "tyre_grade_coefficient": 0.25,
+      "tyre_grade_reference_pct": 8,
+      "empty_front_share": 0.4,
+      "front_tyres": 2,
+      "rear_tyres": 8,
+      "front_rated_t": 35,
+      "rear_rated_t": 110,
+      "truck_empty_t": 58,
+      "payload_t": 87,
+      "non_tyre_maintenance_cny_km": 1.2
+    },
+    "low_variable": {
+      "electricity_cny_kwh": 0.4,
+      "charge_efficiency": 0.95,
+      "shovel_active_kw": 250,
+      "shovel_idle_kw": 30,
+      "tyre_price_cny": 8000,
+      "tyre_life_h": 6000,
+      "non_tyre_maintenance_cny_km": 0.8
+    },
+    "high_variable": {
+      "electricity_cny_kwh": 0.65,
+      "charge_efficiency": 0.85,
+      "shovel_active_kw": 500,
+      "shovel_idle_kw": 80,
+      "tyre_price_cny": 13000,
+      "tyre_life_h": 3000,
+      "non_tyre_maintenance_cny_km": 1.8
+    },
+    "low_fixed": {
+      "fixed_multiplier": 0.75
+    },
+    "high_fixed": {
+      "fixed_multiplier": 1.25
+    }
+  },
+  "sources": {
+    "tariff": "https://energydc.cn/policy/xinjiang/2026-03/e31262ea-14a1-11f1-8295-46a1f660a16e",
+    "tariffDec": "https://www.nengy.net/data-price.html",
+    "capacity": "https://www.linxiaxian.gov.cn/cms_files/filemanager/596217644/attach/20268/1b74621c72bc48cf9861e7122fe9aa65.pdf?fileName=1.%E7%9C%81%E7%BA%A7%E7%94%B5%E7%BD%91%E8%BE%93%E9%85%8D%E7%94%B5%E4%BB%B7%E8%A1%A8.pdf#page=34",
+    "truck": "https://static.cninfo.com.cn/finalpage/2026-06-17/1225373574.PDF#page=12",
+    "truckLife": "https://epjournal.csee.org.cn/rc-pub/front/front-article/download/120008482/lowqualitypdf/%E7%BA%AF%E7%94%B5%E5%8A%A8%E7%9F%BF%E7%94%A8%E5%8D%A1%E8%BD%A6%E5%9C%A8%E9%AB%98%E6%B5%B7%E6%8B%94%E9%9C%B2%E5%A4%A9%E7%9F%BF%E5%B1%B1%E5%BC%80%E9%87%87%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8.pdf#page=2",
+    "boonray": "https://en.boonray.com/p/zccp.html",
+    "battery": "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/",
+    "efficiency": "https://www.sciencedirect.com/science/article/pii/S0959652626018871/pdf#page=10",
+    "shovel": "https://xuebao.neu.edu.cn/natural/article/html/2018-1-123.htm",
+    "station": "https://stock.stockstar.com/RB2026083000005776.shtml",
+    "tyre": "https://www.volza.com/p/otr-tires/import-data/imports-in-vietnam/origin-china/",
+    "life": "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202403/RAS_202403_1516507B3D160F41DB49F599268AB13CE18D3D.pdf#page=56",
+    "distance": "https://www.emtxb.com/cn/article/doi/10.13225/j.cnki.jccs.2025.0224"
+  }
+}
