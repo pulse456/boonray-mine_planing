@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "request_id": "REQ01",
+  "mode": "review",
+  "priorities": [
+    {
+      "candidate": "C1",
+      "evidence": [
+        "E9",
+        "E3",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "test": "check_arrivals",
+      "option": "inspect_only",
+      "gaps": [
+        "no_calendar",
+        "no_peer"
+      ]
+    },
+    {
+      "candidate": "C2",
+      "evidence": [
+        "E10",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "test": "check_arrivals",
+      "option": "stagger",
+      "gaps": [
+        "no_candidate",
+        "no_peer"
+      ]
+    }
+  ],
+  "gaps": [
+    "no_target",
+    "no_cost",
+    "no_pair"
+  ]
+}

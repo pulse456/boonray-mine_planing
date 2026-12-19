@@ -1,0 +1,314 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "focus": {
+      "type": "string",
+      "enum": [
+        "tasks",
+        "shift",
+        "vehicle",
+        "facility",
+        "compare"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "audit": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "paired": {
+      "type": "string",
+      "enum": [
+        "compatible",
+        "incompatible",
+        "none"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "kpi",
+              "replay",
+              "derived",
+              "cost",
+              "paired",
+              "audit"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "run": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "vehicle": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "task": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facility": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "start_s": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "end_s": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "run",
+              "vehicle",
+              "task",
+              "facility",
+              "start_s",
+              "end_s"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "metric",
+          "value",
+          "unit",
+          "source",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 180
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "loader_wave",
+              "dump_wave",
+              "road_delay",
+              "empty_detour",
+              "swap_queue",
+              "late_swap",
+              "early_return",
+              "dispatch_hold",
+              "haul_slow",
+              "cost_gap",
+              "safety"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 16
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "check_arrivals",
+                "check_dump",
+                "check_road",
+                "check_routes",
+                "check_inventory",
+                "check_next_cycle",
+                "check_exit",
+                "check_gate",
+                "check_speed",
+                "check_fees",
+                "check_audit"
+              ]
+            },
+            "maxItems": 4
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "stagger",
+                "compare_loader",
+                "compare_dump",
+                "compare_path",
+                "compare_swap",
+                "compare_release",
+                "review_cost",
+                "inspect_only"
+              ]
+            },
+            "maxItems": 5
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_peer",
+                "no_task",
+                "no_calendar",
+                "no_candidate",
+                "no_cost",
+                "no_target",
+                "no_pair",
+                "no_soc",
+                "missing_replay",
+                "audit_issue",
+                "incompatible",
+                "incomplete"
+              ]
+            },
+            "maxItems": 12
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "facts",
+          "tests",
+          "options",
+          "gaps",
+          "rank"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 30
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "no_peer",
+          "no_task",
+          "no_calendar",
+          "no_candidate",
+          "no_cost",
+          "no_target",
+          "no_pair",
+          "no_soc",
+          "missing_replay",
+          "audit_issue",
+          "incompatible",
+          "incomplete"
+        ]
+      },
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "version",
+    "request_id",
+    "focus",
+    "question",
+    "audit",
+    "paired",
+    "facts",
+    "candidates",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

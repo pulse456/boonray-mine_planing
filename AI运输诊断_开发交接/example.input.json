@@ -1,0 +1,271 @@
+{
+  "version": "1.0",
+  "request_id": "REQ01",
+  "focus": "shift",
+  "question": "想增加总运量，先看哪里？再给一趟值得复盘的运输。",
+  "audit": "pass",
+  "paired": "none",
+  "facts": [
+    {
+      "id": "E1",
+      "metric": "total_t",
+      "value": 179046,
+      "unit": "t",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E2",
+      "metric": "load_wait",
+      "value": 20305.212,
+      "unit": "truck_min",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E3",
+      "metric": "load_wait",
+      "value": 6039.255,
+      "unit": "truck_min",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": "FAC_001",
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E4",
+      "metric": "affected_trucks",
+      "value": 88,
+      "unit": "truck",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": "FAC_001",
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E5",
+      "metric": "load_wait_share",
+      "value": 29.7424,
+      "unit": "pct",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": "FAC_001",
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E6",
+      "metric": "load_wait",
+      "value": 58.028,
+      "unit": "min",
+      "source": "replay",
+      "scope": {
+        "run": "R1",
+        "vehicle": "T92",
+        "task": "trip_001",
+        "facility": "FAC_005",
+        "start_s": 388.08,
+        "end_s": 3869.76
+      }
+    },
+    {
+      "id": "E7",
+      "metric": "same_start_waiters",
+      "value": 10,
+      "unit": "truck",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": "FAC_005",
+        "start_s": 388.08,
+        "end_s": 388.08
+      }
+    },
+    {
+      "id": "E8",
+      "metric": "completed_spoil",
+      "value": 87,
+      "unit": "t",
+      "source": "replay",
+      "scope": {
+        "run": "R1",
+        "vehicle": "T92",
+        "task": "trip_001",
+        "facility": "FAC_016",
+        "start_s": 4882.5,
+        "end_s": 5024.76
+      }
+    },
+    {
+      "id": "E9",
+      "metric": "load_wait_rank",
+      "value": 1,
+      "unit": "rank",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": "FAC_001",
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E10",
+      "metric": "longest_single_wait_rank",
+      "value": 1,
+      "unit": "rank",
+      "source": "derived",
+      "scope": {
+        "run": "R1",
+        "vehicle": "T92",
+        "task": "trip_001",
+        "facility": "FAC_005",
+        "start_s": 388.08,
+        "end_s": 3869.76
+      }
+    },
+    {
+      "id": "E11",
+      "metric": "coal_t",
+      "value": 78387,
+      "unit": "t",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E12",
+      "metric": "spoil_t",
+      "value": 100659,
+      "unit": "t",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E13",
+      "metric": "returned",
+      "value": 100,
+      "unit": "truck",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    },
+    {
+      "id": "E14",
+      "metric": "fleet",
+      "value": 100,
+      "unit": "truck",
+      "source": "kpi",
+      "scope": {
+        "run": "R1",
+        "vehicle": null,
+        "task": null,
+        "facility": null,
+        "start_s": null,
+        "end_s": null
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C1",
+      "kind": "loader_wave",
+      "facts": [
+        "E9",
+        "E3",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "tests": [
+        "check_arrivals"
+      ],
+      "options": [
+        "inspect_only"
+      ],
+      "gaps": [
+        "no_calendar",
+        "no_peer"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "C2",
+      "kind": "loader_wave",
+      "facts": [
+        "E10",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "tests": [
+        "check_arrivals"
+      ],
+      "options": [
+        "stagger",
+        "inspect_only"
+      ],
+      "gaps": [
+        "no_candidate",
+        "no_peer"
+      ],
+      "rank": 2
+    }
+  ],
+  "gaps": [
+    "no_target",
+    "no_cost",
+    "no_pair"
+  ]
+}

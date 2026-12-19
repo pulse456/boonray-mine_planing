@@ -1,0 +1,135 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "review",
+        "blocked",
+        "insufficient"
+      ]
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 6,
+            "minItems": 1
+          },
+          "test": {
+            "type": "string",
+            "enum": [
+              "check_arrivals",
+              "check_dump",
+              "check_road",
+              "check_routes",
+              "check_inventory",
+              "check_next_cycle",
+              "check_exit",
+              "check_gate",
+              "check_speed",
+              "check_fees",
+              "check_audit"
+            ]
+          },
+          "option": {
+            "type": "string",
+            "enum": [
+              "stagger",
+              "compare_loader",
+              "compare_dump",
+              "compare_path",
+              "compare_swap",
+              "compare_release",
+              "review_cost",
+              "inspect_only"
+            ]
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_peer",
+                "no_task",
+                "no_calendar",
+                "no_candidate",
+                "no_cost",
+                "no_target",
+                "no_pair",
+                "no_soc",
+                "missing_replay",
+                "audit_issue",
+                "incompatible",
+                "incomplete"
+              ]
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "candidate",
+          "evidence",
+          "test",
+          "option",
+          "gaps"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "no_peer",
+          "no_task",
+          "no_calendar",
+          "no_candidate",
+          "no_cost",
+          "no_target",
+          "no_pair",
+          "no_soc",
+          "missing_replay",
+          "audit_issue",
+          "incompatible",
+          "incomplete"
+        ]
+      },
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "version",
+    "request_id",
+    "mode",
+    "priorities",
+    "gaps"
+  ],
+  "additionalProperties": false
+}
